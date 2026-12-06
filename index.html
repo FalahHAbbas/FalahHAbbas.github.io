@@ -1,1 +1,935 @@
-Falah is here
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Falah H. Abbas — Full-Stack, AI &amp; Edge Systems Engineer</title>
+  <meta name="description" content="Personal portfolio of Falah H. Abbas — Full-Stack, AI Vision &amp; Edge Systems Engineer building resilient backends, industrial hardware integrations, and modern web platforms." />
+  <meta name="theme-color" content="#07090d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Falah H. Abbas — Full-Stack, AI &amp; Edge Systems Engineer" />
+  <meta property="og:description" content="Systems architecture from bare-metal edge AI &amp; ANPR hardware to high-concurrency Spring Boot APIs and modern Vue 3 interfaces." />
+  <meta property="og:url" content="https://falah-dev.pro/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23f3f4f6' font-family='monospace'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d;
+      --surface: #0d1117;
+      --surface-2: #121821;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-ar: "Alexandria", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    [dir="rtl"] body { font-family: var(--font-ar); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .mono { font-family: var(--font-mono); }
+
+    /* GPU-Composited Scroll Telemetry Backdrop */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .backdrop-grid {
+      position: absolute;
+      inset: -88px 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 88px 88px;
+      will-change: transform;
+    }
+    .orb {
+      position: absolute;
+      width: 55vw;
+      height: 55vw;
+      max-width: 720px;
+      max-height: 720px;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .orb-emerald {
+      top: -15vh;
+      left: -10vw;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 66%);
+    }
+    .orb-amber {
+      bottom: -20vh;
+      right: -10vw;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.10) 0%, transparent 66%);
+    }
+
+    /* Layout & Header */
+    .container {
+      width: min(1160px, calc(100% - 2.25rem));
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 13, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-link {
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      color: var(--muted);
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pill-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .pill-btn:hover {
+      border-color: var(--emerald);
+    }
+    .scroll-line {
+      height: 2px;
+      background: var(--emerald);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    [dir="rtl"] .scroll-line { transform-origin: right center; }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+    }
+    .hero-card {
+      position: relative;
+      padding: clamp(2rem, 5vw, 4rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(13, 17, 23, 0.92), rgba(18, 24, 33, 0.75));
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mx, 25%) var(--my, 20%), rgba(16, 185, 129, 0.14), transparent 60%);
+      pointer-events: none;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      max-width: 16ch;
+    }
+    .hero-title .accent { color: var(--emerald); }
+    .hero-lead {
+      margin-top: 1.35rem;
+      max-width: 60ch;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+    }
+    .hero-cta {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.18s, border-color 0.2s, background-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #052e16;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--emerald); }
+
+    .hero-telemetry {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.25rem;
+    }
+    .tele-val {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .tele-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 0.35rem;
+    }
+    .section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* Architecture Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: translateY(-2px);
+    }
+    .pillar-num {
+      font-size: 0.76rem;
+      color: var(--amber);
+      margin-bottom: 0.65rem;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Filter Chips & Projects */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .chip {
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .project-tag {
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--amber);
+    }
+    .project-link {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .stack-pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text);
+    }
+
+    /* Stack Matrix */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .stack-box h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 0.75rem;
+    }
+    .stack-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(13, 17, 23, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--surface-2);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .pillars-grid, .projects-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .stack-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div id="bgGrid" class="backdrop-grid"></div>
+    <div id="orbE" class="orb orb-emerald"></div>
+    <div id="orbA" class="orb orb-amber"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark mono">F</span>
+        <span data-i18n="brandName">Falah H. Abbas</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#architecture" class="nav-link" data-i18n="navArch">Architecture</a>
+        <a href="#systems" class="nav-link" data-i18n="navSystems">Systems</a>
+        <a href="#stack" class="nav-link" data-i18n="navStack">Stack</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="https://kodia.falah-dev.pro" target="_blank" rel="noopener noreferrer" class="pill-btn mono">KØDIA ↗</a>
+        <button id="langToggle" type="button" class="pill-btn mono">AR</button>
+      </div>
+    </div>
+    <div id="scrollLine" class="scroll-line"></div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div id="heroCard" class="hero-card">
+        <div class="hero-spotlight"></div>
+        <div class="status-badge mono">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">FULL-STACK · AI VISION · EDGE SYSTEMS</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="heroTitle">
+          Engineering <span class="accent">resilient</span> systems from edge to cloud.
+        </h1>
+
+        <p class="hero-lead" data-i18n="heroLead">
+          I design and ship production software end-to-end — spanning real-time computer vision, industrial ANPR &amp; hardware gateways, concurrency-safe Spring Boot backends, and responsive Vue 3 web platforms.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#systems" class="btn btn-primary" data-i18n="ctaWork">Explore Flagship Systems ↓</a>
+          <a href="https://github.com/falahhabbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub / falahhabbas ↗</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="ctaContact">Get in Touch</a>
+        </div>
+
+        <div class="hero-telemetry">
+          <div>
+            <div class="tele-val mono" style="color: var(--emerald)">Edge → Cloud</div>
+            <div class="tele-lbl" data-i18n="t1Lbl">Pi 5 · Jetson · VPS</div>
+          </div>
+          <div>
+            <div class="tele-val mono">Java 27 · TS</div>
+            <div class="tele-lbl" data-i18n="t2Lbl">Spring Boot &amp; Vue 3</div>
+          </div>
+          <div>
+            <div class="tele-val mono" style="color: var(--amber)">Real-Time AI</div>
+            <div class="tele-lbl" data-i18n="t3Lbl">DirectML · TensorRT · VLM</div>
+          </div>
+          <div>
+            <div class="tele-val mono">99.9% Ops</div>
+            <div class="tele-lbl" data-i18n="t4Lbl">Docker · Nginx · Postgres</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="archKicker">01 // CORE DISCIPLINES</div>
+          <h2 class="section-title" data-i18n="archTitle">How I Build Production Software</h2>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="card">
+          <div class="pillar-num mono">01 · EDGE &amp; VISION</div>
+          <h3 data-i18n="p1Title">AI Vision &amp; Edge Computing</h3>
+          <p data-i18n="p1Body">NEON motion gating on Raspberry Pi 5, batched DirectML &amp; TensorRT inference, ANPR camera pipelines, and VLM event triage built for real-world hardware constraints.</p>
+        </article>
+        <article class="card">
+          <div class="pillar-num mono">02 · BACKEND &amp; DATA</div>
+          <h3 data-i18n="p2Title">Concurrency-Safe APIs</h3>
+          <p data-i18n="p2Body">Spring Boot services with Flyway schema migrations, pessimistic row locking, JWT + HttpOnly refresh rotation, rate limiting, and immutable audit trails.</p>
+        </article>
+        <article class="card">
+          <div class="pillar-num mono">03 · PRODUCT &amp; UX</div>
+          <h3 data-i18n="p3Title">Bilingual Apps &amp; Offline PWAs</h3>
+          <p data-i18n="p3Body">Vue 3 + TypeScript interfaces with GPU-composited motion, offline-first Service Workers, RTL/LTR localization, and hardware peripheral integration.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="systems" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="sysKicker">02 // SHIPPED PLATFORMS</div>
+          <h2 class="section-title" data-i18n="sysTitle">Flagship Systems</h2>
+        </div>
+        <div class="filter-row" role="tablist">
+          <button type="button" class="chip active" data-filter="all" data-i18n="fAll">All</button>
+          <button type="button" class="chip" data-filter="web" data-i18n="fWeb">Full-Stack Web</button>
+          <button type="button" class="chip" data-filter="ai" data-i18n="fAi">AI &amp; Edge</button>
+          <button type="button" class="chip" data-filter="infra" data-i18n="fInfra">Enterprise &amp; Hardware</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card" data-cat="web">
+          <div>
+            <div class="project-top">
+              <span class="project-tag mono">LIVE PLATFORM</span>
+              <a href="https://kodia.falah-dev.pro" target="_blank" rel="noopener noreferrer" class="project-link mono">kodia.falah-dev.pro ↗</a>
+            </div>
+            <h3 style="margin-top:0.85rem" data-i18n="pr1Title">KØDIA — Ticketing &amp; Door Operations</h3>
+            <p style="margin-top:0.45rem" data-i18n="pr1Body">Production event ticketing, 10-minute seat holds, promo codes, cryptographic QR passes, offline-capable Door Scanner PWA, and full finance/audit console.</p>
+          </div>
+          <div class="stack-list mono">
+            <span class="stack-pill">Java 27</span>
+            <span class="stack-pill">Spring Boot 4</span>
+            <span class="stack-pill">PostgreSQL 16</span>
+            <span class="stack-pill">Vue 3</span>
+            <span class="stack-pill">PWA</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="ai">
+          <div>
+            <div class="project-top">
+              <span class="project-tag mono">AI &amp; EDGE</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--muted)">PI 5 · ORIN · CLOUD</span>
+            </div>
+            <h3 style="margin-top:0.85rem" data-i18n="pr2Title">EagleEye — Edge-to-Cloud Vision</h3>
+            <p style="margin-top:0.45rem" data-i18n="pr2Body">Multi-tier AI surveillance combining Raspberry Pi 5 NEON motion gating, batched DirectML / TensorRT detection, and VLM incident triage across cameras.</p>
+          </div>
+          <div class="stack-list mono">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">DirectML / TensorRT</span>
+            <span class="stack-pill">GStreamer</span>
+            <span class="stack-pill">VLM Triage</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="infra">
+          <div>
+            <div class="project-top">
+              <span class="project-tag mono">HARDWARE &amp; ANPR</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--muted)">INDUSTRIAL OPS</span>
+            </div>
+            <h3 style="margin-top:0.85rem" data-i18n="pr3Title">Bexy &amp; Industrial ANPR Gate Suite</h3>
+            <p style="margin-top:0.45rem" data-i18n="pr3Body">End-to-end automated gate control integrating Dahua/Hikvision LPR cameras, weighbridge scale services, thermal printers, and real-time operator portals.</p>
+          </div>
+          <div class="stack-list mono">
+            <span class="stack-pill">ANPR / LPR</span>
+            <span class="stack-pill">Kotlin / Java</span>
+            <span class="stack-pill">WebSockets</span>
+            <span class="stack-pill">GPIO / Serial</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="infra web">
+          <div>
+            <div class="project-top">
+              <span class="project-tag mono">ENTERPRISE</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--muted)">GOV &amp; LOGISTICS</span>
+            </div>
+            <h3 style="margin-top:0.85rem" data-i18n="pr4Title">Customs, TradeQR &amp; Real-Time Media</h3>
+            <p style="margin-top:0.45rem" data-i18n="pr4Body">High-reliability customs manifest &amp; QR verification platforms alongside LiveKit/WebRTC real-time communication and distributed S3 media pipelines.</p>
+          </div>
+          <div class="stack-list mono">
+            <span class="stack-pill">Spring Security</span>
+            <span class="stack-pill">WebRTC / LiveKit</span>
+            <span class="stack-pill">Docker</span>
+            <span class="stack-pill">Nginx TLS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="stkKicker">03 // ENGINEERING TOOLKIT</div>
+          <h2 class="section-title" data-i18n="stkTitle">Core Stack</h2>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        <div class="card stack-box">
+          <h4 class="mono" data-i18n="st1">Backend</h4>
+          <ul>
+            <li>Java 21–27 · Spring Boot</li>
+            <li>PostgreSQL · Flyway · JPA</li>
+            <li>Kotlin · Node.js · Python</li>
+            <li>REST · WebSockets · JWT</li>
+          </ul>
+        </div>
+        <div class="card stack-box">
+          <h4 class="mono" data-i18n="st2">Frontend &amp; PWA</h4>
+          <ul>
+            <li>Vue 3 · TypeScript · Vite</li>
+            <li>HTML5 · Modern CSS · RTL/LTR</li>
+            <li>Service Workers · Offline Sync</li>
+            <li>WebAudio · Canvas · WebRTC</li>
+          </ul>
+        </div>
+        <div class="card stack-box">
+          <h4 class="mono" data-i18n="st3">AI &amp; Edge</h4>
+          <ul>
+            <li>TensorRT · DirectML · OpenVINO</li>
+            <li>NVIDIA Jetson Orin · RPi 5</li>
+            <li>ANPR / OCR · GStreamer</li>
+            <li>VLM Pipelines · NEON SIMD</li>
+          </ul>
+        </div>
+        <div class="card stack-box">
+          <h4 class="mono" data-i18n="st4">Infrastructure</h4>
+          <ul>
+            <li>Docker · Compose · Linux</li>
+            <li>Nginx · Certbot TLS · DNS</li>
+            <li>Cloudflare R2 / S3 · Backups</li>
+            <li>CI/CD · Observability</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-card">
+        <div>
+          <div class="kicker mono" data-i18n="cntKicker">04 // DIRECT CHANNEL</div>
+          <h2 class="section-title" data-i18n="cntTitle">Let's build something solid.</h2>
+          <p style="color: var(--muted); margin-top: 0.45rem;" data-i18n="cntSub">
+            Available for architecture consulting, full-stack product engineering, and edge AI deployments.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:FalahH.Abbas@gmail.com" class="btn btn-primary mono">FalahH.Abbas@gmail.com</a>
+          <button id="copyEmailBtn" type="button" class="btn btn-ghost mono" data-i18n="copyEmail">Copy Email</button>
+          <a href="https://github.com/falahhabbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner mono">
+      <span>© <span id="yr"></span> FALAH H. ABBAS · FALAH-DEV.PRO</span>
+      <span data-i18n="footerTag">BUILT FOR PRODUCTION RELIABILITY</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script>
+    const i18n = {
+      en: {
+        brandName: 'Falah H. Abbas',
+        navArch: 'Architecture',
+        navSystems: 'Systems',
+        navStack: 'Stack',
+        navContact: 'Contact',
+        heroBadge: 'FULL-STACK · AI VISION · EDGE SYSTEMS',
+        heroTitle: 'Engineering <span class="accent">resilient</span> systems from edge to cloud.',
+        heroLead: 'I design and ship production software end-to-end — spanning real-time computer vision, industrial ANPR & hardware gateways, concurrency-safe Spring Boot backends, and responsive Vue 3 web platforms.',
+        ctaWork: 'Explore Flagship Systems ↓',
+        ctaContact: 'Get in Touch',
+        t1Lbl: 'Pi 5 · Jetson · VPS',
+        t2Lbl: 'Spring Boot & Vue 3',
+        t3Lbl: 'DirectML · TensorRT · VLM',
+        t4Lbl: 'Docker · Nginx · Postgres',
+        archKicker: '01 // CORE DISCIPLINES',
+        archTitle: 'How I Build Production Software',
+        p1Title: 'AI Vision & Edge Computing',
+        p1Body: 'NEON motion gating on Raspberry Pi 5, batched DirectML & TensorRT inference, ANPR camera pipelines, and VLM event triage built for real-world hardware constraints.',
+        p2Title: 'Concurrency-Safe APIs',
+        p2Body: 'Spring Boot services with Flyway schema migrations, pessimistic row locking, JWT + HttpOnly refresh rotation, rate limiting, and immutable audit trails.',
+        p3Title: 'Bilingual Apps & Offline PWAs',
+        p3Body: 'Vue 3 + TypeScript interfaces with GPU-composited motion, offline-first Service Workers, RTL/LTR localization, and hardware peripheral integration.',
+        sysKicker: '02 // SHIPPED PLATFORMS',
+        sysTitle: 'Flagship Systems',
+        fAll: 'All',
+        fWeb: 'Full-Stack Web',
+        fAi: 'AI & Edge',
+        fInfra: 'Enterprise & Hardware',
+        pr1Title: 'KØDIA — Ticketing & Door Operations',
+        pr1Body: 'Production event ticketing, 10-minute seat holds, promo codes, cryptographic QR passes, offline-capable Door Scanner PWA, and full finance/audit console.',
+        pr2Title: 'EagleEye — Edge-to-Cloud Vision',
+        pr2Body: 'Multi-tier AI surveillance combining Raspberry Pi 5 NEON motion gating, batched DirectML / TensorRT detection, and VLM incident triage across cameras.',
+        pr3Title: 'Bexy & Industrial ANPR Gate Suite',
+        pr3Body: 'End-to-end automated gate control integrating Dahua/Hikvision LPR cameras, weighbridge scale services, thermal printers, and real-time operator portals.',
+        pr4Title: 'Customs, TradeQR & Real-Time Media',
+        pr4Body: 'High-reliability customs manifest & QR verification platforms alongside LiveKit/WebRTC real-time communication and distributed S3 media pipelines.',
+        stkKicker: '03 // ENGINEERING TOOLKIT',
+        stkTitle: 'Core Stack',
+        st1: 'Backend',
+        st2: 'Frontend & PWA',
+        st3: 'AI & Edge',
+        st4: 'Infrastructure',
+        cntKicker: '04 // DIRECT CHANNEL',
+        cntTitle: "Let's build something solid.",
+        cntSub: 'Available for architecture consulting, full-stack product engineering, and edge AI deployments.',
+        copyEmail: 'Copy Email',
+        copied: 'Copied FalahH.Abbas@gmail.com',
+        footerTag: 'BUILT FOR PRODUCTION RELIABILITY',
+      },
+      ar: {
+        brandName: 'فلاح حسن عباس',
+        navArch: 'المعمارية',
+        navSystems: 'الأنظمة',
+        navStack: 'التقنيات',
+        navContact: 'التواصل',
+        heroBadge: 'تطوير متكامل · ذكاء اصطناعي · أنظمة طرفية',
+        heroTitle: 'هندسة أنظمة <span class="accent">صلبة</span> من الطرفية إلى السحابة.',
+        heroLead: 'أصمّم وأبني برمجيات إنتاجية متكاملة — من الرؤية الحاسوبية بالزمن الحقيقي وبوابات العتاد الصناعي وقراءة اللوحات ANPR إلى خوادم Spring Boot عالية التزامن وواجهات Vue 3 الحديثة.',
+        ctaWork: 'استكشف الأنظمة ↓',
+        ctaContact: 'تواصل معي',
+        t1Lbl: 'Pi 5 · Jetson · VPS',
+        t2Lbl: 'Spring Boot و Vue 3',
+        t3Lbl: 'DirectML · TensorRT · VLM',
+        t4Lbl: 'Docker · Nginx · Postgres',
+        archKicker: '01 // الركائز الهندسية',
+        archTitle: 'كيف أبني البرمجيات الإنتاجية',
+        p1Title: 'الرؤية الحاسوبية والحوسبة الطرفية',
+        p1Body: 'بوابات حركة NEON على Raspberry Pi 5، واستدلال DirectML و TensorRT، ومعالجة كاميرات ANPR المصممة للعمل تحت قيود العتاد الواقعية.',
+        p2Title: 'واجهات API آمنة التزامن',
+        p2Body: 'خدمات Spring Boot مع ترحيلات Flyway، وأقفال الصفوف التشاؤمية، وتدوير JWT/Refresh، وتحديد المعدل، وسجلات التدقيق غير القابلة للتعديل.',
+        p3Title: 'تطبيقات ثنائية اللغة و PWA بلا إنترنت',
+        p3Body: 'واجهات Vue 3 + TypeScript بحركة سلسة على معالج الرسوميات، و Service Workers للعمل دون اتصال، ودعم كامل للعربية والإنجليزية.',
+        sysKicker: '02 // المنصات المنشورة',
+        sysTitle: 'أبرز الأنظمة',
+        fAll: 'الكل',
+        fWeb: 'تطبيقات ويب',
+        fAi: 'ذكاء اصطناعي',
+        fInfra: 'مؤسسات وعتاد',
+        pr1Title: 'KØDIA — منصة التذاكر وبوابة الدخول',
+        pr1Body: 'منظومة تذاكر إنتاجية مع حجز مؤقت 10 دقائق، أكواد خصم، رموز QR مشفرة، ماسح بوابة PWA يعمل بلا إنترنت، ولوحة مالية وتدقيق متكاملة.',
+        pr2Title: 'EagleEye — منظومة المراقبة الذكية',
+        pr2Body: 'بنية هجينة تجمع بين بوابات حركة Pi 5 NEON وكشف DirectML/TensorRT المجمع وتحليل الأحداث عبر نماذج الرؤية اللغوية.',
+        pr3Title: 'Bexy ومنظومة بوابات ANPR الصناعية',
+        pr3Body: 'تحكم مؤتمت بالبوابات والموازين الجسرية وكاميرات LPR والطابعات الحرارية مع لوحات تشغيل لحظية.',
+        pr4Title: 'منصات الجمارك و TradeQR والوسائط الحية',
+        pr4Body: 'أنظمة تحقق وتدقيق جمركي عالية الاعتمادية إلى جانب منصات اتصال LiveKit/WebRTC ومعالجة الوسائط الموزعة.',
+        stkKicker: '03 // العدة الهندسية',
+        stkTitle: 'التقنيات الأساسية',
+        st1: 'الخادم والبيانات',
+        st2: 'الواجهة و PWA',
+        st3: 'الذكاء والطرفية',
+        st4: 'البنية التحتية',
+        cntKicker: '04 // قناة مباشرة',
+        cntTitle: 'لنبنِ نظاماً يُعتمد عليه.',
+        cntSub: 'متاح للاستشارات المعمارية، وهندسة المنتجات المتكاملة، ونشر أنظمة الذكاء الطرفي.',
+        copyEmail: 'نسخ البريد',
+        copied: 'تم نسخ البريد الإلكتروني',
+        footerTag: 'مبني للاعتمادية الإنتاجية',
+      }
+    };
+
+    let lang = localStorage.getItem('falah_lang') === 'ar' ? 'ar' : 'en';
+    const langBtn = document.getElementById('langToggle');
+    function applyLang() {
+      const dict = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      langBtn.textContent = lang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-html');
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      localStorage.setItem('falah_lang', lang);
+    }
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      applyLang();
+    });
+    applyLang();
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Project category filter
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const cats = (card.getAttribute('data-cat') || '').split(' ');
+          card.style.display = f === 'all' || cats.includes(f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Hero pointer spotlight
+    const heroCard = document.getElementById('heroCard');
+    heroCard.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = heroCard.getBoundingClientRect();
+      heroCard.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+      heroCard.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+    }, { passive: true });
+
+    // Copy email toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('FalahH.Abbas@gmail.com');
+        toast.textContent = i18n[lang].copied;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      } catch {}
+    });
+
+    // Compositor-safe scroll parallax (passive scroll + single rAF)
+    const bgGrid = document.getElementById('bgGrid');
+    const orbE = document.getElementById('orbE');
+    const orbA = document.getElementById('orbA');
+    const scrollLine = document.getElementById('scrollLine');
+    let ticking = false;
+    function updateScroll() {
+      ticking = false;
+      const y = window.scrollY;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, y / max));
+      scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
+      bgGrid.style.transform = `translate3d(0, ${(-(y * 0.05) % 88).toFixed(1)}px, 0)`;
+      orbE.style.transform = `translate3d(${(p * 18).toFixed(2)}vw, ${(p * 20).toFixed(2)}vh, 0)`;
+      orbA.style.transform = `translate3d(${(-p * 16).toFixed(2)}vw, ${(-p * 18).toFixed(2)}vh, 0)`;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll);
+      }
+    }, { passive: true });
+    updateScroll();
+  </script>
+</body>
+</html>
