@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Falah H. Abbas — Principal Systems Architect &amp; Engineering Lead</title>
-  <meta name="description" content="Falah H. Abbas — 10+ years architecting national infrastructure, edge AI vision, industrial hardware automation, real-time media, and commercial platforms." />
+  <title>Falah H. Abbas — Senior Software Engineer &amp; Technical Lead</title>
+  <meta name="description" content="Falah H. Abbas — Senior Software Engineer &amp; Technical Lead with 10+ years architecting resilient software, mentoring engineering teams, and delivering mission-critical platforms." />
   <meta name="theme-color" content="#07090d" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Falah H. Abbas — Principal Systems Architect" />
-  <meta property="og:description" content="Over a decade of designing and operating mission-critical software across enterprise infrastructure, edge AI vision, industrial automation, and real-time media." />
+  <meta property="og:title" content="Falah H. Abbas — Senior Software Engineer &amp; Technical Lead" />
+  <meta property="og:description" content="A decade of turning complex business problems into dependable software — and growing the engineering teams behind them." />
   <meta property="og:url" content="https://falah-dev.pro/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23f3f4f6' font-family='monospace'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,15 +22,17 @@
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f3f4f6;
+      --text-soft: #d1d5db;
       --muted: #9ca3af;
       --emerald: #10b981;
-      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --emerald-dim: rgba(16, 185, 129, 0.13);
       --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.12);
       --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
       --font-ar: "Alexandria", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --radius-lg: 24px;
-      --radius-md: 16px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
       --radius-pill: 999px;
     }
 
@@ -40,16 +42,16 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.65;
+      line-height: 1.68;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
-    [dir="rtl"] body { font-family: var(--font-ar); }
+    [dir="rtl"] body { font-family: var(--font-ar); line-height: 1.82; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
     .mono { font-family: var(--font-mono); }
 
-    /* GPU-Composited Backdrop */
+    /* GPU-Composited Ambient Backdrop */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -59,36 +61,36 @@
     }
     .backdrop-grid {
       position: absolute;
-      inset: -88px 0;
+      inset: -96px 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 88px 88px;
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 96px 96px;
       will-change: transform;
     }
     .orb {
       position: absolute;
-      width: 55vw;
-      height: 55vw;
-      max-width: 720px;
-      max-height: 720px;
+      width: 58vw;
+      height: 58vw;
+      max-width: 760px;
+      max-height: 760px;
       border-radius: 50%;
       will-change: transform;
     }
     .orb-emerald {
-      top: -15vh;
+      top: -16vh;
       left: -10vw;
       background: radial-gradient(circle, rgba(16, 185, 129, 0.13) 0%, transparent 66%);
     }
     .orb-amber {
-      bottom: -20vh;
+      bottom: -22vh;
       right: -10vw;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.09) 0%, transparent 66%);
     }
 
-    /* Container & Header */
+    /* Container & Sticky Header */
     .container {
-      width: min(1160px, calc(100% - 2.25rem));
+      width: min(1140px, calc(100% - 2.25rem));
       margin-inline: auto;
       position: relative;
       z-index: 1;
@@ -118,21 +120,21 @@
       font-size: 1.02rem;
     }
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
       background: var(--emerald-dim);
       border: 1px solid rgba(16, 185, 129, 0.42);
       color: var(--emerald);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
     .nav-link {
       padding: 0.42rem 0.85rem;
@@ -151,18 +153,18 @@
       gap: 0.55rem;
     }
     .pill-btn {
-      padding: 0.42rem 0.85rem;
+      padding: 0.42rem 0.88rem;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--surface);
       font-size: 0.78rem;
       font-weight: 600;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, color 0.2s;
     }
-    .pill-btn:hover { border-color: var(--emerald); }
+    .pill-btn:hover { border-color: var(--emerald); color: #fff; }
     .scroll-line {
       height: 2px;
-      background: var(--emerald);
+      background: linear-gradient(90deg, var(--emerald), var(--amber));
       transform-origin: left center;
       transform: scaleX(0);
       will-change: transform;
@@ -170,34 +172,34 @@
     [dir="rtl"] .scroll-line { transform-origin: right center; }
 
     /* Hero */
-    .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3.25rem); }
+    .hero { padding-block: clamp(3rem, 6.5vw, 5.25rem) clamp(2rem, 4vw, 3rem); }
     .hero-card {
       position: relative;
-      padding: clamp(2rem, 5vw, 3.85rem);
+      padding: clamp(2rem, 5vw, 4rem);
       border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(13, 17, 23, 0.94), rgba(18, 24, 33, 0.78));
+      background: linear-gradient(155deg, rgba(13, 17, 23, 0.95), rgba(18, 24, 33, 0.82));
       border: 1px solid var(--border-strong);
       overflow: hidden;
     }
     .hero-spotlight {
       position: absolute;
       inset: 0;
-      background: radial-gradient(540px circle at var(--mx, 22%) var(--my, 18%), rgba(16, 185, 129, 0.13), transparent 60%);
+      background: radial-gradient(560px circle at var(--mx, 22%) var(--my, 18%), rgba(16, 185, 129, 0.13), transparent 62%);
       pointer-events: none;
     }
-    .hero-head-row {
+    .hero-meta-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.65rem;
     }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.4rem 0.9rem;
+      padding: 0.4rem 0.92rem;
       border-radius: var(--radius-pill);
       background: var(--emerald-dim);
       border: 1px solid rgba(16, 185, 129, 0.35);
@@ -213,43 +215,43 @@
       background: var(--emerald);
       box-shadow: 0 0 10px var(--emerald);
     }
-    .org-tag {
+    .loc-tag {
       font-size: 0.76rem;
       color: var(--muted);
       letter-spacing: 0.06em;
     }
     .hero-title {
-      font-size: clamp(2.25rem, 5.4vw, 4.35rem);
+      font-size: clamp(2.2rem, 5vw, 4.15rem);
       font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.04em;
-      max-width: 19ch;
+      line-height: 1.07;
+      letter-spacing: -0.038em;
+      max-width: 20ch;
     }
     .hero-title .accent { color: var(--emerald); }
     .hero-lead {
       margin-top: 1.35rem;
-      max-width: 64ch;
-      font-size: clamp(1rem, 1.75vw, 1.18rem);
-      color: var(--muted);
+      max-width: 65ch;
+      font-size: clamp(1.02rem, 1.75vw, 1.18rem);
+      color: var(--text-soft);
     }
-    .hero-cta {
+    .profile-links {
       margin-top: 2rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.78rem 1.35rem;
+      padding: 0.76rem 1.3rem;
       border-radius: var(--radius-pill);
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: transform 0.18s, border-color 0.2s;
+      font-size: 0.88rem;
+      transition: transform 0.18s, border-color 0.2s, background-color 0.2s;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--emerald); color: #052e16; }
+    .btn-primary { background: var(--emerald); color: #042f1e; }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-strong);
@@ -262,30 +264,38 @@
       padding-top: 1.75rem;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 1.25rem;
     }
     .metric-val {
-      font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
       font-weight: 700;
       letter-spacing: -0.03em;
     }
     .metric-lbl {
       font-size: 0.76rem;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      margin-top: 0.15rem;
     }
 
-    /* Sections */
-    .section { padding-block: clamp(2.5rem, 5.5vw, 4.25rem); }
+    /* Sections & Reveal */
+    .section { padding-block: clamp(2.6rem, 5.5vw, 4.35rem); }
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
     .section-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       gap: 1rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.85rem;
     }
     .kicker {
       font-size: 0.74rem;
@@ -295,122 +305,264 @@
       margin-bottom: 0.35rem;
     }
     .section-title {
-      font-size: clamp(1.6rem, 3.1vw, 2.35rem);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
       font-weight: 700;
       letter-spacing: -0.03em;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 0.96rem;
+      margin-top: 0.35rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.55rem;
+      padding: 1.65rem;
       transition: border-color 0.25s, transform 0.25s;
     }
     .card:hover {
-      border-color: rgba(16, 185, 129, 0.42);
+      border-color: rgba(16, 185, 129, 0.4);
       transform: translateY(-2px);
     }
     .card h3 {
-      font-size: 1.14rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.015em;
     }
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--muted);
     }
 
-    /* Oversight Pillars */
-    .pillars-grid {
+    /* 01: Core Abilities */
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
+      gap: 1.2rem;
     }
-    .pillar-num {
+    .card-index {
       font-size: 0.74rem;
       color: var(--amber);
-      margin-bottom: 0.65rem;
-      letter-spacing: 0.06em;
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.08em;
     }
 
-    /* 6 Production Domains */
-    .domains-grid {
+    /* 02: Personality & Engineering Voice */
+    .voice-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .quote-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.07), var(--surface));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3.8vw, 2.65rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .quote-text {
+      font-size: clamp(1.15rem, 2.1vw, 1.48rem);
+      font-weight: 500;
+      line-height: 1.52;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .quote-sign {
+      font-size: 0.84rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .traits-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .trait-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+    }
+    .trait-item h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+    .trait-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 03: Achievements by Sector (Interactive Explorer) */
+    .sector-explorer {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .sector-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .sector-tab {
+      text-align: start;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .sector-tab:hover { border-color: var(--border-strong); }
+    .sector-tab.active {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .sector-tab-era {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--amber);
+      margin-bottom: 0.2rem;
+    }
+    .sector-tab-name {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sector-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3.8vw, 2.5rem);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .panel-role {
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+    .panel-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .panel-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+    .panel-body {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      margin-bottom: 1.15rem;
+    }
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .impact-list li {
+      position: relative;
+      padding-inline-start: 1.25rem;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .impact-list li::before {
+      content: "→";
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--emerald);
+      font-family: var(--font-mono);
+    }
+    [dir="rtl"] .impact-list li::before { content: "←"; }
+
+    /* 04: Contributions & Mentorship */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.2rem;
     }
-    .domain-card {
+    .edu-strip {
+      margin-top: 1.2rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    /* 05: Direct Contact */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(13, 17, 23, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.85rem, 4.2vw, 3rem);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .contact-channels {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 1.1rem;
-    }
-    .domain-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 0.75rem;
     }
-    .domain-tag {
-      padding: 0.25rem 0.68rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.7rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--amber);
-      letter-spacing: 0.04em;
-    }
-    .domain-link {
-      font-size: 0.78rem;
-      color: var(--emerald);
-      font-weight: 600;
-    }
-    .systems-strip {
+    .channel-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-    .sys-pill {
-      padding: 0.24rem 0.62rem;
-      border-radius: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 0.72rem;
-      color: var(--text);
-    }
-
-    /* Decade Timeline */
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
-    }
-    .era-years {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--emerald);
-      margin-bottom: 0.45rem;
-    }
-
-    /* Contact & Profiles */
-    .contact-card {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(13, 17, 23, 0.96));
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.75rem, 4vw, 2.75rem);
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 9, 13, 0.65);
+      border: 1px solid var(--border-strong);
+      transition: border-color 0.2s;
     }
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
+    .channel-row:hover { border-color: var(--emerald); }
+    .channel-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .channel-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      direction: ltr;
     }
 
     footer {
@@ -449,9 +601,13 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 900px) {
-      .pillars-grid, .domains-grid, .timeline-grid { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .voice-layout, .sector-explorer, .contact-card { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .hero-metrics { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -470,14 +626,15 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#oversight" class="nav-link" data-i18n="navOversight">Oversight</a>
-        <a href="#domains" class="nav-link" data-i18n="navDomains">Domains</a>
-        <a href="#legacy" class="nav-link" data-i18n="navLegacy">10+ Years</a>
-        <a href="#contact" class="nav-link" data-i18n="navContact">Connect</a>
+        <a href="#abilities" class="nav-link" data-i18n="navAbilities">Abilities</a>
+        <a href="#ethos" class="nav-link" data-i18n="navEthos">Ethos</a>
+        <a href="#achievements" class="nav-link" data-i18n="navAchievements">Achievements</a>
+        <a href="#contributions" class="nav-link" data-i18n="navContrib">Contributions</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="topbar-actions">
-        <a href="https://kodia.falah-dev.pro" target="_blank" rel="noopener noreferrer" class="pill-btn mono">KØDIA ↗</a>
+        <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="pill-btn mono">in ↗</a>
         <button id="langToggle" type="button" class="pill-btn mono">AR</button>
       </div>
     </div>
@@ -485,234 +642,198 @@
   </header>
 
   <main id="top" class="container">
+    <!-- 1. Identity & Voice -->
     <section class="hero">
       <div id="heroCard" class="hero-card">
         <div class="hero-spotlight"></div>
-        <div class="hero-head-row">
+        <div class="hero-meta-bar">
           <div class="status-badge mono">
             <span class="pulse-dot"></span>
-            <span data-i18n="heroBadge">SENIOR SYSTEMS ARCHITECT · 10+ YEARS</span>
+            <span data-i18n="heroBadge">SENIOR SOFTWARE ENGINEER &amp; TECHNICAL LEAD</span>
           </div>
-          <span class="org-tag mono" data-i18n="heroOrg">DIGITAL LOGIC · BAGHDAD, IQ</span>
+          <span class="loc-tag mono" data-i18n="heroLoc">BAGHDAD, IRAQ · 10+ YEARS</span>
         </div>
 
         <h1 class="hero-title" data-i18n-html="heroTitle">
-          Architecting <span class="accent">dependable</span> systems across national, physical, and cloud scale.
+          A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.
         </h1>
 
         <p class="hero-lead" data-i18n="heroLead">
-          Over a decade of engineering leadership spanning national customs &amp; enterprise infrastructure, edge AI vision, industrial gate &amp; hardware automation, real-time media platforms, and high-trust commercial products.
+          I architect resilient backend ecosystems, craft intuitive mobile and web experiences, and lead engineering teams from ambiguous early ideas to calm, enduring production systems.
         </p>
 
-        <div class="hero-cta">
-          <a href="#domains" class="btn btn-primary" data-i18n="ctaDomains">Explore Engineering Domains ↓</a>
+        <div class="profile-links">
+          <a href="#contact" class="btn btn-primary" data-i18n="ctaConnect">Start a Conversation ↓</a>
+          <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">LinkedIn ↗</a>
           <a href="https://github.com/FalahHAbbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub ↗</a>
-          <a href="https://stackoverflow.com/users/9156096/falah-h-abbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">Stack Overflow ↗</a>
+          <a href="https://stackoverflow.com/users/6717707/falah-h-abbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">Stack Overflow ↗</a>
         </div>
 
         <div class="hero-metrics">
           <div>
             <div class="metric-val mono" style="color: var(--emerald)">10+ Years</div>
-            <div class="metric-lbl" data-i18n="m1Lbl">Production Engineering Legacy</div>
+            <div class="metric-lbl" data-i18n="m1Lbl">Continuous Engineering</div>
           </div>
           <div>
-            <div class="metric-val mono">100+</div>
-            <div class="metric-lbl" data-i18n="m2Lbl">Services &amp; Systems Shipped</div>
+            <div class="metric-val mono">Tech Lead</div>
+            <div class="metric-lbl" data-i18n="m2Lbl">In-House &amp; Distributed Teams</div>
           </div>
           <div>
-            <div class="metric-val mono" style="color: var(--amber)">6 Domains</div>
-            <div class="metric-lbl" data-i18n="m3Lbl">Gov · AI · Hardware · Media · Commerce</div>
+            <div class="metric-val mono" style="color: var(--amber)">National Scale</div>
+            <div class="metric-lbl" data-i18n="m3Lbl">FinTech · Telecom · Enterprise</div>
           </div>
           <div>
-            <div class="metric-val mono">End-to-End</div>
-            <div class="metric-lbl" data-i18n="m4Lbl">Architecture to Live Ops</div>
+            <div class="metric-val mono">Full Lifecycle</div>
+            <div class="metric-lbl" data-i18n="m4Lbl">Architecture to Live Impact</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="oversight" class="section">
+    <!-- 2. Core Abilities -->
+    <section id="abilities" class="section reveal">
       <div class="section-head">
         <div>
-          <div class="kicker mono" data-i18n="ovKicker">01 // ENGINEERING OVERSIGHT</div>
-          <h2 class="section-title" data-i18n="ovTitle">Principles Earned in Production</h2>
+          <div class="kicker mono" data-i18n="abKicker">01 // CORE ABILITIES</div>
+          <h2 class="section-title" data-i18n="abTitle">What I Bring to Complex Organizations</h2>
+          <p class="section-sub" data-i18n="abSub">Technology stacks evolve; architectural judgment, system clarity, and execution discipline compound over time.</p>
         </div>
       </div>
 
-      <div class="pillars-grid">
+      <div class="grid-3">
         <article class="card">
-          <div class="pillar-num mono">01 · ARCHITECTURE OVER HYPE</div>
-          <h3 data-i18n="p1Title">Operational Clarity First</h3>
-          <p data-i18n="p1Body">Every technical decision answers to uptime, concurrency safety, latency budgets, and long-term maintainability — never passing framework trends.</p>
+          <div class="card-index mono">01 · ARCHITECTURE &amp; DIRECTION</div>
+          <h3 data-i18n="ab1Title">System Design That Endures</h3>
+          <p data-i18n="ab1Body">Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.</p>
         </article>
         <article class="card">
-          <div class="pillar-num mono">02 · PHYSICAL-DIGITAL BRIDGE</div>
-          <h3 data-i18n="p2Title">Beyond the Browser</h3>
-          <p data-i18n="p2Body">Deep experience unifying software with physical infrastructure: industrial gates, weighbridges, LPR cameras, biometric scanners, and edge compute nodes.</p>
+          <div class="card-index mono">02 · CROSS-LAYER FLUENCY</div>
+          <h3 data-i18n="ab2Title">Unblocked Across Every Layer</h3>
+          <p data-i18n="ab2Body">Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.</p>
         </article>
         <article class="card">
-          <div class="pillar-num mono">03 · OWNERSHIP TO PRODUCTION</div>
-          <h3 data-i18n="p3Title">Zero-Excuse Reliability</h3>
-          <p data-i18n="p3Body">Designing systems that handle real failure modes cleanly — offline fallbacks, idempotent transactions, auditable state transitions, and automated recovery.</p>
+          <div class="card-index mono">03 · TECHNICAL LEADERSHIP</div>
+          <h3 data-i18n="ab3Title">Multiplying Team Output</h3>
+          <p data-i18n="ab3Body">Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.</p>
         </article>
       </div>
     </section>
 
-    <section id="domains" class="section">
+    <!-- 3. Personality & Engineering Ethos -->
+    <section id="ethos" class="section reveal">
       <div class="section-head">
         <div>
-          <div class="kicker mono" data-i18n="domKicker">02 // PORTFOLIO OF WORK</div>
-          <h2 class="section-title" data-i18n="domTitle">Six Domains of Execution</h2>
+          <div class="kicker mono" data-i18n="etKicker">02 // PERSONALITY &amp; ETHOS</div>
+          <h2 class="section-title" data-i18n="etTitle">How I Think, Lead &amp; Build</h2>
         </div>
       </div>
 
-      <div class="domains-grid">
-        <article class="card domain-card">
-          <div>
-            <div class="domain-top">
-              <span class="domain-tag mono">01 · NATIONAL &amp; ENTERPRISE</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--muted)">HIGH TRUST</span>
-            </div>
-            <h3 style="margin-top:0.85rem" data-i18n="d1Title">National Infrastructure &amp; Enterprise Platforms</h3>
-            <p style="margin-top:0.45rem" data-i18n="d1Body">Mission-critical government customs clearance, manifest auditing, financial reconciliation, merchant gateways, and enterprise payroll platforms built for scale and strict compliance.</p>
-          </div>
-          <div class="systems-strip mono">
-            <span class="sys-pill">Iraqi Customs</span>
-            <span class="sys-pill">TradeQR</span>
-            <span class="sys-pill">WorldMerchant</span>
-            <span class="sys-pill">Banker &amp; Payroll</span>
-          </div>
-        </article>
+      <div class="voice-layout">
+        <div class="quote-card">
+          <p class="quote-text" data-i18n="etQuote">
+            “Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”
+          </p>
+          <div class="quote-sign mono" data-i18n="etSign">— ENGINEERING PHILOSOPHY · EARNED OVER A DECADE IN PRODUCTION</div>
+        </div>
 
-        <article class="card domain-card">
-          <div>
-            <div class="domain-top">
-              <span class="domain-tag mono">02 · AI VISION &amp; BIOMETRICS</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--muted)">EDGE TO CLOUD</span>
-            </div>
-            <h3 style="margin-top:0.85rem" data-i18n="d2Title">Computer Vision, OCR &amp; Identity Systems</h3>
-            <p style="margin-top:0.45rem" data-i18n="d2Body">Hybrid edge-to-cloud AI surveillance, automated passport and national ID extraction, facial verification workflows, and high-throughput KYC pipelines.</p>
+        <div class="traits-stack">
+          <div class="trait-item">
+            <h4 data-i18n="tr1Title">Pragmatic Over Performative</h4>
+            <p data-i18n="tr1Body">I favor strong typing, explicit contracts, and proven architecture over hype-driven complexity.</p>
           </div>
-          <div class="systems-strip mono">
-            <span class="sys-pill">EagleEye Vision</span>
-            <span class="sys-pill">Passport &amp; ID OCR</span>
-            <span class="sys-pill">Face ID &amp; WebKYC</span>
-            <span class="sys-pill">VLM Triage</span>
+          <div class="trait-item">
+            <h4 data-i18n="tr2Title">Calm in Uncharted Territory</h4>
+            <p data-i18n="tr2Body">Whether stepping into a high-stakes legacy core, an unfamiliar protocol, or a tight deadline, I focus on isolating root causes and shipping clean solutions.</p>
           </div>
-        </article>
-
-        <article class="card domain-card">
-          <div>
-            <div class="domain-top">
-              <span class="domain-tag mono">03 · INDUSTRIAL AUTOMATION</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--muted)">FIELD HARDWARE</span>
-            </div>
-            <h3 style="margin-top:0.85rem" data-i18n="d3Title">Smart Gates, ANPR &amp; Hardware Orchestration</h3>
-            <p style="margin-top:0.45rem" data-i18n="d3Body">Automated garage and border gate ecosystems unifying license-plate recognition, weighbridge scales, NFC credentials, and thermal ticketing into centralized operator consoles.</p>
+          <div class="trait-item">
+            <h4 data-i18n="tr3Title">Direct &amp; Collaborative</h4>
+            <p data-i18n="tr3Body">Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.</p>
           </div>
-          <div class="systems-strip mono">
-            <span class="sys-pill">Bexy Portal</span>
-            <span class="sys-pill">Garagat ANPR</span>
-            <span class="sys-pill">LPR &amp; Gate Control</span>
-            <span class="sys-pill">Weighbridge &amp; NFC</span>
-          </div>
-        </article>
-
-        <article class="card domain-card">
-          <div>
-            <div class="domain-top">
-              <span class="domain-tag mono">04 · REAL-TIME MEDIA</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--muted)">LOW LATENCY</span>
-            </div>
-            <h3 style="margin-top:0.85rem" data-i18n="d4Title">Voice, Video &amp; Distributed Streaming</h3>
-            <p style="margin-top:0.45rem" data-i18n="d4Body">Real-time communications infrastructure supporting multi-party voice/video rooms, live HLS broadcast delivery, and synchronized event telemetry.</p>
-          </div>
-          <div class="systems-strip mono">
-            <span class="sys-pill">Loop Media</span>
-            <span class="sys-pill">Talkz &amp; Bexy Voice</span>
-            <span class="sys-pill">Live Streaming</span>
-            <span class="sys-pill">Atmosphere</span>
-          </div>
-        </article>
-
-        <article class="card domain-card">
-          <div>
-            <div class="domain-top">
-              <span class="domain-tag mono">05 · COMMERCE &amp; CULTURE</span>
-              <a href="https://kodia.falah-dev.pro" target="_blank" rel="noopener noreferrer" class="domain-link mono">kodia.falah-dev.pro ↗</a>
-            </div>
-            <h3 style="margin-top:0.85rem" data-i18n="d5Title">Live Ticketing, Hospitality &amp; Consumer Apps</h3>
-            <p style="margin-top:0.45rem" data-i18n="d5Body">End-to-end digital products covering hospitality operations, e-commerce, and KØDIA — a full-scale ticketing, payment hold, and offline door-check-in platform.</p>
-          </div>
-          <div class="systems-strip mono">
-            <span class="sys-pill">KØDIA Platform</span>
-            <span class="sys-pill">Flamingo Hotels</span>
-            <span class="sys-pill">PinGo &amp; Khatm</span>
-            <span class="sys-pill">Door PWA</span>
-          </div>
-        </article>
-
-        <article class="card domain-card">
-          <div>
-            <div class="domain-top">
-              <span class="domain-tag mono">06 · TOOLING &amp; R&amp;D</span>
-              <span class="mono" style="font-size:0.74rem;color:var(--muted)">FOUNDATIONS</span>
-            </div>
-            <h3 style="margin-top:0.85rem" data-i18n="d6Title">Internal Frameworks, Emulators &amp; SDKs</h3>
-            <p style="margin-top:0.45rem" data-i18n="d6Body">Building clean architectural baselines, hardware pin emulators for offline edge testing, query tooling, and reusable service templates that accelerate delivery across teams.</p>
-          </div>
-          <div class="systems-strip mono">
-            <span class="sys-pill">GPIO Emulator</span>
-            <span class="sys-pill">DotnetArch</span>
-            <span class="sys-pill">JSqltreams</span>
-            <span class="sys-pill">Bifrost &amp; WebjASM</span>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section id="legacy" class="section">
+    <!-- 4. Selected Achievements by Sector -->
+    <section id="achievements" class="section reveal">
       <div class="section-head">
         <div>
-          <div class="kicker mono" data-i18n="legKicker">03 // DECADE TRAJECTORY</div>
-          <h2 class="section-title" data-i18n="legTitle">10+ Years of Continuous Delivery</h2>
+          <div class="kicker mono" data-i18n="acKicker">03 // TRACK RECORD &amp; IMPACT</div>
+          <h2 class="section-title" data-i18n="acTitle">Achievements Across Five Sectors</h2>
+          <p class="section-sub" data-i18n="acSub">A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.</p>
         </div>
       </div>
 
-      <div class="timeline-grid">
-        <article class="card">
-          <div class="era-years mono">2015 — 2018</div>
-          <h3 data-i18n="e1Title">Core Enterprise &amp; Community</h3>
-          <p data-i18n="e1Body">Built foundational hospitality, payroll, and financial systems while actively contributing architectural answers across Stack Overflow's engineering community.</p>
-        </article>
-        <article class="card">
-          <div class="era-years mono">2019 — 2022</div>
-          <h3 data-i18n="e2Title">Hardware, Biometrics &amp; Media</h3>
-          <p data-i18n="e2Body">Expanded into physical-world automation — integrating LPR gate systems, weighbridges, document/passport OCR, and real-time voice/video transport.</p>
-        </article>
-        <article class="card">
-          <div class="era-years mono">2023 — PRESENT</div>
-          <h3 data-i18n="e3Title">Systems Architecture &amp; Edge AI</h3>
-          <p data-i18n="e3Body">Leading architecture at Digital Logic across national customs platforms, hybrid edge-cloud AI surveillance (EagleEye), and commercial platforms like KØDIA.</p>
-        </article>
+      <div class="sector-explorer">
+        <div class="sector-tabs" role="tablist" id="sectorTabs"></div>
+        <div class="sector-panel" id="sectorPanel" role="tabpanel"></div>
       </div>
     </section>
 
-    <section id="contact" class="section">
+    <!-- 5. Contributions, Mentorship & Roots -->
+    <section id="contributions" class="section reveal">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="cnKicker">04 // CONTRIBUTIONS &amp; MENTORSHIP</div>
+          <h2 class="section-title" data-i18n="cnTitle">Leaving Teams Stronger Than I Found Them</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-index mono">PEOPLE &amp; CULTURE</div>
+          <h3 data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</h3>
+          <p data-i18n="c1Body">Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.</p>
+        </article>
+        <article class="card">
+          <div class="card-index mono">ECOSYSTEM &amp; STANDARDS</div>
+          <h3 data-i18n="c2Title">Shared Foundations &amp; Open Community</h3>
+          <p data-i18n="c2Body">Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.</p>
+        </article>
+      </div>
+
+      <div class="edu-strip">
+        <div>
+          <strong data-i18n="eduDeg">B.Sc. in Computer Science</strong> · <span data-i18n="eduUni">University of Kufa</span>
+        </div>
+        <div class="mono" style="font-size:0.78rem;color:var(--emerald)" data-i18n="eduExtra">
+          FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Direct Contact & Verified Channels -->
+    <section id="contact" class="section reveal">
       <div class="contact-card">
         <div>
-          <div class="kicker mono" data-i18n="cntKicker">04 // DIRECT CHANNEL</div>
-          <h2 class="section-title" data-i18n="cntTitle">Open for serious engineering &amp; architecture.</h2>
-          <p style="color: var(--muted); margin-top: 0.45rem;" data-i18n="cntSub">
-            Advisory, system architecture, complex hardware-software integrations, and full-lifecycle product delivery.
+          <div class="kicker mono" data-i18n="ctKicker">05 // DIRECT CONTACT</div>
+          <h2 class="section-title" data-i18n="ctTitle">Let's talk architecture, leadership, or product delivery.</h2>
+          <p style="color: var(--text-soft); margin-top: 0.65rem;" data-i18n="ctSub">
+            Available for Senior / Principal Engineering leadership, technical advisory, and high-impact system architecture.
           </p>
+          <div style="margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <a href="https://wa.me/9647814968474" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="btnWhatsapp">Message on WhatsApp ↗</a>
+            <button id="copyEmailBtn" type="button" class="btn btn-ghost mono" data-i18n="btnCopyEmail">Copy Email</button>
+            <a href="https://kodia.falah-dev.pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono" data-i18n="btnLiveShowcase">Live Product Showcase ↗</a>
+          </div>
         </div>
 
-        <div class="contact-actions">
-          <a href="mailto:FalahH.Abbas@gmail.com" class="btn btn-primary mono">FalahH.Abbas@gmail.com</a>
-          <button id="copyEmailBtn" type="button" class="btn btn-ghost mono" data-i18n="copyEmail">Copy Email</button>
-          <a href="https://github.com/FalahHAbbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub ↗</a>
-          <a href="https://stackoverflow.com/users/9156096/falah-h-abbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">Stack Overflow ↗</a>
+        <div class="contact-channels">
+          <a href="mailto:FalahH.Abbas@gmail.com" class="channel-row">
+            <span class="channel-lbl mono" data-i18n="chEmail">Email</span>
+            <span class="channel-val mono">FalahH.Abbas@gmail.com</span>
+          </a>
+          <a href="tel:+9647814968474" class="channel-row">
+            <span class="channel-lbl mono" data-i18n="chPhone">Phone / WhatsApp</span>
+            <span class="channel-val mono">+964 781 496 8474</span>
+          </a>
+          <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-lbl mono">LinkedIn</span>
+            <span class="channel-val mono">in/falah-h-abbas-234375ab ↗</span>
+          </a>
+          <a href="https://github.com/FalahHAbbas" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-lbl mono">GitHub</span>
+            <span class="channel-val mono">github.com/FalahHAbbas ↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -720,123 +841,309 @@
 
   <footer>
     <div class="container footer-inner mono">
-      <span>© <span id="yr"></span> FALAH H. ABBAS · BAGHDAD, IQ</span>
-      <span data-i18n="footerTag">10+ YEARS OF SYSTEMS ENGINEERING</span>
+      <span>© <span id="yr"></span> FALAH H. ABBAS · BAGHDAD, IRAQ</span>
+      <span data-i18n="footerTag">SENIOR SOFTWARE ENGINEER &amp; TECHNICAL LEAD</span>
     </div>
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
   <script>
+    const sectorsData = {
+      en: [
+        {
+          era: '2023 — PRESENT',
+          tab: 'Enterprise Ecosystems & AI',
+          role: 'Senior Software Engineer & Technical Lead',
+          hint: 'Baghdad Enterprise & Digital Solutions Sector',
+          title: 'Leading Engineering Teams & Modern Platform Architecture',
+          body: 'Setting technical direction, defining company-wide stacks and environments, hiring and mentoring engineers, and architecting flagship distributed backends, unified identity/authentication suites, intelligent vision workflows, and commercial platforms.',
+          impacts: [
+            'Established standardized backend, mobile, and deployment workflows adopted across multiple product squads.',
+            'Hired, onboarded, and mentored new engineers into self-sufficient full-lifecycle contributors.',
+            'Architected end-to-end commercial platforms, automated exchange/yard operations, and enterprise authentication ecosystems.'
+          ]
+        },
+        {
+          era: '2022 — 2023',
+          tab: 'Urban Mobility & SaaS',
+          role: 'Technical Lead & Senior Backend Engineer',
+          hint: 'Ride-Hailing, On-Demand Dispatch & Enterprise Integration',
+          title: 'Directing Multi-Team Mobility, POS & Microservice Ecosystems',
+          body: 'Led both internal developers and outsourced engineering partners to deliver high-availability consumer mobility apps, agent dispatch consoles, point-of-sale terminals, and enterprise workflow integrations.',
+          impacts: [
+            'Supervised cross-functional mobile, desktop, and backend delivery across parallel product tracks.',
+            'Designed core agent backends, cross-platform operational consoles, and field POS software.',
+            'Delivered microservice APIs and enterprise management integrations under tight commercial timelines.'
+          ]
+        },
+        {
+          era: '2021 — 2022',
+          tab: 'Telecom, ISP & Ticketing',
+          role: 'Senior Software Engineer',
+          hint: 'Regional ISP & Digital Entertainment Infrastructure',
+          title: 'High-Availability Subscriber, Media & Ticketing Platforms',
+          body: 'Engineered core backend platforms powering ISP subscriber ecosystems, large-venue ticketing, content sharing, and biometric customer onboarding.',
+          impacts: [
+            'Built resilient ticketing and venue reservation backends paired with cross-platform customer apps.',
+            'Delivered internal ISP service APIs and high-volume digital media distribution platforms.',
+            'Integrated mobile biometric verification to streamline secure subscriber registration.'
+          ]
+        },
+        {
+          era: '2019 — 2021',
+          tab: 'National FinTech & Banking',
+          role: 'Senior Software Engineer',
+          hint: 'Electronic Payments, State Banking & Civil Registry Ecosystem',
+          title: 'Mission-Critical Financial Scoring & Public-Sector Platforms',
+          body: 'Developed high-assurance financial and civil-service platforms operating at national scale within Iraq’s leading electronic-payment and state-banking ecosystem.',
+          impacts: [
+            'Engineered automated whitelist and credit-eligibility scoring systems supporting state bank loan issuance.',
+            'Delivered national pension processing and public-health vital records certification workflows.',
+            'Designed auditable, high-integrity data pipelines meeting strict regulatory and financial standards.'
+          ]
+        },
+        {
+          era: '2016 — 2018',
+          tab: 'Mobile & Connected Roots',
+          role: 'Software & Mobile Application Engineer',
+          hint: 'Commercial Software Houses & Independent Delivery',
+          title: 'Full-Stack Foundations Across Marketplaces & Smart Environments',
+          body: 'Built end-to-end mobile products and supporting backend APIs from the ground up — cultivating the cross-layer versatility that anchors my architectural leadership today.',
+          impacts: [
+            'Shipped multi-vendor e-commerce marketplaces, local service directories, and client financial-statement apps.',
+            'Designed early connected smart-environment controllers bridging mobile interfaces with real-world automation.',
+            'Combined Computer Science fundamentals with continuous independent consulting and remote delivery.'
+          ]
+        }
+      ],
+      ar: [
+        {
+          era: '2023 — الحاضر',
+          tab: 'المنصات المؤسسية والذكاء الاصطناعي',
+          role: 'مهندس برمجيات أقدم وقائد تقني',
+          hint: 'قطاع الحلول الرقمية والمنصات المؤسسية · بغداد',
+          title: 'قيادة الفرق الهندسية وتصميم معمارية المنصات الحديثة',
+          body: 'تحديد التوجه التقني واختيار بيئات العمل، استقطاب وتدريب المهندسين، وتصميم الأنظمة الخلفية الموزعة ومنظومات التوثيق الموحدة والمنصات التجارية المتكاملة.',
+          impacts: [
+            'إرساء معايير موحدة لتطوير الخوادم وتطبيقات الهواتف والنشر السحابي عبر فرق العمل.',
+            'توظيف وتأهيل وتوجيه المطورين الجدد لتحويلهم إلى عناصر مستقلة عالية الإنتاجية.',
+            'تطوير منصات تجارية متكاملة وأنظمة تحقق وهوية رقمية عالية الاعتمادية.'
+          ]
+        },
+        {
+          era: '2022 — 2023',
+          tab: 'النقل الذكي والأنظمة السحابية',
+          role: 'قائد تقني ومهندس أنظمة أقدم',
+          hint: 'قطاع تطبيقات النقل الفوري والخدمات المؤسسية',
+          title: 'إدارة فرق متعددة لمنظومات النقل ونقاط البيع والخدمات المصغرة',
+          body: 'الإشراف التقني على الفرق الداخلية والخارجية لبناء تطبيقات النقل الذكي، لوحات إدارة الوكلاء، تطبيقات نقاط البيع، وتكامل الأنظمة المؤسسية.',
+          impacts: [
+            'قيادة مسارات تطوير متوازية عبر تطبيقات الهواتف وسطح المكتب والواجهات البرمجية.',
+            'تصميم وتنفيذ الأنظمة المحورية لإدارة الوكلاء وتطبيقات نقاط البيع الميدانية.',
+            'بناء خدمات مصغرة وتكاملات مؤسسية ضمن جداول زمنية تنافسية.'
+          ]
+        },
+        {
+          era: '2021 — 2022',
+          tab: 'الاتصالات وتزويد الإنترنت',
+          role: 'مهندس برمجيات أقدم',
+          hint: 'قطاع مزودي خدمة الإنترنت والمنصات الترفيهية',
+          title: 'منصات عالية الإتاحة لخدمات المشتركين والتذاكر والمحتوى',
+          body: 'تطوير الأنظمة الخلفية المشغّلة لخدمات مزودي الإنترنت، منصات الحجز والتذاكر، مشاركة المحتوى، والتوثيق الحيوي للمشتركين.',
+          impacts: [
+            'بناء منظومات تذاكر وحجوزات متكاملة مع تطبيقات هواتف ذكية سلسة.',
+            'تطوير واجهات برمجية داخلية ومنصات محتوى تخدم شريحة واسعة من المستخدمين.',
+            'دمج تقنيات التحقق الحيوي لتسريع وتأمين إجراءات تسجيل المشتركين.'
+          ]
+        },
+        {
+          era: '2019 — 2021',
+          tab: 'التقنية المالية والقطاع المصرفي',
+          role: 'مهندس برمجيات أقدم',
+          hint: 'منظومة الدفع الإلكتروني والمصارف والخدمات المدنية',
+          title: 'أنظمة التقييم الائتماني والمنصات الحكومية واسعة النطاق',
+          body: 'المساهمة في بناء أنظمة مالية وخدمية وطنية تعمل على مستوى ملايين المواطنين ضمن كبرى منظومات الدفع الإلكتروني والمصارف في العراق.',
+          impacts: [
+            'تطوير نظام التقييم والأهلية الائتمانية المؤتمت لمنح القروض المصرفية.',
+            'بناء أنظمة التقاعد وتوثيق السجلات الحيوية للقطاع الصحي العام.',
+            'تصميم مسارات بيانات دقيقة وقابلة للتدقيق وفق أعلى المعايير التنظيمية والمالية.'
+          ]
+        },
+        {
+          era: '2016 — 2018',
+          tab: 'التأسيس وتطبيقات الهواتف',
+          role: 'مهندس برمجيات وتطبيقات هواتف',
+          hint: 'شركات البرمجيات التجارية والمشاريع المستقلة',
+          title: 'بناء الأسس المتكاملة عبر المتاجر الرقمية والأنظمة المتصلة',
+          body: 'تطوير تطبيقات الهواتف الأصيلة والواجهات الخلفية من الصفر — وهي المرحلة التي صقلت المرونة الهندسية عبر مختلف طبقات البرمجيات.',
+          impacts: [
+            'إطلاق منصات تجارة إلكترونية متعددة التجار وتطبيقات خدمات محلية وكشوفات مالية.',
+            'تصميم وحدات تحكم وتطبيقات بيئات ذكية تربط الهواتف بالأنظمة المتصلة.',
+            'دمج التأهيل الأكاديمي في علوم الحاسوب مع تنفيذ عشرات المشاريع المستقلة عن بُعد.'
+          ]
+        }
+      ]
+    };
+
     const i18n = {
       en: {
         brandName: 'Falah H. Abbas',
-        navOversight: 'Oversight',
-        navDomains: 'Domains',
-        navLegacy: '10+ Years',
-        navContact: 'Connect',
-        heroBadge: 'SENIOR SYSTEMS ARCHITECT · 10+ YEARS',
-        heroOrg: 'DIGITAL LOGIC · BAGHDAD, IQ',
-        heroTitle: 'Architecting <span class="accent">dependable</span> systems across national, physical, and cloud scale.',
-        heroLead: 'Over a decade of engineering leadership spanning national customs & enterprise infrastructure, edge AI vision, industrial gate & hardware automation, real-time media platforms, and high-trust commercial products.',
-        ctaDomains: 'Explore Engineering Domains ↓',
-        m1Lbl: 'Production Engineering Legacy',
-        m2Lbl: 'Services & Systems Shipped',
-        m3Lbl: 'Gov · AI · Hardware · Media · Commerce',
-        m4Lbl: 'Architecture to Live Ops',
-        ovKicker: '01 // ENGINEERING OVERSIGHT',
-        ovTitle: 'Principles Earned in Production',
-        p1Title: 'Operational Clarity First',
-        p1Body: 'Every technical decision answers to uptime, concurrency safety, latency budgets, and long-term maintainability — never passing framework trends.',
-        p2Title: 'Beyond the Browser',
-        p2Body: 'Deep experience unifying software with physical infrastructure: industrial gates, weighbridges, LPR cameras, biometric scanners, and edge compute nodes.',
-        p3Title: 'Zero-Excuse Reliability',
-        p3Body: 'Designing systems that handle real failure modes cleanly — offline fallbacks, idempotent transactions, auditable state transitions, and automated recovery.',
-        domKicker: '02 // PORTFOLIO OF WORK',
-        domTitle: 'Six Domains of Execution',
-        d1Title: 'National Infrastructure & Enterprise Platforms',
-        d1Body: 'Mission-critical government customs clearance, manifest auditing, financial reconciliation, merchant gateways, and enterprise payroll platforms built for scale and strict compliance.',
-        d2Title: 'Computer Vision, OCR & Identity Systems',
-        d2Body: 'Hybrid edge-to-cloud AI surveillance, automated passport and national ID extraction, facial verification workflows, and high-throughput KYC pipelines.',
-        d3Title: 'Smart Gates, ANPR & Hardware Orchestration',
-        d3Body: 'Automated garage and border gate ecosystems unifying license-plate recognition, weighbridge scales, NFC credentials, and thermal ticketing into centralized operator consoles.',
-        d4Title: 'Voice, Video & Distributed Streaming',
-        d4Body: 'Real-time communications infrastructure supporting multi-party voice/video rooms, live HLS broadcast delivery, and synchronized event telemetry.',
-        d5Title: 'Live Ticketing, Hospitality & Consumer Apps',
-        d5Body: 'End-to-end digital products covering hospitality operations, e-commerce, and KØDIA — a full-scale ticketing, payment hold, and offline door-check-in platform.',
-        d6Title: 'Internal Frameworks, Emulators & SDKs',
-        d6Body: 'Building clean architectural baselines, hardware pin emulators for offline edge testing, query tooling, and reusable service templates that accelerate delivery across teams.',
-        legKicker: '03 // DECADE TRAJECTORY',
-        legTitle: '10+ Years of Continuous Delivery',
-        e1Title: 'Core Enterprise & Community',
-        e1Body: "Built foundational hospitality, payroll, and financial systems while actively contributing architectural answers across Stack Overflow's engineering community.",
-        e2Title: 'Hardware, Biometrics & Media',
-        e2Body: 'Expanded into physical-world automation — integrating LPR gate systems, weighbridges, document/passport OCR, and real-time voice/video transport.',
-        e3Title: 'Systems Architecture & Edge AI',
-        e3Body: 'Leading architecture at Digital Logic across national customs platforms, hybrid edge-cloud AI surveillance (EagleEye), and commercial platforms like KØDIA.',
-        cntKicker: '04 // DIRECT CHANNEL',
-        cntTitle: 'Open for serious engineering & architecture.',
-        cntSub: 'Advisory, system architecture, complex hardware-software integrations, and full-lifecycle product delivery.',
-        copyEmail: 'Copy Email',
+        navAbilities: 'Abilities',
+        navEthos: 'Ethos',
+        navAchievements: 'Achievements',
+        navContrib: 'Contributions',
+        navContact: 'Contact',
+        heroBadge: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD',
+        heroLoc: 'BAGHDAD, IRAQ · 10+ YEARS',
+        heroTitle: 'A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.',
+        heroLead: 'I architect resilient backend ecosystems, craft intuitive mobile and web experiences, and lead engineering teams from ambiguous early ideas to calm, enduring production systems.',
+        ctaConnect: 'Start a Conversation ↓',
+        m1Lbl: 'Continuous Engineering',
+        m2Lbl: 'In-House & Distributed Teams',
+        m3Lbl: 'FinTech · Telecom · Enterprise',
+        m4Lbl: 'Architecture to Live Impact',
+        abKicker: '01 // CORE ABILITIES',
+        abTitle: 'What I Bring to Complex Organizations',
+        abSub: 'Technology stacks evolve; architectural judgment, system clarity, and execution discipline compound over time.',
+        ab1Title: 'System Design That Endures',
+        ab1Body: 'Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.',
+        ab2Title: 'Unblocked Across Every Layer',
+        ab2Body: 'Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.',
+        ab3Title: 'Multiplying Team Output',
+        ab3Body: 'Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.',
+        etKicker: '02 // PERSONALITY & ETHOS',
+        etTitle: 'How I Think, Lead & Build',
+        etQuote: "“Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”",
+        etSign: '— ENGINEERING PHILOSOPHY · EARNED OVER A DECADE IN PRODUCTION',
+        tr1Title: 'Pragmatic Over Performative',
+        tr1Body: 'I favor strong typing, explicit contracts, and proven architecture over hype-driven complexity.',
+        tr2Title: 'Calm in Uncharted Territory',
+        tr2Body: 'Whether stepping into a high-stakes legacy core, an unfamiliar protocol, or a tight deadline, I focus on isolating root causes and shipping clean solutions.',
+        tr3Title: 'Direct & Collaborative',
+        tr3Body: 'Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.',
+        acKicker: '03 // TRACK RECORD & IMPACT',
+        acTitle: 'Achievements Across Five Sectors',
+        acSub: 'A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.',
+        cnKicker: '04 // CONTRIBUTIONS & MENTORSHIP',
+        cnTitle: 'Leaving Teams Stronger Than I Found Them',
+        c1Title: 'Hiring, Onboarding & Mentoring Engineers',
+        c1Body: 'Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.',
+        c2Title: 'Shared Foundations & Open Community',
+        c2Body: "Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.",
+        eduDeg: 'B.Sc. in Computer Science',
+        eduUni: 'University of Kufa',
+        eduExtra: 'FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016',
+        ctKicker: '05 // DIRECT CONTACT',
+        ctTitle: "Let's talk architecture, leadership, or product delivery.",
+        ctSub: 'Available for Senior / Principal Engineering leadership, technical advisory, and high-impact system architecture.',
+        btnWhatsapp: 'Message on WhatsApp ↗',
+        btnCopyEmail: 'Copy Email',
+        btnLiveShowcase: 'Live Product Showcase ↗',
+        chEmail: 'Email',
+        chPhone: 'Phone / WhatsApp',
         copied: 'Copied FalahH.Abbas@gmail.com',
-        footerTag: '10+ YEARS OF SYSTEMS ENGINEERING',
+        footerTag: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD'
       },
       ar: {
         brandName: 'فلاح حسن عباس',
-        navOversight: 'الرؤية الهندسية',
-        navDomains: 'المجالات',
-        navLegacy: 'أكثر من 10 سنوات',
+        navAbilities: 'القدرات',
+        navEthos: 'المنهجية',
+        navAchievements: 'الإنجازات',
+        navContrib: 'الإسهامات',
         navContact: 'التواصل',
-        heroBadge: 'معماري أنظمة أول · +10 سنوات خبرة',
-        heroOrg: 'DIGITAL LOGIC · بغداد، العراق',
-        heroTitle: 'هندسة أنظمة <span class="accent">موثوقة</span> على مستوى المؤسسات والعتاد والسحابة.',
-        heroLead: 'أكثر من عقد في قيادة وبناء البرمجيات الإنتاجية — من البنى التحتية الجمركية والمؤسسية إلى الذكاء الاصطناعي الطرفي، وأتمتة البوابات والعتاد الصناعي، ومنصات البث الحي، والمنتجات التجارية.',
-        ctaDomains: 'استكشف مجالات التنفيذ ↓',
-        m1Lbl: 'خبرة إنتاجية متواصلة',
-        m2Lbl: 'نظاماً وخدمة منشورة',
-        m3Lbl: 'حكومي · ذكاء · عتاد · وسائط · تجارة',
-        m4Lbl: 'من التصميم إلى التشغيل الفعلي',
-        ovKicker: '01 // الرؤية والقيادة الهندسية',
-        ovTitle: 'مبادئ صقلتها بيئات الإنتاج',
-        p1Title: 'الاعتمادية قبل التقنيات العابرة',
-        p1Body: 'كل قرار معماري يخضع للاستقرار، أمان التزامن، زمن الاستجابة، وسهولة الصيانة بعيداً عن ملاحقة الصيحات المؤقتة.',
-        p2Title: 'ربط البرمجيات بالعالم المادي',
-        p2Body: 'خبرة عملية عميقة في توحيد البرمجيات مع البوابات الذكية، الموازين الجسرية، كاميرات قراءة اللوحات، والماسحات الحيوية.',
-        p3Title: 'مسؤولية كاملة حتى التشغيل',
-        p3Body: 'تصميم أنظمة تتعامل مع الأعطال الحقيقية بسلاسة — عمل بلا إنترنت، معاملات آمنة، وسجلات تدقيق غير قابلة للتلاعب.',
-        domKicker: '02 // سجل الأعمال',
-        domTitle: 'ستة مجالات تنفيذ رئيسية',
-        d1Title: 'البنى التحتية الوطنية والأنظمة المؤسسية',
-        d1Body: 'منصات التخليص الجمركي، تدقيق المنافيست، التسويات المالية، بوابات الدفع التجاري، وأنظمة الرواتب المصممة للعمل تحت ضغط عالٍ.',
-        d2Title: 'الرؤية الحاسوبية والتحقق من الهوية',
-        d2Body: 'أنظمة مراقبة هجينة بالذكاء الاصطناعي من الطرفية إلى السحابة، استخراج بيانات الجوازات والهويات، والتحقق البيومتري.',
-        d3Title: 'أتمتة البوابات الذكية والعتاد الصناعي',
-        d3Body: 'منظومات متكاملة للمرائب والمنافذ تجمع بين قراءة لوحات المركبات ANPR، الموازين، بطاقات NFC، وإدارة الطوابع الحرارية.',
-        d4Title: 'منصات الصوت والفيديو والبث المباشر',
-        d4Body: 'بنى اتصالات فورية تدعم غرف الصوت والفيديو متعددة الأطراف، البث المباشر، ومزامنة الأحداث بالزمن الحقيقي.',
-        d5Title: 'التذاكر الحية والضيافة وتطبيقات المستهلكين',
-        d5Body: 'منتجات رقمية متكاملة تشمل إدارة الفنادق والتجارة الإلكترونية ومنصة KØDIA للتذاكر وبوابات الدخول دون إنترنت.',
-        d6Title: 'الأدوات الهندسية والمحاكيات والبحث والتطوير',
-        d6Body: 'بناء القوالب المعمارية، محاكيات العتاد للاختبار دون اتصال، وأدوات البرمجة التي تسرّع وتوحّد جودة العمل عبر الفرق.',
-        legKicker: '03 // المسار عبر عقدٍ كامل',
-        legTitle: 'أكثر من عشر سنوات من التسليم المستمر',
-        e1Title: 'الأنظمة المؤسسية والمجتمع التقني',
-        e1Body: 'بناء أنظمة الضيافة والرواتب والمالية الأساسية مع مشاركة نشطة في مجتمع Stack Overflow منذ أكثر من عقد.',
-        e2Title: 'العتاد الصناعي والوسائط الفورية',
-        e2Body: 'التوسع نحو الأتمتة الميدانية — ربط بوابات ANPR، الموازين، قراءة الوثائق OCR، ومنصات البث والاتصال الفوري.',
-        e3Title: 'قيادة المعمارية والذكاء الطرفي',
-        e3Body: 'قيادة المعمارية التقنية في Digital Logic عبر منصات الجمارك الوطنية، المراقبة الذكية EagleEye، ومنصة KØDIA.',
-        cntKicker: '04 // قناة تواصل مباشرة',
-        cntTitle: 'متاح للاستشارات المعمارية والمشاريع الجادة.',
-        cntSub: 'تصميم البنى التحتية، تكامل البرمجيات والعتاد، وبناء المنتجات من الفكرة حتى الإطلاق الحي.',
-        copyEmail: 'نسخ البريد',
+        heroBadge: 'مهندس برمجيات أقدم وقائد تقني',
+        heroLoc: 'بغداد، العراق · +10 سنوات خبرة',
+        heroTitle: 'عقدٌ من تحويل التحديات المعقدة إلى برمجيات <span class="accent">يُعتمد عليها</span> — وبناء الفرق التي تقودها.',
+        heroLead: 'أصمّم الأنظمة الخلفية عالية الاعتمادية، وأبني تطبيقات الهواتف والويب الحديثة، وأقود الفرق الهندسية من الأفكار الأولية حتى التشغيل المستقر على نطاق واسع.',
+        ctaConnect: 'تواصل معي ↓',
+        m1Lbl: 'خبرة هندسية متواصلة',
+        m2Lbl: 'قيادة فرق داخلية وخارجية',
+        m3Lbl: 'المصارف · الاتصالات · المؤسسات',
+        m4Lbl: 'من التصميم إلى الأثر الفعلي',
+        abKicker: '01 // القدرات الجوهرية',
+        abTitle: 'ما أقدّمه للمؤسسات والمشاريع الكبرى',
+        abSub: 'تتغير الأدوات باستمرار، لكن الحكم المعماري السليم، وضوح التصميم، والانضباط التنفيذي هي القيمة التي تتراكم عبر السنين.',
+        ab1Title: 'تصميم معماري يدوم طويلاً',
+        ab1Body: 'رسم حدود واضحة للخدمات، اختيار التقنيات الأنسب واقعياً، وبناء أنظمة خلفية عالية التزامن تظل قابلة للفهم والتطوير لسنوات.',
+        ab2Title: 'تمكّن شامل عبر كل الطبقات',
+        ab2Body: 'الانتقال بسلاسة بين الخوادم المؤسسية، تطبيقات الهواتف الأصيلة والمتعددة المنصات، تطبيقات الويب الحديثة، والأتمتة الذكية دون عوائق.',
+        ab3Title: 'قيادة تقنية تضاعف أثر الفريق',
+        ab3Body: 'مواءمة الأهداف مع أصحاب المصلحة، تقسيم المتطلبات المعقدة إلى مراحل قابلة للتسليم، الإشراف على الفرق، ورفع جودة الكود.',
+        etKicker: '02 // الشخصية والمنهج الهندسي',
+        etTitle: 'كيف أفكّر وأقود وأبني',
+        etQuote: '«الهندسة الجيدة ليست استعراضاً لمدى تعقيد النظام — بل احتواء التعقيد بحيث يبدو المنتج سلساً للمستخدم، ويتحرك الفريق بثقة، وتبقى بيئة الإنتاج هادئة ومستقرة.»',
+        etSign: '— فلسفة هندسية صقلتها أكثر من عشر سنوات في بيئات الإنتاج',
+        tr1Title: 'الواقعية قبل البهرجة التقنية',
+        tr1Body: 'أفضّل الأنظمة الواضحة، العقود البرمجية الصريحة، والمعماريات المختبرة على التعقيد المدفوع بالموضة.',
+        tr2Title: 'هدوء وحسم في المساحات الجديدة',
+        tr2Body: 'سواء أمام نظام محوري معقد أو متطلب غير مألوف أو جدول زمني ضيق، أركّز على تشخيص الجذور وتقديم حلول نظيفة.',
+        tr3Title: 'تواصل صريح وتوجيه بلا أنانية',
+        tr3Body: 'نقاش شفاف للمفاضلات التقنية مع الإدارة، مصحوب بتوجيه صبور وداعم يمكّن المهندسين من النمو.',
+        acKicker: '03 // السجل المهني والأثر',
+        acTitle: 'إنجازات عبر خمسة قطاعات رئيسية',
+        acSub: 'مسيرة متدرجة المسؤولية عبر أكثر من عقد — من بناء التطبيقات والخدمات الأساسية إلى قيادة المعمارية والفرق المتعددة.',
+        cnKicker: '04 // الإسهامات وبناء الكفاءات',
+        cnTitle: 'ترك الفرق أقوى مما كانت عليه',
+        c1Title: 'استقطاب وتدريب وتوجيه المهندسين',
+        c1Body: 'إجراء المقابلات وتوظيف وتدريب عشرات المطورين عبر عدة شركات — مع ترسيخ مراجعات الكود والأنماط المعمارية النظيفة لبناء مهندسين مستقلين.',
+        c2Title: 'إرساء الأسس والمساهمة المجتمعية',
+        c2Body: 'توحيد بيئات العمل وأنظمة الهوية والقوالب المعمارية داخلياً، إلى جانب أكثر من عقد من المساهمة في Stack Overflow و GitHub والمجتمع التقني العراقي.',
+        eduDeg: 'بكالوريوس علوم الحاسوب',
+        eduUni: 'جامعة الكوفة',
+        eduExtra: 'خريج FIKRA SPACE · مساهم نشط في المجتمع التقني منذ 2016',
+        ctKicker: '05 // تواصل مباشر',
+        ctTitle: 'لنتحدث حول المعمارية، القيادة التقنية، أو بناء المنتجات.',
+        ctSub: 'متاح لأدوار القيادة الهندسية العليا، الاستشارات المعمارية، وتصميم الأنظمة ذات الأثر العالي.',
+        btnWhatsapp: 'مراسلة عبر واتساب ↗',
+        btnCopyEmail: 'نسخ البريد',
+        btnLiveShowcase: 'نموذج منتج حي ↗',
+        chEmail: 'البريد الإلكتروني',
+        chPhone: 'الهاتف / واتساب',
         copied: 'تم نسخ البريد الإلكتروني',
-        footerTag: 'أكثر من 10 سنوات في هندسة الأنظمة',
+        footerTag: 'مهندس برمجيات أقدم وقائد تقني'
       }
     };
 
     let lang = localStorage.getItem('falah_lang') === 'ar' ? 'ar' : 'en';
+    let activeSectorIdx = 0;
+
     const langBtn = document.getElementById('langToggle');
+    const tabsEl = document.getElementById('sectorTabs');
+    const panelEl = document.getElementById('sectorPanel');
+
+    function renderSectors() {
+      const list = sectorsData[lang];
+      tabsEl.innerHTML = list.map((s, idx) => `
+        <button type="button" role="tab" aria-selected="${idx === activeSectorIdx}" class="sector-tab ${idx === activeSectorIdx ? 'active' : ''}" data-idx="${idx}">
+          <span class="sector-tab-era mono">${s.era}</span>
+          <span class="sector-tab-name">${s.tab}</span>
+        </button>
+      `).join('');
+
+      tabsEl.querySelectorAll('.sector-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSectorIdx = Number(btn.getAttribute('data-idx'));
+          renderSectors();
+        });
+      });
+
+      const cur = list[activeSectorIdx];
+      panelEl.innerHTML = `
+        <div>
+          <div class="panel-header">
+            <span class="panel-role">${cur.role}</span>
+            <span class="panel-hint mono">${cur.hint}</span>
+          </div>
+          <h3 class="panel-title">${cur.title}</h3>
+          <p class="panel-body">${cur.body}</p>
+        </div>
+        <ul class="impact-list">
+          ${cur.impacts.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+    }
+
     function applyLang() {
       const dict = i18n[lang];
       document.documentElement.lang = lang;
@@ -850,8 +1157,10 @@
         const k = el.getAttribute('data-i18n-html');
         if (dict[k]) el.innerHTML = dict[k];
       });
+      renderSectors();
       localStorage.setItem('falah_lang', lang);
     }
+
     langBtn.addEventListener('click', () => {
       lang = lang === 'en' ? 'ar' : 'en';
       applyLang();
@@ -860,6 +1169,7 @@
 
     document.getElementById('yr').textContent = new Date().getFullYear();
 
+    // Hero pointer spotlight
     const heroCard = document.getElementById('heroCard');
     heroCard.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
@@ -868,6 +1178,7 @@
       heroCard.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
     }, { passive: true });
 
+    // Copy email toast
     const toast = document.getElementById('toast');
     let toastTimer;
     document.getElementById('copyEmailBtn').addEventListener('click', async () => {
@@ -880,6 +1191,18 @@
       } catch {}
     });
 
+    // Section scroll-reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // Compositor-only passive scroll telemetry
     const bgGrid = document.getElementById('bgGrid');
     const orbE = document.getElementById('orbE');
     const orbA = document.getElementById('orbA');
@@ -891,9 +1214,9 @@
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, y / max));
       scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
-      bgGrid.style.transform = `translate3d(0, ${(-(y * 0.05) % 88).toFixed(1)}px, 0)`;
-      orbE.style.transform = `translate3d(${(p * 18).toFixed(2)}vw, ${(p * 20).toFixed(2)}vh, 0)`;
-      orbA.style.transform = `translate3d(${(-p * 16).toFixed(2)}vw, ${(-p * 18).toFixed(2)}vh, 0)`;
+      bgGrid.style.transform = `translate3d(0, ${(-(y * 0.04) % 96).toFixed(1)}px, 0)`;
+      orbE.style.transform = `translate3d(${(p * 16).toFixed(2)}vw, ${(p * 18).toFixed(2)}vh, 0)`;
+      orbA.style.transform = `translate3d(${(-p * 14).toFixed(2)}vw, ${(-p * 16).toFixed(2)}vh, 0)`;
     }
     window.addEventListener('scroll', () => {
       if (!ticking) {
