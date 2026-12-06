@@ -412,100 +412,137 @@
       color: var(--muted);
     }
 
-    /* 03: Scroll-Driven Sticky Parallax Track Record */
-    .sector-explorer {
+    /* 03: Pinned One-by-One Scroll Stage (Track Record & Impact) */
+    .sector-track {
+      position: relative;
+      height: 420vh;
+    }
+    .sector-sticky-stage {
+      position: sticky;
+      top: 84px;
+      height: calc(100vh - 108px);
+      min-height: 520px;
+      max-height: 760px;
       display: grid;
       grid-template-columns: 340px 1fr;
       gap: clamp(1.5rem, 3.5vw, 3rem);
-      align-items: start;
-    }
-    .sector-sticky {
-      position: sticky;
-      top: 94px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-    .sector-era-ghost {
-      font-size: clamp(2.6rem, 4.5vw, 3.8rem);
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      color: rgba(16, 185, 129, 0.14);
-      user-select: none;
-      will-change: transform;
-    }
-    .sector-progress-rail {
-      height: 2px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-pill);
+      align-items: center;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(13, 17, 23, 0.9), rgba(18, 24, 33, 0.72));
+      border: 1px solid var(--border-strong);
       overflow: hidden;
     }
-    .sector-progress-fill {
-      height: 100%;
+    .sector-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+    .sector-era-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .sector-era-ghost {
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--emerald);
+      user-select: none;
+    }
+    .sector-step-num {
+      font-size: 0.76rem;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+    }
+    .sector-progress-rail {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .sector-tick {
+      height: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .sector-tick s {
+      display: block;
       width: 100%;
+      height: 100%;
       background: linear-gradient(90deg, var(--emerald), var(--amber));
       transform-origin: left center;
-      transform: scaleX(0.08);
+      transform: scaleX(0);
       will-change: transform;
     }
-    [dir="rtl"] .sector-progress-fill { transform-origin: right center; }
+    [dir="rtl"] .sector-tick s { transform-origin: right center; }
     .sector-tabs {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
     .sector-tab {
       text-align: start;
-      padding: 0.85rem 1.05rem;
+      padding: 0.72rem 0.95rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(7, 9, 13, 0.55);
       transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
     }
     .sector-tab:hover { border-color: var(--border-strong); transform: translateX(3px); }
     [dir="rtl"] .sector-tab:hover { transform: translateX(-3px); }
     .sector-tab.active {
       background: var(--emerald-dim);
-      border-color: rgba(16, 185, 129, 0.52);
+      border-color: rgba(16, 185, 129, 0.55);
     }
     .sector-tab-era {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--amber);
-      margin-bottom: 0.16rem;
+      margin-bottom: 0.12rem;
     }
     .sector-tab-name {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text);
     }
-    .sector-stream {
+    .sector-stage-deck {
+      position: relative;
+      height: 100%;
+      min-height: 360px;
       display: flex;
-      flex-direction: column;
-      gap: clamp(1.5rem, 3vw, 2.25rem);
+      align-items: center;
     }
     .sector-panel {
+      position: absolute;
+      inset: 0;
+      margin: auto 0;
+      height: fit-content;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: var(--radius-lg);
-      padding: clamp(1.75rem, 3.8vw, 2.5rem);
+      padding: clamp(1.65rem, 3.4vw, 2.45rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.35rem;
+      gap: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 34px, 0) scale(0.97);
+      transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity;
-      transition: border-color 0.28s ease;
+    }
+    .sector-panel.is-past {
+      opacity: 0;
+      transform: translate3d(0, -34px, 0) scale(0.97);
     }
     .sector-panel.is-active {
-      border-color: rgba(16, 185, 129, 0.48);
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.05), var(--surface) 60%);
-    }
-    .panel-head-parallax,
-    .impact-list {
-      will-change: transform;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
     }
     .panel-header {
       display: flex;
@@ -660,10 +697,14 @@
 
     @media (max-width: 920px) {
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-2, .voice-layout, .sector-explorer, .contact-card { grid-template-columns: 1fr; }
-      .sector-sticky { position: relative; top: 0; }
+      .grid-3, .grid-2, .voice-layout, .contact-card { grid-template-columns: 1fr; }
+      .sector-track { height: auto; }
+      .sector-sticky-stage { position: relative; top: 0; height: auto; max-height: none; grid-template-columns: 1fr; }
       .sector-tabs { flex-direction: row; overflow-x: auto; padding-bottom: 0.35rem; }
-      .sector-tab { flex: 0 0 auto; min-width: 210px; }
+      .sector-tab { flex: 0 0 auto; min-width: 195px; }
+      .sector-stage-deck { min-height: 0; display: block; }
+      .sector-panel { position: relative; display: none; opacity: 1; transform: none; pointer-events: auto; }
+      .sector-panel.is-active { display: flex; }
       .nav-links { display: none; }
     }
     @media (max-width: 520px) {
@@ -820,25 +861,32 @@
       </div>
     </section>
 
-    <!-- 4. Selected Achievements by Sector (Scroll-Driven Sticky Parallax) -->
-    <section id="achievements" class="section">
-      <div class="sector-explorer">
-        <div class="sector-sticky">
+    <!-- 4. Selected Achievements by Sector (Pinned One-by-One Scroll Stage) -->
+    <section id="achievements" class="section sector-track">
+      <div class="sector-sticky-stage">
+        <div class="sector-sidebar">
           <div>
             <div class="kicker mono" data-i18n="acKicker">03 // TRACK RECORD &amp; IMPACT</div>
             <h2 class="section-title" data-i18n="acTitle">Achievements Across Five Sectors</h2>
-            <p class="section-sub" data-i18n="acSub">A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.</p>
           </div>
 
-          <div id="sectorEraGhost" class="sector-era-ghost mono">2023 — NOW</div>
-          <div class="sector-progress-rail" aria-hidden="true">
-            <div id="sectorProgressFill" class="sector-progress-fill"></div>
+          <div class="sector-era-row">
+            <div id="sectorEraGhost" class="sector-era-ghost mono">2023 — PRESENT</div>
+            <div id="sectorStepNum" class="sector-step-num mono">01 / 05</div>
+          </div>
+
+          <div id="sectorTicks" class="sector-progress-rail" aria-hidden="true">
+            <div class="sector-tick"><s></s></div>
+            <div class="sector-tick"><s></s></div>
+            <div class="sector-tick"><s></s></div>
+            <div class="sector-tick"><s></s></div>
+            <div class="sector-tick"><s></s></div>
           </div>
 
           <div class="sector-tabs" role="tablist" id="sectorTabs"></div>
         </div>
 
-        <div class="sector-stream" id="sectorStream"></div>
+        <div class="sector-stage-deck" id="sectorStream" role="tabpanel"></div>
       </div>
     </section>
 
@@ -1185,7 +1233,8 @@
     const tabsEl = document.getElementById('sectorTabs');
     const streamEl = document.getElementById('sectorStream');
     const eraGhostEl = document.getElementById('sectorEraGhost');
-    const sectorFillEl = document.getElementById('sectorProgressFill');
+    const stepNumEl = document.getElementById('sectorStepNum');
+    const tickEls = Array.from(document.querySelectorAll('#sectorTicks .sector-tick s'));
     const achSectionEl = document.getElementById('achievements');
     let sectorCardEls = [];
 
@@ -1194,6 +1243,7 @@
       if (!list[idx]) return;
       activeSectorIdx = idx;
       eraGhostEl.textContent = list[idx].era;
+      stepNumEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
       tabsEl.querySelectorAll('.sector-tab').forEach((b, i) => {
         const isAct = i === idx;
         b.classList.toggle('active', isAct);
@@ -1201,6 +1251,7 @@
       });
       sectorCardEls.forEach((el, i) => {
         el.classList.toggle('is-active', i === idx);
+        el.classList.toggle('is-past', i < idx);
       });
     }
 
@@ -1215,7 +1266,7 @@
 
       streamEl.innerHTML = list.map((cur, idx) => `
         <article class="sector-panel ${idx === activeSectorIdx ? 'is-active' : ''}" data-sector-card="${idx}">
-          <div class="panel-head-parallax">
+          <div>
             <div class="panel-header">
               <span class="panel-role">${cur.role}</span>
               <span class="panel-hint mono">${cur.hint}</span>
@@ -1233,10 +1284,12 @@
       tabsEl.querySelectorAll('.sector-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-idx'));
-          const card = sectorCardEls[idx];
-          if (card) {
-            const top = card.getBoundingClientRect().top + window.scrollY - 108;
-            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          if (window.innerWidth > 920 && achSectionEl) {
+            const ar = achSectionEl.getBoundingClientRect();
+            const trackTop = ar.top + window.scrollY;
+            const range = Math.max(1, achSectionEl.offsetHeight - window.innerHeight);
+            const targetRatio = (idx + 0.35) / list.length;
+            window.scrollTo({ top: trackTop + range * targetRatio, behavior: 'smooth' });
           }
           syncActiveSectorUI(idx);
         });
@@ -1341,40 +1394,21 @@
           });
         }
 
-        // Section 03 Track Record & Impact: scroll-driven focus + differential inner parallax
-        if (achSectionEl && sectorCardEls.length) {
+        // Section 03 Track Record & Impact: pinned one-by-one step progression
+        if (achSectionEl && sectorCardEls.length && window.innerWidth > 920) {
           const ar = achSectionEl.getBoundingClientRect();
-          const secP = clamp01((vh * 0.45 - ar.top) / Math.max(1, ar.height - vh * 0.45));
-          sectorFillEl.style.transform = `scaleX(${Math.max(0.06, secP).toFixed(4)})`;
-          eraGhostEl.style.transform = `translate3d(0, ${((0.5 - secP) * 18).toFixed(1)}px, 0)`;
+          const range = Math.max(1, achSectionEl.offsetHeight - vh);
+          const secP = clamp01(-ar.top / range);
+          const count = sectorCardEls.length;
+          const idx = Math.min(count - 1, Math.floor(secP * count));
 
-          let closestIdx = 0;
-          let closestDist = Infinity;
-          const focusY = vh * 0.46;
-
-          sectorCardEls.forEach((card, idx) => {
-            const cr = card.getBoundingClientRect();
-            const cardMid = cr.top + cr.height * 0.45;
-            const dist = Math.abs(cardMid - focusY);
-            if (dist < closestDist) {
-              closestDist = dist;
-              closestIdx = idx;
-            }
-            const norm = Math.max(-1, Math.min(1, (cardMid - focusY) / (vh * 0.65)));
-            const focus = 1 - Math.min(1, Math.abs(norm));
-            const scale = 0.96 + focus * 0.04;
-            const ty = norm * 16;
-            card.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-            card.style.opacity = (0.52 + focus * 0.48).toFixed(3);
-
-            const head = card.querySelector('.panel-head-parallax');
-            const list = card.querySelector('.impact-list');
-            if (head) head.style.transform = `translate3d(0, ${(norm * 7).toFixed(1)}px, 0)`;
-            if (list) list.style.transform = `translate3d(0, ${(norm * -6).toFixed(1)}px, 0)`;
+          tickEls.forEach((bar, i) => {
+            const segP = clamp01(secP * count - i);
+            bar.style.transform = `scaleX(${segP.toFixed(4)})`;
           });
 
-          if (closestIdx !== activeSectorIdx) {
-            syncActiveSectorUI(closestIdx);
+          if (idx !== activeSectorIdx) {
+            syncActiveSectorUI(idx);
           }
         }
       }
