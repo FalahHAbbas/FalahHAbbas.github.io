@@ -87,6 +87,16 @@
       right: -10vw;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.09) 0%, transparent 66%);
     }
+    .backdrop-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(76vw, 720px);
+      aspect-ratio: 1;
+      opacity: 0.08;
+      will-change: transform;
+    }
+    .backdrop-ring svg { width: 100%; height: 100%; }
 
     /* Container & Sticky Header */
     .container {
@@ -402,53 +412,100 @@
       color: var(--muted);
     }
 
-    /* 03: Achievements by Sector (Interactive Explorer) */
+    /* 03: Scroll-Driven Sticky Parallax Track Record */
     .sector-explorer {
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 340px 1fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
       align-items: start;
     }
+    .sector-sticky {
+      position: sticky;
+      top: 94px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .sector-era-ghost {
+      font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: rgba(16, 185, 129, 0.14);
+      user-select: none;
+      will-change: transform;
+    }
+    .sector-progress-rail {
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .sector-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      transform-origin: left center;
+      transform: scaleX(0.08);
+      will-change: transform;
+    }
+    [dir="rtl"] .sector-progress-fill { transform-origin: right center; }
     .sector-tabs {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
     .sector-tab {
       text-align: start;
-      padding: 1rem 1.15rem;
+      padding: 0.85rem 1.05rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface);
-      transition: border-color 0.2s, background-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
     }
-    .sector-tab:hover { border-color: var(--border-strong); }
+    .sector-tab:hover { border-color: var(--border-strong); transform: translateX(3px); }
+    [dir="rtl"] .sector-tab:hover { transform: translateX(-3px); }
     .sector-tab.active {
       background: var(--emerald-dim);
-      border-color: rgba(16, 185, 129, 0.5);
+      border-color: rgba(16, 185, 129, 0.52);
     }
     .sector-tab-era {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--amber);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.16rem;
     }
     .sector-tab-name {
       display: block;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
     }
+    .sector-stream {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+    }
     .sector-panel {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: clamp(1.75rem, 3.8vw, 2.5rem);
-      min-height: 310px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.35rem;
+      will-change: transform, opacity;
+      transition: border-color 0.28s ease;
+    }
+    .sector-panel.is-active {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.05), var(--surface) 60%);
+    }
+    .panel-head-parallax,
+    .impact-list {
+      will-change: transform;
     }
     .panel-header {
       display: flex;
@@ -604,6 +661,9 @@
     @media (max-width: 920px) {
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .grid-2, .voice-layout, .sector-explorer, .contact-card { grid-template-columns: 1fr; }
+      .sector-sticky { position: relative; top: 0; }
+      .sector-tabs { flex-direction: row; overflow-x: auto; padding-bottom: 0.35rem; }
+      .sector-tab { flex: 0 0 auto; min-width: 210px; }
       .nav-links { display: none; }
     }
     @media (max-width: 520px) {
@@ -616,6 +676,13 @@
     <div id="bgGrid" class="backdrop-grid"></div>
     <div id="orbE" class="orb orb-emerald"></div>
     <div id="orbA" class="orb orb-amber"></div>
+    <div id="bgRing" class="backdrop-ring">
+      <svg viewBox="0 0 240 240" fill="none">
+        <circle cx="120" cy="120" r="108" stroke="rgba(16,185,129,0.55)" stroke-width="0.9" stroke-dasharray="4 9" />
+        <circle cx="120" cy="120" r="76" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+        <line x1="40" y1="200" x2="200" y2="40" stroke="rgba(245,158,11,0.55)" stroke-width="1" />
+      </svg>
+    </div>
   </div>
 
   <header class="topbar">
@@ -753,19 +820,25 @@
       </div>
     </section>
 
-    <!-- 4. Selected Achievements by Sector -->
-    <section id="achievements" class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker mono" data-i18n="acKicker">03 // TRACK RECORD &amp; IMPACT</div>
-          <h2 class="section-title" data-i18n="acTitle">Achievements Across Five Sectors</h2>
-          <p class="section-sub" data-i18n="acSub">A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.</p>
-        </div>
-      </div>
-
+    <!-- 4. Selected Achievements by Sector (Scroll-Driven Sticky Parallax) -->
+    <section id="achievements" class="section">
       <div class="sector-explorer">
-        <div class="sector-tabs" role="tablist" id="sectorTabs"></div>
-        <div class="sector-panel" id="sectorPanel" role="tabpanel"></div>
+        <div class="sector-sticky">
+          <div>
+            <div class="kicker mono" data-i18n="acKicker">03 // TRACK RECORD &amp; IMPACT</div>
+            <h2 class="section-title" data-i18n="acTitle">Achievements Across Five Sectors</h2>
+            <p class="section-sub" data-i18n="acSub">A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.</p>
+          </div>
+
+          <div id="sectorEraGhost" class="sector-era-ghost mono">2023 — NOW</div>
+          <div class="sector-progress-rail" aria-hidden="true">
+            <div id="sectorProgressFill" class="sector-progress-fill"></div>
+          </div>
+
+          <div class="sector-tabs" role="tablist" id="sectorTabs"></div>
+        </div>
+
+        <div class="sector-stream" id="sectorStream"></div>
       </div>
     </section>
 
@@ -1110,7 +1183,26 @@
 
     const langBtn = document.getElementById('langToggle');
     const tabsEl = document.getElementById('sectorTabs');
-    const panelEl = document.getElementById('sectorPanel');
+    const streamEl = document.getElementById('sectorStream');
+    const eraGhostEl = document.getElementById('sectorEraGhost');
+    const sectorFillEl = document.getElementById('sectorProgressFill');
+    const achSectionEl = document.getElementById('achievements');
+    let sectorCardEls = [];
+
+    function syncActiveSectorUI(idx) {
+      const list = sectorsData[lang];
+      if (!list[idx]) return;
+      activeSectorIdx = idx;
+      eraGhostEl.textContent = list[idx].era;
+      tabsEl.querySelectorAll('.sector-tab').forEach((b, i) => {
+        const isAct = i === idx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
+      sectorCardEls.forEach((el, i) => {
+        el.classList.toggle('is-active', i === idx);
+      });
+    }
 
     function renderSectors() {
       const list = sectorsData[lang];
@@ -1121,27 +1213,35 @@
         </button>
       `).join('');
 
+      streamEl.innerHTML = list.map((cur, idx) => `
+        <article class="sector-panel ${idx === activeSectorIdx ? 'is-active' : ''}" data-sector-card="${idx}">
+          <div class="panel-head-parallax">
+            <div class="panel-header">
+              <span class="panel-role">${cur.role}</span>
+              <span class="panel-hint mono">${cur.hint}</span>
+            </div>
+            <h3 class="panel-title">${cur.title}</h3>
+            <p class="panel-body">${cur.body}</p>
+          </div>
+          <ul class="impact-list">
+            ${cur.impacts.map((item) => `<li>${item}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      sectorCardEls = Array.from(streamEl.querySelectorAll('.sector-panel'));
       tabsEl.querySelectorAll('.sector-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeSectorIdx = Number(btn.getAttribute('data-idx'));
-          renderSectors();
+          const idx = Number(btn.getAttribute('data-idx'));
+          const card = sectorCardEls[idx];
+          if (card) {
+            const top = card.getBoundingClientRect().top + window.scrollY - 108;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          }
+          syncActiveSectorUI(idx);
         });
       });
-
-      const cur = list[activeSectorIdx];
-      panelEl.innerHTML = `
-        <div>
-          <div class="panel-header">
-            <span class="panel-role">${cur.role}</span>
-            <span class="panel-hint mono">${cur.hint}</span>
-          </div>
-          <h3 class="panel-title">${cur.title}</h3>
-          <p class="panel-body">${cur.body}</p>
-        </div>
-        <ul class="impact-list">
-          ${cur.impacts.map((item) => `<li>${item}</li>`).join('')}
-        </ul>
-      `;
+      syncActiveSectorUI(activeSectorIdx);
     }
 
     function applyLang() {
@@ -1202,29 +1302,100 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    // Compositor-only passive scroll telemetry
+    // Eased GPU-composited parallax engine (native scroll, zero wheel blocking)
     const bgGrid = document.getElementById('bgGrid');
     const orbE = document.getElementById('orbE');
     const orbA = document.getElementById('orbA');
+    const bgRing = document.getElementById('bgRing');
     const scrollLine = document.getElementById('scrollLine');
-    let ticking = false;
-    function updateScroll() {
-      ticking = false;
-      const y = window.scrollY;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const p = Math.min(1, Math.max(0, y / max));
+    const abilityCards = Array.from(document.querySelectorAll('#abilities .card'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let smoothY = window.scrollY;
+    let rafId = null;
+
+    function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+
+    function renderParallaxFrame() {
+      const targetY = window.scrollY;
+      smoothY += (targetY - smoothY) * 0.14;
+      const vh = window.innerHeight || 900;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      const p = clamp01(smoothY / max);
+
       scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
-      bgGrid.style.transform = `translate3d(0, ${(-(y * 0.04) % 96).toFixed(1)}px, 0)`;
-      orbE.style.transform = `translate3d(${(p * 16).toFixed(2)}vw, ${(p * 18).toFixed(2)}vh, 0)`;
-      orbA.style.transform = `translate3d(${(-p * 14).toFixed(2)}vw, ${(-p * 16).toFixed(2)}vh, 0)`;
-    }
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateScroll);
+
+      if (!reduceMotion) {
+        bgGrid.style.transform = `translate3d(0, ${(-(smoothY * 0.055) % 96).toFixed(1)}px, 0)`;
+        orbE.style.transform = `translate3d(${(p * 20).toFixed(2)}vw, ${(p * 22).toFixed(2)}vh, 0)`;
+        orbA.style.transform = `translate3d(${(-p * 18).toFixed(2)}vw, ${(-p * 20).toFixed(2)}vh, 0)`;
+        bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 135).toFixed(2)}deg) scale(${(0.92 + p * 0.16).toFixed(3)})`;
+
+        // Section 01 staggered card depth
+        if (window.innerWidth > 920) {
+          abilityCards.forEach((card, idx) => {
+            const r = card.getBoundingClientRect();
+            const c = clamp01((vh - r.top) / (vh + r.height)) - 0.5;
+            const factor = idx === 1 ? -22 : 18;
+            card.style.transform = `translate3d(0, ${(c * factor).toFixed(1)}px, 0)`;
+          });
+        }
+
+        // Section 03 Track Record & Impact: scroll-driven focus + differential inner parallax
+        if (achSectionEl && sectorCardEls.length) {
+          const ar = achSectionEl.getBoundingClientRect();
+          const secP = clamp01((vh * 0.45 - ar.top) / Math.max(1, ar.height - vh * 0.45));
+          sectorFillEl.style.transform = `scaleX(${Math.max(0.06, secP).toFixed(4)})`;
+          eraGhostEl.style.transform = `translate3d(0, ${((0.5 - secP) * 18).toFixed(1)}px, 0)`;
+
+          let closestIdx = 0;
+          let closestDist = Infinity;
+          const focusY = vh * 0.46;
+
+          sectorCardEls.forEach((card, idx) => {
+            const cr = card.getBoundingClientRect();
+            const cardMid = cr.top + cr.height * 0.45;
+            const dist = Math.abs(cardMid - focusY);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestIdx = idx;
+            }
+            const norm = Math.max(-1, Math.min(1, (cardMid - focusY) / (vh * 0.65)));
+            const focus = 1 - Math.min(1, Math.abs(norm));
+            const scale = 0.96 + focus * 0.04;
+            const ty = norm * 16;
+            card.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+            card.style.opacity = (0.52 + focus * 0.48).toFixed(3);
+
+            const head = card.querySelector('.panel-head-parallax');
+            const list = card.querySelector('.impact-list');
+            if (head) head.style.transform = `translate3d(0, ${(norm * 7).toFixed(1)}px, 0)`;
+            if (list) list.style.transform = `translate3d(0, ${(norm * -6).toFixed(1)}px, 0)`;
+          });
+
+          if (closestIdx !== activeSectorIdx) {
+            syncActiveSectorUI(closestIdx);
+          }
+        }
       }
-    }, { passive: true });
-    updateScroll();
+
+      if (Math.abs(targetY - smoothY) > 0.25) {
+        rafId = requestAnimationFrame(renderParallaxFrame);
+      } else {
+        smoothY = targetY;
+        rafId = null;
+      }
+    }
+
+    function kickParallax() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderParallaxFrame);
+      }
+    }
+
+    window.addEventListener('scroll', kickParallax, { passive: true });
+    window.addEventListener('resize', kickParallax, { passive: true });
+    renderParallaxFrame();
   </script>
 </body>
 </html>
