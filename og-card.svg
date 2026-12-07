@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="flameGlow" cx="18%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#f89820" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#09080c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cobaltGlow" cx="86%" cy="84%" r="58%">
+      <stop offset="0%" stop-color="#5382a1" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#09080c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#09080c"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#flameGlow)"/>
+  <rect width="1200" height="630" fill="url(#cobaltGlow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#111016" fill-opacity="0.88" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <circle cx="990" cy="315" r="195" fill="none" stroke="rgba(83,130,161,0.22)" stroke-width="1.2" stroke-dasharray="5 10"/>
+  <circle cx="990" cy="315" r="135" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <line x1="855" y1="450" x2="1125" y2="180" stroke="rgba(248,152,32,0.34)" stroke-width="1.4"/>
+  <rect x="92" y="96" width="52" height="52" rx="14" fill="rgba(248,152,32,0.14)" stroke="#f89820" stroke-width="1.5"/>
+  <text x="118" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="26" fill="#f89820">F</text>
+  <rect x="162" y="103" width="446" height="38" rx="19" fill="rgba(248,152,32,0.13)" stroke="rgba(248,152,32,0.38)" stroke-width="1"/>
+  <circle cx="184" cy="122" r="4.5" fill="#f89820"/>
+  <text x="200" y="127" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13.5" letter-spacing="1.2" fill="#fed7aa">SENIOR SOFTWARE ENGINEER &amp; TECHNICAL LEAD</text>
+  <text x="92" y="236" font-family="Space Grotesk, system-ui, sans-serif" font-weight="700" font-size="58" letter-spacing="-1.6" fill="#f4f3f6">Falah H. Abbas</text>
+  <text x="92" y="302" font-family="Space Grotesk, system-ui, sans-serif" font-weight="500" font-size="29" fill="#d5d3dc">A decade of turning complex challenges into</text>
+  <text x="92" y="344" font-family="Space Grotesk, system-ui, sans-serif" font-weight="500" font-size="29" fill="#d5d3dc"><tspan fill="#f89820" font-weight="700">dependable software</tspan> — and growing the teams behind it.</text>
+  <line x1="92" y1="448" x2="1108" y2="448" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="92" y="500" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24" fill="#f89820">10+ Years</text>
+  <text x="92" y="528" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" fill="#9b98a6">Continuous Engineering</text>
+  <text x="340" y="500" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24" fill="#f4f3f6">Tech Lead</text>
+  <text x="340" y="528" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" fill="#9b98a6">Multi-Squad Architecture</text>
+  <text x="610" y="500" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24" fill="#5382a1">National Scale</text>
+  <text x="610" y="528" font-family="Space Grotesk, system-ui, sans-serif" font-size="15" fill="#9b98a6">FinTech · Telecom · Enterprise</text>
+  <text x="1108" y="516" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="600" font-size="18" fill="#d5d3dc">falah-dev.pro</text>
+</svg>

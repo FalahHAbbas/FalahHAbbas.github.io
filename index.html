@@ -6,28 +6,71 @@
   <title>Falah H. Abbas — Senior Software Engineer &amp; Technical Lead</title>
   <meta name="description" content="Falah H. Abbas — Senior Software Engineer &amp; Technical Lead with 10+ years architecting resilient software, mentoring engineering teams, and delivering mission-critical platforms." />
   <meta name="theme-color" content="#09080c" />
+  <link rel="canonical" href="https://falah-dev.pro/" />
+
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Falah H. Abbas" />
   <meta property="og:title" content="Falah H. Abbas — Senior Software Engineer &amp; Technical Lead" />
-  <meta property="og:description" content="A decade of turning complex business problems into dependable software — and growing the engineering teams behind them." />
+  <meta property="og:description" content="A decade of turning complex challenges into dependable software — and growing the teams behind it." />
   <meta property="og:url" content="https://falah-dev.pro/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309080c'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23f89820' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23f3f4f6' font-family='monospace'%3EF%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image" content="https://falah-dev.pro/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Falah H. Abbas — Senior Software Engineer &amp; Technical Lead" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Falah H. Abbas — Senior Software Engineer &amp; Technical Lead" />
+  <meta name="twitter:description" content="A decade of turning complex challenges into dependable software — and growing the teams behind it." />
+  <meta name="twitter:image" content="https://falah-dev.pro/og-card.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309080c'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23f89820' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23f4f3f6' font-family='monospace'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Falah H. Abbas",
+    "jobTitle": "Senior Software Engineer & Technical Lead",
+    "url": "https://falah-dev.pro/",
+    "image": "https://falah-dev.pro/assets/avatar.jpg",
+    "email": "mailto:FalahH.Abbas@gmail.com",
+    "telephone": "+9647814968474",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Baghdad",
+      "addressCountry": "IQ"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Kufa"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/falah-h-abbas-234375ab/",
+      "https://github.com/FalahHAbbas",
+      "https://stackoverflow.com/users/falahhabbas"
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #09080c;
-      --surface: #111016;
-      --surface-2: #17161e;
+      --roast-bg: #09080c;
+      --roast-surface: #111016;
+      --roast-elevated: #17161e;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f4f3f6;
       --text-soft: #d5d3dc;
       --muted: #9b98a6;
-      --emerald: #f89820;
-      --emerald-dim: rgba(248, 152, 32, 0.13);
-      --amber: #5382a1;
-      --amber-dim: rgba(83, 130, 161, 0.16);
+      --flame: #f89820;
+      --flame-dim: rgba(248, 152, 32, 0.13);
+      --flame-border: rgba(248, 152, 32, 0.44);
+      --cobalt: #5382a1;
+      --cobalt-dim: rgba(83, 130, 161, 0.16);
+      --cobalt-border: rgba(83, 130, 161, 0.36);
       --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
       --font-ar: "Alexandria", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -39,7 +82,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
+      background: var(--roast-bg);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.68;
@@ -49,6 +92,10 @@
     [dir="rtl"] body { font-family: var(--font-ar); line-height: 1.82; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--flame);
+      outline-offset: 3px;
+    }
     .mono { font-family: var(--font-mono); }
 
     /* GPU-Composited Ambient Backdrop */
@@ -77,12 +124,12 @@
       border-radius: 50%;
       will-change: transform;
     }
-    .orb-emerald {
+    .orb-flame {
       top: -16vh;
       left: -10vw;
       background: radial-gradient(circle, rgba(248, 152, 32, 0.12) 0%, transparent 66%);
     }
-    .orb-amber {
+    .orb-cobalt {
       bottom: -22vh;
       right: -10vw;
       background: radial-gradient(circle, rgba(83, 130, 161, 0.14) 0%, transparent 66%);
@@ -135,9 +182,9 @@
       border-radius: 10px;
       display: grid;
       place-items: center;
-      background: var(--emerald-dim);
-      border: 1px solid rgba(248, 152, 32, 0.45);
-      color: var(--emerald);
+      background: var(--flame-dim);
+      border: 1px solid var(--flame-border);
+      color: var(--flame);
       font-size: 0.9rem;
       font-weight: 700;
     }
@@ -163,18 +210,22 @@
       gap: 0.55rem;
     }
     .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       padding: 0.42rem 0.88rem;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--roast-surface);
       font-size: 0.78rem;
       font-weight: 600;
-      transition: border-color 0.2s, color 0.2s;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
     }
-    .pill-btn:hover { border-color: var(--emerald); color: #fff; }
+    .pill-btn:hover { border-color: var(--flame); color: #fff; }
+    .cmd-menu-lbl { display: none; }
     .scroll-line {
       height: 2px;
-      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      background: linear-gradient(90deg, var(--flame), var(--cobalt));
       transform-origin: left center;
       transform: scaleX(0);
       will-change: transform;
@@ -190,6 +241,7 @@
       background: linear-gradient(155deg, rgba(17, 16, 22, 0.95), rgba(23, 22, 30, 0.82));
       border: 1px solid var(--border-strong);
       overflow: hidden;
+      will-change: transform;
     }
     .hero-mesh {
       position: absolute;
@@ -205,14 +257,29 @@
       align-items: center;
       gap: 0.95rem;
     }
-    .hero-avatar {
+    .hero-avatar-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex: none;
+    }
+    .hero-avatar, .hero-avatar-fallback {
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      object-fit: cover;
       border: 1px solid rgba(248, 152, 32, 0.5);
-      background: var(--surface-2);
+      background: var(--roast-elevated);
     }
+    .hero-avatar { object-fit: cover; display: block; }
+    .hero-avatar-fallback {
+      display: none;
+      place-items: center;
+      color: var(--flame);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .hero-avatar-wrap.is-fallback .hero-avatar { display: none; }
+    .hero-avatar-wrap.is-fallback .hero-avatar-fallback { display: grid; }
     .hero-spotlight {
       position: absolute;
       inset: 0;
@@ -233,7 +300,7 @@
       gap: 0.55rem;
       padding: 0.4rem 0.92rem;
       border-radius: var(--radius-pill);
-      background: var(--emerald-dim);
+      background: var(--flame-dim);
       border: 1px solid rgba(248, 152, 32, 0.36);
       color: #fed7aa;
       font-size: 0.74rem;
@@ -244,16 +311,17 @@
       position: relative;
       width: 7px;
       height: 7px;
+      flex: none;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+      background: var(--flame);
+      box-shadow: 0 0 10px var(--flame);
     }
     .pulse-dot::after {
       content: "";
       position: absolute;
       inset: -4px;
       border-radius: 50%;
-      border: 1px solid var(--emerald);
+      border: 1px solid var(--flame);
       animation: pulseHalo 2.4s ease-out infinite;
     }
     @keyframes pulseHalo {
@@ -268,7 +336,6 @@
     .hero-stagger-2 { animation-delay: 0.08s; }
     .hero-stagger-3 { animation-delay: 0.16s; }
     .hero-stagger-4 { animation-delay: 0.24s; }
-    .hero-stagger-5 { animation-delay: 0.32s; }
     @keyframes hintFloat {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(4px); }
@@ -277,13 +344,17 @@
       display: inline-block;
       animation: hintFloat 1.6s ease-in-out infinite;
     }
-    @keyframes eraSwap {
+    @keyframes eraSwapA {
       from { opacity: 0; transform: translate3d(0, 10px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    .sector-era-ghost.swapping {
-      animation: eraSwap 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+    @keyframes eraSwapB {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
+    .sector-era-ghost.swap-a { animation: eraSwapA 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .sector-era-ghost.swap-b { animation: eraSwapB 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
     .loc-tag {
       font-size: 0.76rem;
       color: var(--muted);
@@ -296,7 +367,8 @@
       letter-spacing: -0.038em;
       max-width: 20ch;
     }
-    .hero-title .accent { color: var(--emerald); }
+    [dir="rtl"] .hero-title { line-height: 1.24; letter-spacing: 0; max-width: 24ch; }
+    .hero-title .accent { color: var(--flame); }
     .hero-lead {
       margin-top: 1.35rem;
       max-width: 65ch;
@@ -320,13 +392,13 @@
       transition: transform 0.18s, border-color 0.2s, background-color 0.2s;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--emerald); color: #1a0f02; }
+    .btn-primary { background: var(--flame); color: #1a0f02; }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-strong);
       color: var(--text);
     }
-    .btn-ghost:hover { border-color: var(--emerald); }
+    .btn-ghost:hover { border-color: var(--flame); }
 
     .hero-metrics {
       margin-top: 2.5rem;
@@ -341,6 +413,7 @@
       font-weight: 700;
       letter-spacing: -0.03em;
     }
+    [dir="rtl"] .metric-val { letter-spacing: 0; }
     .metric-lbl {
       font-size: 0.76rem;
       color: var(--muted);
@@ -352,7 +425,7 @@
     .reveal {
       opacity: 0;
       transform: translate3d(0, 18px, 0);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -370,7 +443,7 @@
       font-size: 0.74rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--emerald);
+      color: var(--flame);
       margin-bottom: 0.35rem;
     }
     .section-title {
@@ -378,6 +451,7 @@
       font-weight: 700;
       letter-spacing: -0.03em;
     }
+    [dir="rtl"] .section-title { letter-spacing: 0; }
     .section-sub {
       color: var(--muted);
       max-width: 58ch;
@@ -385,26 +459,71 @@
       margin-top: 0.35rem;
     }
 
-    .card {
-      background: var(--surface);
+    /* Composed GPU Card Transform Architecture */
+    .card, .story-card {
+      --tx: 0px;
+      --ty: 0px;
+      --lift: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --rz: 0deg;
+      background: var(--roast-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1.65rem;
-      transition: border-color 0.25s, transform 0.25s;
+      transform: perspective(960px) translate3d(var(--tx), calc(var(--ty) + var(--lift)), 0) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz));
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
     }
-    .card:hover {
-      border-color: rgba(248, 152, 32, 0.42);
-      transform: translateY(-2px);
+    .card.is-resetting, .story-card.is-resetting {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .card h3 {
+    .card:hover, .story-card:hover {
+      border-color: var(--flame-border);
+    }
+    .card h3, .story-card h3 {
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 0.55rem;
       letter-spacing: -0.015em;
     }
+    [dir="rtl"] .card h3, [dir="rtl"] .story-card h3 { letter-spacing: 0; }
     .card p {
       font-size: 0.93rem;
       color: var(--muted);
+    }
+
+    /* Tactile Stage Step Buttons */
+    .stage-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.92rem;
+      line-height: 1;
+      color: var(--text-soft);
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .step-btn:hover:not(:disabled) {
+      border-color: var(--flame);
+      color: #fff;
+      background: var(--flame-dim);
+    }
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    [dir="rtl"] .step-arrow {
+      display: inline-block;
+      transform: scaleX(-1);
     }
 
     /* 01: Core Abilities */
@@ -415,12 +534,12 @@
     }
     .card-index {
       font-size: 0.74rem;
-      color: var(--amber);
+      color: var(--cobalt);
       margin-bottom: 0.7rem;
       letter-spacing: 0.08em;
     }
 
-    /* 02: Personality & Engineering Voice */
+    /* 02: Personality & Engineering Ethos */
     .voice-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -428,8 +547,8 @@
       align-items: stretch;
     }
     .quote-card {
-      background: linear-gradient(145deg, rgba(83, 130, 161, 0.1), var(--surface));
-      border: 1px solid rgba(83, 130, 161, 0.34);
+      background: linear-gradient(145deg, rgba(83, 130, 161, 0.1), var(--roast-surface));
+      border: 1px solid var(--cobalt-border);
       border-radius: var(--radius-lg);
       padding: clamp(1.75rem, 3.8vw, 2.65rem);
       display: flex;
@@ -444,9 +563,10 @@
       letter-spacing: -0.02em;
       color: var(--text);
     }
+    [dir="rtl"] .quote-text { line-height: 1.72; letter-spacing: 0; }
     .quote-sign {
       font-size: 0.84rem;
-      color: var(--emerald);
+      color: var(--flame);
       font-weight: 600;
     }
     .traits-stack {
@@ -455,10 +575,11 @@
       gap: 0.95rem;
     }
     .trait-item {
-      background: var(--surface);
+      background: var(--roast-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1.2rem 1.35rem;
+      will-change: transform, opacity;
     }
     .trait-item h4 {
       font-size: 0.98rem;
@@ -479,8 +600,9 @@
     .sector-sticky-stage {
       position: sticky;
       top: 84px;
-      height: calc(100vh - 108px);
-      min-height: 520px;
+      height: calc(100vh - 104px);
+      height: calc(100svh - 104px);
+      min-height: 500px;
       max-height: 760px;
       display: grid;
       grid-template-columns: 340px 1fr;
@@ -495,25 +617,32 @@
     .sector-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 1.05rem;
+      gap: 1rem;
     }
     .sector-era-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
     .sector-era-ghost {
-      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-size: clamp(1.45rem, 2.4vw, 2.05rem);
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.1;
       letter-spacing: -0.03em;
-      color: var(--emerald);
+      color: var(--flame);
       user-select: none;
     }
+    [dir="rtl"] .sector-era-ghost { letter-spacing: 0; }
+    .sector-step-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: none;
+    }
     .sector-step-num {
-      font-size: 0.76rem;
-      color: var(--amber);
+      font-size: 0.75rem;
+      color: var(--cobalt);
       letter-spacing: 0.08em;
     }
     .sector-progress-rail {
@@ -531,7 +660,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      background: linear-gradient(90deg, var(--flame), var(--cobalt));
       transform-origin: left center;
       transform: scaleX(0);
       will-change: transform;
@@ -544,7 +673,7 @@
     }
     .sector-tab {
       text-align: start;
-      padding: 0.72rem 0.95rem;
+      padding: 0.7rem 0.95rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: rgba(7, 9, 13, 0.55);
@@ -553,13 +682,13 @@
     .sector-tab:hover { border-color: var(--border-strong); transform: translateX(3px); }
     [dir="rtl"] .sector-tab:hover { transform: translateX(-3px); }
     .sector-tab.active {
-      background: var(--emerald-dim);
+      background: var(--flame-dim);
       border-color: rgba(248, 152, 32, 0.55);
     }
     .sector-tab-era {
       display: block;
       font-size: 0.66rem;
-      color: var(--amber);
+      color: var(--cobalt);
       margin-bottom: 0.12rem;
     }
     .sector-tab-name {
@@ -580,14 +709,16 @@
       inset: 0;
       margin: auto 0;
       height: fit-content;
-      background: var(--surface);
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--roast-surface);
       border: 1px solid rgba(248, 152, 32, 0.32);
       border-radius: var(--radius-lg);
-      padding: clamp(1.65rem, 3.4vw, 2.45rem);
+      padding: clamp(1.55rem, 3.2vw, 2.4rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.2rem;
       opacity: 0;
       pointer-events: none;
       transform: translate3d(0, 34px, 0) scale(0.97);
@@ -606,8 +737,8 @@
     .panel-role {
       padding: 0.3rem 0.75rem;
       border-radius: var(--radius-pill);
-      background: var(--amber-dim);
-      border: 1px solid rgba(83, 130, 161, 0.38);
+      background: var(--cobalt-dim);
+      border: 1px solid var(--cobalt-border);
       color: #bfdbfe;
       font-size: 0.73rem;
       font-weight: 600;
@@ -625,15 +756,16 @@
       color: var(--muted);
     }
     .panel-title {
-      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-size: clamp(1.32rem, 2.35vw, 1.72rem);
       font-weight: 700;
       letter-spacing: -0.025em;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
+    [dir="rtl"] .panel-title { letter-spacing: 0; }
     .panel-body {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-soft);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.05rem;
     }
     .impact-list {
       list-style: none;
@@ -644,7 +776,7 @@
     .impact-list li {
       position: relative;
       padding-inline-start: 1.25rem;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       color: var(--muted);
       opacity: 0;
       transform: translate3d(12px, 0, 0);
@@ -662,7 +794,7 @@
       content: "→";
       position: absolute;
       inset-inline-start: 0;
-      color: var(--emerald);
+      color: var(--flame);
       font-family: var(--font-mono);
     }
     [dir="rtl"] .impact-list li::before { content: "←"; }
@@ -675,7 +807,8 @@
     .rail-sticky {
       position: sticky;
       top: 84px;
-      height: calc(100vh - 108px);
+      height: calc(100vh - 104px);
+      height: calc(100svh - 104px);
       min-height: 490px;
       max-height: 700px;
       border-radius: var(--radius-lg);
@@ -685,6 +818,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: flex-start;
     }
     .rail-track {
       display: flex;
@@ -692,6 +826,7 @@
       gap: clamp(1.25rem, 3vw, 2.5rem);
       width: max-content;
       padding-inline: clamp(1.75rem, 4.5vw, 4rem);
+      padding-bottom: 1.5rem;
       will-change: transform;
     }
     .rail-intro {
@@ -704,21 +839,21 @@
     .story-card {
       width: clamp(300px, 34vw, 430px);
       flex: none;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border-color: var(--border-strong);
       border-radius: var(--radius-lg);
       padding: clamp(1.4rem, 2.6vw, 2rem);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
-    .story-card:nth-child(even) { transform: translateY(-10px) rotate(-0.8deg); }
-    .story-card:nth-child(odd) { transform: translateY(10px) rotate(0.8deg); }
+    .story-card h3 { margin-bottom: 0; }
+    .story-card:nth-child(even) { --ty: -10px; --rz: -0.8deg; }
+    .story-card:nth-child(odd) { --ty: 10px; --rz: 0.8deg; }
     .rail-bar-wrap {
       position: absolute;
       left: clamp(1.5rem, 4vw, 3rem);
       right: clamp(1.5rem, 4vw, 3rem);
-      bottom: 1.2rem;
+      bottom: 1.15rem;
       display: flex;
       align-items: center;
       gap: 0.85rem;
@@ -733,18 +868,36 @@
     .rail-bar-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      background: linear-gradient(90deg, var(--cobalt), var(--flame));
       transform-origin: left center;
       transform: scaleX(0.05);
       will-change: transform;
     }
     [dir="rtl"] .rail-bar-fill { transform-origin: right center; }
 
-    /* 05: Contributions & Mentorship (Widening Aperture Ledger) */
+    .case-step {
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+    .case-lbl {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 0.22rem;
+    }
+    .case-lbl.outcome { color: var(--flame); }
+    .case-text {
+      font-size: 0.89rem;
+      color: var(--text-soft);
+    }
+
+    /* 05: Contributions & Mentorship (Widening Aperture Showcase) */
     .aperture-shell {
       border-radius: var(--radius-lg);
       background: linear-gradient(155deg, rgba(83, 130, 161, 0.1), rgba(17, 16, 22, 0.95));
-      border: 1px solid rgba(83, 130, 161, 0.34);
+      border: 1px solid var(--cobalt-border);
       padding: clamp(1.75rem, 4vw, 3rem);
       will-change: clip-path;
     }
@@ -790,22 +943,25 @@
     .thread-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(180deg, var(--amber), var(--emerald));
+      background: linear-gradient(180deg, var(--cobalt), var(--flame));
       transform-origin: top center;
       transform: scaleY(0);
       will-change: transform;
     }
     .step-node-card {
+      --tx: 14px;
       position: relative;
       display: grid;
       grid-template-columns: 76px 1fr;
       gap: 1.25rem;
       align-items: center;
       opacity: 0.45;
-      transform: translate3d(14px, 0, 0);
       transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
     }
-    [dir="rtl"] .step-node-card { transform: translate3d(-14px, 0, 0); }
+    [dir="rtl"] .step-node-card { --tx: -14px; }
+    .step-node-card.is-tilting {
+      transition: opacity 0.38s ease, border-color 0.3s ease;
+    }
     .step-node-card::before {
       content: "";
       position: absolute;
@@ -815,37 +971,19 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: var(--bg);
+      background: var(--roast-bg);
       border: 2px solid rgba(255, 255, 255, 0.25);
       transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
     }
     .step-node-card.lit {
+      --tx: 0px;
       opacity: 1;
-      transform: translate3d(0, 0, 0);
-      border-color: rgba(248, 152, 32, 0.45);
+      border-color: var(--flame-border);
     }
     .step-node-card.lit::before {
-      background: var(--emerald);
-      border-color: var(--emerald);
+      background: var(--flame);
+      border-color: var(--flame);
       box-shadow: 0 0 14px rgba(248, 152, 32, 0.65);
-    }
-
-    .case-step {
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
-    .case-lbl {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--amber);
-      margin-bottom: 0.22rem;
-    }
-    .case-lbl.outcome { color: var(--emerald); }
-    .case-text {
-      font-size: 0.89rem;
-      color: var(--text-soft);
     }
     .engage-num {
       font-size: 2.2rem;
@@ -854,7 +992,7 @@
       color: rgba(248, 152, 32, 0.45);
     }
 
-    /* 05: Direct Contact */
+    /* 07: Direct Contact */
     .contact-card {
       background: linear-gradient(135deg, rgba(248, 152, 32, 0.08), rgba(17, 16, 22, 0.96));
       border: 1px solid rgba(248, 152, 32, 0.32);
@@ -881,7 +1019,7 @@
       border: 1px solid var(--border-strong);
       transition: border-color 0.2s;
     }
-    .channel-row:hover { border-color: var(--emerald); }
+    .channel-row:hover { border-color: var(--flame); }
     .channel-lbl {
       font-size: 0.72rem;
       color: var(--muted);
@@ -915,8 +1053,8 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(18px);
-      background: var(--surface-2);
-      border: 1px solid var(--emerald);
+      background: var(--roast-elevated);
+      border: 1px solid var(--flame);
       color: var(--text);
       padding: 0.65rem 1.15rem;
       border-radius: var(--radius-pill);
@@ -966,13 +1104,13 @@
       transition: max-width 0.22s ease, opacity 0.22s ease;
     }
     .ch-dot:hover .ch-lbl,
-    .ch-dot.active .ch-lbl { max-width: 96px; opacity: 1; }
+    .ch-dot.active .ch-lbl { max-width: 110px; opacity: 1; }
     .ch-dot.active {
       color: #fff;
       border-color: rgba(248, 152, 32, 0.55);
       background: rgba(248, 152, 32, 0.16);
     }
-    .ch-dot.active .ch-num { color: var(--emerald); font-weight: 700; }
+    .ch-dot.active .ch-num { color: var(--flame); font-weight: 700; }
 
     .hero-scroll-hint {
       display: inline-flex;
@@ -991,7 +1129,6 @@
     }
     .hero-scroll-hint.gone { opacity: 0; pointer-events: none; }
     .quote-word { transition: opacity 0.12s linear; }
-    .trait-item, #contributions .card, .hero-card { will-change: transform, opacity; }
 
     /* Command Palette (Ctrl/Cmd + K) */
     .cmd-backdrop {
@@ -1009,7 +1146,7 @@
     .cmd-backdrop.open { display: flex; }
     .cmd-box {
       width: min(540px, 100%);
-      background: var(--surface);
+      background: var(--roast-surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -1053,7 +1190,7 @@
       transition: background-color 0.14s, color 0.14s;
     }
     .cmd-item:hover, .cmd-item.selected {
-      background: var(--emerald-dim);
+      background: var(--flame-dim);
       color: #fff;
     }
     .cmd-kbd {
@@ -1064,41 +1201,186 @@
       border: 1px solid var(--border);
     }
 
-    @media print {
-      .backdrop, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .btn { display: none !important; }
-      body { background: #fff; color: #111; }
-      .card, .hero-card, .quote-card, .sector-panel, .contact-card { border-color: #ddd; background: #fff; color: #111; }
-      .sector-track { height: auto !important; }
-      .sector-sticky-stage { position: relative !important; height: auto !important; max-height: none !important; display: block !important; }
-      .sector-panel { position: relative !important; opacity: 1 !important; transform: none !important; margin-bottom: 1rem; }
+    /* Intermediate Tablet & Short-Laptop Sticky Safeguards */
+    @media (min-width: 921px) and (max-width: 1120px) {
+      .sector-sticky-stage {
+        grid-template-columns: 275px 1fr;
+        gap: 1.35rem;
+        padding: 1.4rem;
+      }
+    }
+    @media (min-width: 921px) and (max-height: 750px) {
+      .sector-sticky-stage {
+        min-height: 440px;
+        padding: 1.15rem 1.5rem;
+        gap: 1.35rem;
+      }
+      .sector-sidebar { gap: 0.6rem; }
+      .sector-sidebar .section-title { font-size: 1.45rem; }
+      .sector-tab { padding: 0.48rem 0.8rem; }
+      .sector-panel { padding: 1.25rem 1.6rem; gap: 0.85rem; }
+      .panel-body { margin-bottom: 0.65rem; font-size: 0.9rem; }
+      .impact-list { gap: 0.38rem; }
+      .rail-sticky { min-height: 430px; }
+      .story-card { padding: 1.15rem 1.4rem; gap: 0.6rem; }
+      .case-step { padding-top: 0.45rem; }
     }
 
     @media (max-width: 920px) {
+      .nav-links, .cmd-shortcut-lbl { display: none; }
+      .cmd-menu-lbl { display: inline; font-family: var(--font-sans); }
+      [dir="rtl"] .cmd-menu-lbl { font-family: var(--font-ar); }
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .grid-2, .voice-layout, .contact-card { grid-template-columns: 1fr; }
       .sector-track, .rail-scene { height: auto; }
-      .sector-sticky-stage { position: relative; top: 0; height: auto; max-height: none; grid-template-columns: 1fr; }
-      .rail-sticky { position: relative; top: 0; height: auto; max-height: none; padding-block: 1.5rem 2.75rem; }
-      .rail-track { width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; padding-block: 0.5rem; }
-      .rail-intro, .story-card { scroll-snap-align: start; transform: none !important; }
-      .step-node-card { grid-template-columns: 1fr; }
+      .sector-sticky-stage {
+        position: relative;
+        top: 0;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        grid-template-columns: 1fr;
+      }
+      .rail-sticky {
+        position: relative;
+        top: 0;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding-block: 1.5rem 3.25rem;
+      }
+      .rail-track {
+        width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        transform: none !important;
+        padding-block: 0.5rem;
+        scrollbar-width: none;
+      }
+      .rail-track::-webkit-scrollbar { display: none; }
+      .rail-intro, .story-card {
+        scroll-snap-align: start;
+        --ty: 0px !important;
+        --rz: 0deg !important;
+      }
+      .step-node-card { grid-template-columns: 1fr; gap: 0.65rem; }
       .sector-tabs { flex-direction: row; overflow-x: auto; padding-bottom: 0.35rem; }
       .sector-tab { flex: 0 0 auto; min-width: 195px; }
       .sector-stage-deck { min-height: 0; display: block; }
-      .sector-panel { position: relative; display: none; opacity: 1; transform: none; pointer-events: auto; }
+      .sector-panel {
+        position: relative;
+        display: none;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        max-height: none;
+      }
       .sector-panel.is-active { display: flex; }
-      .nav-links { display: none; }
     }
+
     @media (max-width: 520px) {
-      .hero-metrics, .engage-grid { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .topbar-actions { gap: 0.38rem; }
+      .pill-btn { padding: 0.38rem 0.68rem; font-size: 0.74rem; }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pulse-dot::after,
+      .hero-stagger,
+      .hero-scroll-hint span:last-child,
+      .sector-era-ghost.swap-a,
+      .sector-era-ghost.swap-b {
+        animation: none !important;
+      }
+      .reveal,
+      .quote-word,
+      .trait-item,
+      .step-node-card,
+      .sector-panel,
+      .sector-panel .impact-list li {
+        transition: none !important;
+      }
+      .reveal,
+      .quote-word,
+      .trait-item,
+      .step-node-card,
+      .sector-panel.is-active .impact-list li {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .aperture-shell { clip-path: none !important; }
+      .thread-fill { transform: scaleY(1) !important; }
+    }
+
+    /* Executive CV Print / PDF Layout */
+    @media print {
+      .backdrop, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast,
+      .btn, .stage-nav, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
+      .hero-mesh, .hero-spotlight { display: none !important; }
+      body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
+      .container { width: 100% !important; max-width: none !important; }
+      .section { padding-block: 1.1rem !important; }
+      .reveal, .quote-word, .trait-item, .step-node-card, .impact-list li {
+        opacity: 1 !important;
+        transform: none !important;
+        color: #111827 !important;
+      }
+      .card, .story-card, .hero-card, .quote-card, .sector-panel, .contact-card,
+      .aperture-shell, .trait-item, .edu-strip, .channel-row {
+        background: #fff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        clip-path: none !important;
+        transform: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .hero-lead, .card p, .trait-item p, .panel-body, .case-text, .section-sub, .metric-lbl {
+        color: #374151 !important;
+      }
+      .kicker, .hero-title .accent, .quote-sign, .case-lbl.outcome { color: #b45309 !important; }
+      .card-index, .case-lbl, .panel-role { color: #1d4ed8 !important; background: none !important; border: 0 !important; padding: 0 !important; }
+      .sector-track, .rail-scene { height: auto !important; }
+      .sector-sticky-stage, .rail-sticky, .sector-stage-deck {
+        position: static !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        display: block !important;
+        border: 0 !important;
+        padding: 0 !important;
+      }
+      .sector-era-ghost { display: none !important; }
+      .sector-panel,
+      .sector-panel.is-past,
+      .sector-panel.is-active {
+        position: static !important;
+        display: flex !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transition: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin-top: 0.85rem !important;
+      }
+      .rail-track {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+      .rail-intro { width: 100% !important; margin-bottom: 0.75rem !important; }
+      .story-card { width: 100% !important; margin-top: 0.85rem !important; }
     }
   </style>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
     <div id="bgGrid" class="backdrop-grid"></div>
-    <div id="orbE" class="orb orb-emerald"></div>
-    <div id="orbA" class="orb orb-amber"></div>
+    <div id="orbFlame" class="orb orb-flame"></div>
+    <div id="orbCobalt" class="orb orb-cobalt"></div>
     <div id="bgRing" class="backdrop-ring">
       <svg viewBox="0 0 240 240" fill="none">
         <circle cx="120" cy="120" r="108" stroke="rgba(83,130,161,0.55)" stroke-width="0.9" stroke-dasharray="4 9" />
@@ -1126,9 +1408,12 @@
       </nav>
 
       <div class="topbar-actions">
-        <button id="cmdOpenBtn" type="button" class="pill-btn mono" title="Command Palette">⌘K</button>
-        <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="pill-btn mono">in ↗</a>
-        <button id="langToggle" type="button" class="pill-btn mono">AR</button>
+        <button id="cmdOpenBtn" type="button" class="pill-btn mono" data-i18n-aria="cmdAria" aria-label="Command Palette" title="Command Palette (Ctrl/Cmd + K)">
+          <span class="cmd-menu-lbl" data-i18n="navMenu">☰ Menu</span>
+          <span class="cmd-shortcut-lbl">⌘K</span>
+        </button>
+        <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="pill-btn mono" aria-label="LinkedIn">in ↗</a>
+        <button id="langToggle" type="button" class="pill-btn mono" aria-label="Switch language">AR</button>
       </div>
     </div>
     <div id="scrollLine" class="scroll-line"></div>
@@ -1146,66 +1431,69 @@
       <button type="button" class="ch-dot" data-jump="contact"><span class="ch-num">07</span><span class="ch-lbl" data-i18n="navContact">Contact</span></button>
     </nav>
 
-    <!-- 1. Identity & Voice -->
+    <!-- 00. Identity & Voice -->
     <section class="hero">
       <div id="heroCard" class="hero-card">
         <canvas id="heroMesh" class="hero-mesh" aria-hidden="true"></canvas>
         <div class="hero-spotlight"></div>
         <div class="hero-inner">
-        <div class="hero-meta-bar hero-stagger">
-          <div class="hero-identity">
-            <img src="https://avatars.githubusercontent.com/u/45371741?v=4" alt="Falah H. Abbas" class="hero-avatar" loading="eager" />
-            <div class="status-badge mono">
-              <span class="pulse-dot"></span>
-              <span data-i18n="heroBadge">SENIOR SOFTWARE ENGINEER &amp; TECHNICAL LEAD</span>
+          <div class="hero-meta-bar hero-stagger">
+            <div class="hero-identity">
+              <div id="heroAvatarWrap" class="hero-avatar-wrap">
+                <img id="heroAvatarImg" src="assets/avatar.jpg" width="48" height="48" alt="Falah H. Abbas" class="hero-avatar" loading="eager" decoding="async" />
+                <span class="hero-avatar-fallback mono" aria-hidden="true">F</span>
+              </div>
+              <div class="status-badge mono">
+                <span class="pulse-dot"></span>
+                <span data-i18n="heroBadge">SENIOR SOFTWARE ENGINEER &amp; TECHNICAL LEAD</span>
+              </div>
+            </div>
+            <span class="loc-tag mono" data-i18n="heroLoc">BAGHDAD, IRAQ · 10+ YEARS</span>
+          </div>
+
+          <h1 class="hero-title hero-stagger hero-stagger-2" data-i18n-html="heroTitle">
+            A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.
+          </h1>
+
+          <p class="hero-lead hero-stagger hero-stagger-3" data-i18n="heroLead">
+            I architect resilient backend ecosystems, craft intuitive mobile and web experiences, and lead engineering teams from ambiguous early ideas to calm, enduring production systems.
+          </p>
+
+          <div class="profile-links hero-stagger hero-stagger-4">
+            <a href="#contact" class="btn btn-primary" data-i18n="ctaConnect">Start a Conversation ↓</a>
+            <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">LinkedIn ↗</a>
+            <a href="https://github.com/FalahHAbbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub ↗</a>
+            <a href="https://stackoverflow.com/users/falahhabbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">Stack Overflow ↗</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val mono" style="color: var(--flame)" data-i18n="m1Val">10+ Years</div>
+              <div class="metric-lbl" data-i18n="m1Lbl">Continuous Engineering</div>
+            </div>
+            <div>
+              <div class="metric-val mono" data-i18n="m2Val">Tech Lead</div>
+              <div class="metric-lbl" data-i18n="m2Lbl">In-House &amp; Distributed Teams</div>
+            </div>
+            <div>
+              <div class="metric-val mono" style="color: var(--cobalt)" data-i18n="m3Val">National Scale</div>
+              <div class="metric-lbl" data-i18n="m3Lbl">FinTech · Telecom · Enterprise</div>
+            </div>
+            <div>
+              <div class="metric-val mono" data-i18n="m4Val">Full Lifecycle</div>
+              <div class="metric-lbl" data-i18n="m4Lbl">Architecture to Live Impact</div>
             </div>
           </div>
-          <span class="loc-tag mono" data-i18n="heroLoc">BAGHDAD, IRAQ · 10+ YEARS</span>
-        </div>
 
-        <h1 class="hero-title hero-stagger hero-stagger-2" data-i18n-html="heroTitle">
-          A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.
-        </h1>
-
-        <p class="hero-lead hero-stagger hero-stagger-3" data-i18n="heroLead">
-          I architect resilient backend ecosystems, craft intuitive mobile and web experiences, and lead engineering teams from ambiguous early ideas to calm, enduring production systems.
-        </p>
-
-        <div class="profile-links hero-stagger hero-stagger-4">
-          <a href="#contact" class="btn btn-primary" data-i18n="ctaConnect">Start a Conversation ↓</a>
-          <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">LinkedIn ↗</a>
-          <a href="https://github.com/FalahHAbbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub ↗</a>
-          <a href="https://stackoverflow.com/users/falahhabbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">Stack Overflow ↗</a>
-        </div>
-
-        <div class="hero-metrics">
-          <div>
-            <div class="metric-val mono" style="color: var(--emerald)">10+ Years</div>
-            <div class="metric-lbl" data-i18n="m1Lbl">Continuous Engineering</div>
+          <div id="heroScrollHint" class="hero-scroll-hint mono" aria-hidden="true">
+            <span data-i18n="scrollHint">Scroll to explore</span>
+            <span style="color: var(--flame)">↓</span>
           </div>
-          <div>
-            <div class="metric-val mono">Tech Lead</div>
-            <div class="metric-lbl" data-i18n="m2Lbl">In-House &amp; Distributed Teams</div>
-          </div>
-          <div>
-            <div class="metric-val mono" style="color: var(--amber)">National Scale</div>
-            <div class="metric-lbl" data-i18n="m3Lbl">FinTech · Telecom · Enterprise</div>
-          </div>
-          <div>
-            <div class="metric-val mono">Full Lifecycle</div>
-            <div class="metric-lbl" data-i18n="m4Lbl">Architecture to Live Impact</div>
-          </div>
-        </div>
-
-        <div id="heroScrollHint" class="hero-scroll-hint mono" aria-hidden="true">
-          <span data-i18n="scrollHint">Scroll to explore</span>
-          <span style="color: var(--emerald)">↓</span>
-        </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Core Abilities -->
+    <!-- 01. Core Abilities -->
     <section id="abilities" class="section reveal">
       <div class="section-head">
         <div>
@@ -1217,24 +1505,24 @@
 
       <div class="grid-3">
         <article class="card">
-          <div class="card-index mono">01 · ARCHITECTURE &amp; DIRECTION</div>
+          <div class="card-index mono" data-i18n="ab1Idx">01 · ARCHITECTURE &amp; DIRECTION</div>
           <h3 data-i18n="ab1Title">System Design That Endures</h3>
           <p data-i18n="ab1Body">Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.</p>
         </article>
         <article class="card">
-          <div class="card-index mono">02 · CROSS-LAYER FLUENCY</div>
+          <div class="card-index mono" data-i18n="ab2Idx">02 · CROSS-LAYER FLUENCY</div>
           <h3 data-i18n="ab2Title">Unblocked Across Every Layer</h3>
           <p data-i18n="ab2Body">Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.</p>
         </article>
         <article class="card">
-          <div class="card-index mono">03 · TECHNICAL LEADERSHIP</div>
+          <div class="card-index mono" data-i18n="ab3Idx">03 · TECHNICAL LEADERSHIP</div>
           <h3 data-i18n="ab3Title">Multiplying Team Output</h3>
           <p data-i18n="ab3Body">Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.</p>
         </article>
       </div>
     </section>
 
-    <!-- 3. Personality & Engineering Ethos -->
+    <!-- 02. Personality & Engineering Ethos -->
     <section id="ethos" class="section reveal">
       <div class="section-head">
         <div>
@@ -1268,7 +1556,7 @@
       </div>
     </section>
 
-    <!-- 4. Selected Achievements by Sector (Pinned One-by-One Scroll Stage) -->
+    <!-- 03. Selected Achievements by Sector (Pinned One-by-One Scroll Stage) -->
     <section id="achievements" class="section sector-track">
       <div class="sector-sticky-stage">
         <div class="sector-sidebar">
@@ -1279,7 +1567,13 @@
 
           <div class="sector-era-row">
             <div id="sectorEraGhost" class="sector-era-ghost mono">2023 — PRESENT</div>
-            <div id="sectorStepNum" class="sector-step-num mono">01 / 05</div>
+            <div class="sector-step-meta">
+              <div id="sectorStepNum" class="sector-step-num mono">01 / 05</div>
+              <div class="stage-nav">
+                <button id="sectorPrevBtn" type="button" class="step-btn mono" data-i18n-aria="prevStep" aria-label="Previous"><span class="step-arrow">‹</span></button>
+                <button id="sectorNextBtn" type="button" class="step-btn mono" data-i18n-aria="nextStep" aria-label="Next"><span class="step-arrow">›</span></button>
+              </div>
+            </div>
           </div>
 
           <div id="sectorTicks" class="sector-progress-rail" aria-hidden="true">
@@ -1290,16 +1584,16 @@
             <div class="sector-tick"><s></s></div>
           </div>
 
-          <div class="sector-tabs" role="tablist" id="sectorTabs"></div>
+          <div class="sector-tabs" role="tablist" aria-label="Career sectors" id="sectorTabs"></div>
         </div>
 
-        <div class="sector-stage-deck" id="sectorStream" role="tabpanel"></div>
+        <div class="sector-stage-deck" id="sectorStream" role="region" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 5. Architectural Case Notes (Horizontal Storytelling Rail) -->
+    <!-- 04. Architectural Case Notes (Horizontal Storytelling Rail) -->
     <section id="cases" class="section rail-scene">
-      <div class="rail-sticky">
+      <div id="casesStage" class="rail-sticky">
         <div id="casesRailTrack" class="rail-track">
           <div class="rail-intro">
             <div class="kicker mono" data-i18n="csKicker">04 // ARCHITECTURAL CASE NOTES</div>
@@ -1308,7 +1602,7 @@
           </div>
 
           <article class="story-card">
-            <div class="card-index mono">CASE 01 · HIGH-ASSURANCE</div>
+            <div class="card-index mono" data-i18n="cs1Idx">CASE 01 · HIGH-ASSURANCE</div>
             <h3 data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
@@ -1325,7 +1619,7 @@
           </article>
 
           <article class="story-card">
-            <div class="card-index mono">CASE 02 · MULTI-SQUAD SYNC</div>
+            <div class="card-index mono" data-i18n="cs2Idx">CASE 02 · MULTI-SQUAD SYNC</div>
             <h3 data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
@@ -1342,7 +1636,7 @@
           </article>
 
           <article class="story-card">
-            <div class="card-index mono">CASE 03 · LIVE OPERATIONS</div>
+            <div class="card-index mono" data-i18n="cs3Idx">CASE 03 · LIVE OPERATIONS</div>
             <h3 data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
@@ -1359,15 +1653,19 @@
           </article>
         </div>
 
-        <div class="rail-bar-wrap" aria-hidden="true">
-          <div class="rail-bar"><div id="casesRailFill" class="rail-bar-fill"></div></div>
-          <span id="casesRailPct" class="mono" style="font-size:0.72rem;color:var(--muted)">0%</span>
+        <div class="rail-bar-wrap">
+          <div class="rail-bar" aria-hidden="true"><div id="casesRailFill" class="rail-bar-fill"></div></div>
+          <span id="casesRailPct" class="mono" style="font-size:0.72rem;color:var(--muted);min-width:2.5rem;text-align:end" aria-hidden="true">0%</span>
+          <div class="stage-nav">
+            <button id="casesPrevBtn" type="button" class="step-btn mono" data-i18n-aria="prevStep" aria-label="Previous"><span class="step-arrow">‹</span></button>
+            <button id="casesNextBtn" type="button" class="step-btn mono" data-i18n-aria="nextStep" aria-label="Next"><span class="step-arrow">›</span></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Contributions & Mentorship (Widening Aperture Showcase) -->
-    <section id="contributions" class="section">
+    <!-- 05. Contributions & Mentorship (Widening Aperture Showcase) -->
+    <section id="contributions" class="section reveal">
       <div id="contribAperture" class="aperture-shell">
         <div class="section-head" style="margin-bottom:0">
           <div>
@@ -1378,12 +1676,12 @@
 
         <div class="grid-2">
           <article class="card">
-            <div class="card-index mono">PEOPLE &amp; CULTURE</div>
+            <div class="card-index mono" data-i18n="cn1Idx">PEOPLE &amp; CULTURE</div>
             <h3 data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</h3>
             <p data-i18n="c1Body">Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.</p>
           </article>
           <article class="card">
-            <div class="card-index mono">ECOSYSTEM &amp; STANDARDS</div>
+            <div class="card-index mono" data-i18n="cn2Idx">ECOSYSTEM &amp; STANDARDS</div>
             <h3 data-i18n="c2Title">Shared Foundations &amp; Open Community</h3>
             <p data-i18n="c2Body">Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.</p>
           </article>
@@ -1391,13 +1689,13 @@
 
         <div class="edu-strip">
           <div><strong data-i18n="eduDeg">B.Sc. in Computer Science</strong> · <span data-i18n="eduUni">University of Kufa</span></div>
-          <div class="mono" style="font-size:0.76rem;color:var(--emerald)" data-i18n="eduExtra">FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016</div>
+          <div class="mono" style="font-size:0.76rem;color:var(--flame)" data-i18n="eduExtra">FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016</div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Working With Me / Engagement Playbook (Scroll-Drawn Thread Stepper) -->
-    <section id="engage" class="section">
+    <!-- 06. Engagement Playbook (Scroll-Drawn Thread Stepper) -->
+    <section id="engage" class="section reveal">
       <div class="section-head">
         <div>
           <div class="kicker mono" data-i18n="egKicker">06 // ENGAGEMENT PLAYBOOK</div>
@@ -1443,7 +1741,7 @@
       </div>
     </section>
 
-    <!-- 8. Direct Contact & Verified Channels -->
+    <!-- 07. Direct Contact & Verified Channels -->
     <section id="contact" class="section reveal">
       <div class="contact-card">
         <div>
@@ -1484,21 +1782,21 @@
 
   <footer>
     <div class="container footer-inner mono">
-      <span>© <span id="yr"></span> FALAH H. ABBAS · BAGHDAD, IRAQ</span>
+      <span>© <span id="yr"></span> <span data-i18n="footerCopy">FALAH H. ABBAS · BAGHDAD, IRAQ</span></span>
       <span data-i18n="footerTag">SENIOR SOFTWARE ENGINEER &amp; TECHNICAL LEAD</span>
     </div>
   </footer>
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <div id="cmdBackdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick actions">
+  <div id="cmdBackdrop" class="cmd-backdrop" role="dialog" aria-modal="true" data-i18n-aria="cmdAria" aria-label="Command Palette">
     <div class="cmd-box">
       <div class="cmd-input-row">
-        <span class="mono" style="color:var(--emerald)">&gt;_</span>
-        <input id="cmdInput" type="text" class="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <span class="mono" style="color:var(--flame)">&gt;_</span>
+        <input id="cmdInput" type="text" class="cmd-input" data-i18n-placeholder="cmdPlaceholder" placeholder="Type a command or jump to section..." autocomplete="off" />
         <button id="cmdCloseBtn" type="button" class="cmd-kbd mono">ESC</button>
       </div>
-      <div id="cmdList" class="cmd-list"></div>
+      <div id="cmdList" class="cmd-list" role="listbox"></div>
     </div>
   </div>
 
@@ -1643,6 +1941,7 @@
     const i18n = {
       en: {
         brandName: 'Falah H. Abbas',
+        navMenu: '☰ Menu',
         navAbilities: 'Abilities',
         navEthos: 'Ethos',
         navAchievements: 'Achievements',
@@ -1655,17 +1954,24 @@
         heroTitle: 'A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.',
         heroLead: 'I architect resilient backend ecosystems, craft intuitive mobile and web experiences, and lead engineering teams from ambiguous early ideas to calm, enduring production systems.',
         ctaConnect: 'Start a Conversation ↓',
+        m1Val: '10+ Years',
         m1Lbl: 'Continuous Engineering',
+        m2Val: 'Tech Lead',
         m2Lbl: 'In-House & Distributed Teams',
+        m3Val: 'National Scale',
         m3Lbl: 'FinTech · Telecom · Enterprise',
+        m4Val: 'Full Lifecycle',
         m4Lbl: 'Architecture to Live Impact',
         abKicker: '01 // CORE ABILITIES',
         abTitle: 'What I Bring to Complex Organizations',
         abSub: 'Technology stacks evolve; architectural judgment, system clarity, and execution discipline compound over time.',
+        ab1Idx: '01 · ARCHITECTURE & DIRECTION',
         ab1Title: 'System Design That Endures',
         ab1Body: 'Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.',
+        ab2Idx: '02 · CROSS-LAYER FLUENCY',
         ab2Title: 'Unblocked Across Every Layer',
         ab2Body: 'Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.',
+        ab3Idx: '03 · TECHNICAL LEADERSHIP',
         ab3Title: 'Multiplying Team Output',
         ab3Body: 'Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.',
         etKicker: '02 // PERSONALITY & ETHOS',
@@ -1680,27 +1986,38 @@
         tr3Body: 'Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.',
         acKicker: '03 // TRACK RECORD & IMPACT',
         acTitle: 'Achievements Across Five Sectors',
-        acSub: 'A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.',
-        cnKicker: '05 // CONTRIBUTIONS & MENTORSHIP',
-        cnTitle: 'Leaving Teams Stronger Than I Found Them',
         csKicker: '04 // ARCHITECTURAL CASE NOTES',
         csTitle: 'Decisions Under Real Constraints',
         csSub: 'How complex operational problems were framed, simplified, and shipped into dependable production.',
         lblChallenge: 'Challenge',
         lblApproach: 'Approach',
         lblOutcome: 'Outcome',
+        cs1Idx: 'CASE 01 · HIGH-ASSURANCE',
         cs1Title: 'Deterministic Financial & Civil Pipelines',
         cs1Ch: 'Manual, inconsistent screening and record verification operating across national-scale institutions.',
         cs1Ap: 'Designed explicit, rule-driven scoring and validation workflows backed by auditable state transitions.',
         cs1Out: 'Faster, traceable institutional decisions with strict data integrity at population scale.',
+        cs2Idx: 'CASE 02 · MULTI-SQUAD SYNC',
         cs2Title: 'Aligning Distributed Mobility & POS Tracks',
         cs2Ch: 'Parallel mobile, desktop, and outsourced teams building interconnected services on tight deadlines.',
         cs2Ap: 'Established shared API contracts, clear domain boundaries, and hands-on code review governance.',
         cs2Out: 'Cohesive releases across consumer apps, operator consoles, and field terminals.',
+        cs3Idx: 'CASE 03 · LIVE OPERATIONS',
         cs3Title: 'Zero-Oversell Commerce & Offline Entry',
         cs3Ch: 'High-concurrency ticket drops paired with unpredictable connectivity at physical venue doors.',
         cs3Ap: 'Locked inventory holds with timed expiry alongside local cryptographic verification and background sync.',
         cs3Out: 'Eliminated double-selling and kept live entry moving smoothly even when networks drop.',
+        cnKicker: '05 // CONTRIBUTIONS & MENTORSHIP',
+        cnTitle: 'Leaving Teams Stronger Than I Found Them',
+        cn1Idx: 'PEOPLE & CULTURE',
+        c1Title: 'Hiring, Onboarding & Mentoring Engineers',
+        c1Body: 'Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.',
+        cn2Idx: 'ECOSYSTEM & STANDARDS',
+        c2Title: 'Shared Foundations & Open Community',
+        c2Body: "Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.",
+        eduDeg: 'B.Sc. in Computer Science',
+        eduUni: 'University of Kufa',
+        eduExtra: 'FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016',
         egKicker: '06 // ENGAGEMENT PLAYBOOK',
         egTitle: 'How I Step In & Deliver',
         egSub: 'Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.',
@@ -1713,14 +2030,6 @@
         eg4Title: 'Production Stewardship',
         eg4Body: 'Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.',
         ctKicker: '07 // DIRECT CONTACT',
-        c1Title: 'Hiring, Onboarding & Mentoring Engineers',
-        c1Body: 'Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.',
-        c2Title: 'Shared Foundations & Open Community',
-        c2Body: "Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.",
-        eduDeg: 'B.Sc. in Computer Science',
-        eduUni: 'University of Kufa',
-        eduExtra: 'FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016',
-        ctKicker: '07 // DIRECT CONTACT',
         ctTitle: "Let's talk architecture, leadership, or product delivery.",
         ctSub: 'Available for Senior / Principal Engineering leadership, technical advisory, and high-impact system architecture.',
         btnWhatsapp: 'Message on WhatsApp ↗',
@@ -1732,10 +2041,16 @@
         ch0: 'INTRO',
         scrollHint: 'Scroll to explore',
         copied: 'Copied FalahH.Abbas@gmail.com',
+        cmdPlaceholder: 'Type a command or jump to section...',
+        cmdAria: 'Command Palette',
+        prevStep: 'Previous',
+        nextStep: 'Next',
+        footerCopy: 'FALAH H. ABBAS · BAGHDAD, IRAQ',
         footerTag: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD'
       },
       ar: {
         brandName: 'فلاح حسن عباس',
+        navMenu: '☰ القائمة',
         navAbilities: 'القدرات',
         navEthos: 'المنهجية',
         navAchievements: 'الإنجازات',
@@ -1748,17 +2063,24 @@
         heroTitle: 'عقدٌ من تحويل التحديات المعقدة إلى برمجيات <span class="accent">يُعتمد عليها</span> — وبناء الفرق التي تقودها.',
         heroLead: 'أصمّم الأنظمة الخلفية عالية الاعتمادية، وأبني تطبيقات الهواتف والويب الحديثة، وأقود الفرق الهندسية من الأفكار الأولية حتى التشغيل المستقر على نطاق واسع.',
         ctaConnect: 'تواصل معي ↓',
+        m1Val: '+10 سنوات',
         m1Lbl: 'خبرة هندسية متواصلة',
+        m2Val: 'قائد تقني',
         m2Lbl: 'قيادة فرق داخلية وخارجية',
+        m3Val: 'نطاق وطني',
         m3Lbl: 'المصارف · الاتصالات · المؤسسات',
+        m4Val: 'دورة متكاملة',
         m4Lbl: 'من التصميم إلى الأثر الفعلي',
         abKicker: '01 // القدرات الجوهرية',
         abTitle: 'ما أقدّمه للمؤسسات والمشاريع الكبرى',
         abSub: 'تتغير الأدوات باستمرار، لكن الحكم المعماري السليم، وضوح التصميم، والانضباط التنفيذي هي القيمة التي تتراكم عبر السنين.',
+        ab1Idx: '01 · المعمارية والتوجيه التقني',
         ab1Title: 'تصميم معماري يدوم طويلاً',
         ab1Body: 'رسم حدود واضحة للخدمات، اختيار التقنيات الأنسب واقعياً، وبناء أنظمة خلفية عالية التزامن تظل قابلة للفهم والتطوير لسنوات.',
+        ab2Idx: '02 · تمكّن عبر كل الطبقات',
         ab2Title: 'تمكّن شامل عبر كل الطبقات',
         ab2Body: 'الانتقال بسلاسة بين الخوادم المؤسسية، تطبيقات الهواتف الأصيلة والمتعددة المنصات، تطبيقات الويب الحديثة، والأتمتة الذكية دون عوائق.',
+        ab3Idx: '03 · القيادة الهندسية',
         ab3Title: 'قيادة تقنية تضاعف أثر الفريق',
         ab3Body: 'مواءمة الأهداف مع أصحاب المصلحة، تقسيم المتطلبات المعقدة إلى مراحل قابلة للتسليم، الإشراف على الفرق، ورفع جودة الكود.',
         etKicker: '02 // الشخصية والمنهج الهندسي',
@@ -1773,27 +2095,38 @@
         tr3Body: 'نقاش شفاف للمفاضلات التقنية مع الإدارة، مصحوب بتوجيه صبور وداعم يمكّن المهندسين من النمو.',
         acKicker: '03 // السجل المهني والأثر',
         acTitle: 'إنجازات عبر خمسة قطاعات رئيسية',
-        acSub: 'مسيرة متدرجة المسؤولية عبر أكثر من عقد — من بناء التطبيقات والخدمات الأساسية إلى قيادة المعمارية والفرق المتعددة.',
-        cnKicker: '05 // الإسهامات وبناء الكفاءات',
-        cnTitle: 'ترك الفرق أقوى مما كانت عليه',
         csKicker: '04 // مذكرات معمارية',
         csTitle: 'قرارات تحت قيود الواقع',
         csSub: 'كيف تم تأطير المشكلات التشغيلية المعقدة وتبسيطها وتسليمها إلى بيئة إنتاج مستقرة.',
         lblChallenge: 'التحدي',
         lblApproach: 'المعالجة المعمارية',
         lblOutcome: 'الأثر والنتيجة',
+        cs1Idx: 'حالة 01 · أنظمة عالية الاعتمادية',
         cs1Title: 'مسارات مالية ومدنية حتمية الدقة',
         cs1Ch: 'تفاوت إجراءات التدقيق والتحقق اليدوي في مؤسسات تعمل على نطاق وطني.',
         cs1Ap: 'تصميم مسارات تقييم وتحقق محكومة بقواعد صريحة وانتقالات حالة قابلة للتدقيق.',
         cs1Out: 'قرارات مؤسسية أسرع وأكثر شفافية مع سلامة بيانات عالية على مستوى الملايين.',
+        cs2Idx: 'حالة 02 · تناغم الفرق الموزعة',
         cs2Title: 'مواءمة فرق النقل ونقاط البيع الموزعة',
         cs2Ch: 'عمل فرق متوازية داخلية وخارجية على تطبيقات مترابطة ضمن جداول زمنية ضاغطة.',
         cs2Ap: 'توحيد العقود البرمجية وحدود النطاقات وقيادة مراجعات الكود عبر الفرق.',
         cs2Out: 'إطلاقات متناغمة عبر تطبيقات المستخدمين ولوحات المشغلين والأجهزة الميدانية.',
+        cs3Idx: 'حالة 03 · عمليات حية متواصلة',
         cs3Title: 'تجارة آمنة التزامن ودخول بلا إنترنت',
         cs3Ch: 'ذروة حجوزات متزامنة مع عدم استقرار الاتصال في بوابات الدخول الفعلية.',
         cs3Ap: 'حجوزات مخزون مؤقتة مقفلة التزامن مع تحقق تشفيري محلي ومزامنة خلفية.',
         cs3Out: 'منع البيع المزدوج تماماً واستمرار تدفق الدخول حتى عند انقطاع الشبكة.',
+        cnKicker: '05 // الإسهامات وبناء الكفاءات',
+        cnTitle: 'ترك الفرق أقوى مما كانت عليه',
+        cn1Idx: 'الكفاءات والثقافة الهندسية',
+        c1Title: 'استقطاب وتدريب وتوجيه المهندسين',
+        c1Body: 'إجراء المقابلات وتوظيف وتدريب عشرات المطورين عبر عدة شركات — مع ترسيخ مراجعات الكود والأنماط المعمارية النظيفة لبناء مهندسين مستقلين.',
+        cn2Idx: 'الأسس المشتركة والمجتمع التقني',
+        c2Title: 'إرساء الأسس والمساهمة المجتمعية',
+        c2Body: 'توحيد بيئات العمل وأنظمة الهوية والقوالب المعمارية داخلياً، إلى جانب أكثر من عقد من المساهمة في Stack Overflow و GitHub والمجتمع التقني العراقي.',
+        eduDeg: 'بكالوريوس علوم الحاسوب',
+        eduUni: 'جامعة الكوفة',
+        eduExtra: 'خريج FIKRA SPACE · مساهم نشط في المجتمع التقني منذ 2016',
         egKicker: '06 // آلية العمل والتنفيذ',
         egTitle: 'كيف أتدخّل وأسلّم النتائج',
         egSub: 'سواء عند إطلاق منصة جديدة أو استقرار منظومة قائمة، يبقى المسار منظماً وواضحاً.',
@@ -1806,14 +2139,6 @@
         eg4Title: 'رعاية بيئة الإنتاج',
         eg4Body: 'ضمان إطلاقات سلسة، مراقبة واضحة، نسخ احتياطي مؤتمت، وتطوير هادئ.',
         ctKicker: '07 // تواصل مباشر',
-        c1Title: 'استقطاب وتدريب وتوجيه المهندسين',
-        c1Body: 'إجراء المقابلات وتوظيف وتدريب عشرات المطورين عبر عدة شركات — مع ترسيخ مراجعات الكود والأنماط المعمارية النظيفة لبناء مهندسين مستقلين.',
-        c2Title: 'إرساء الأسس والمساهمة المجتمعية',
-        c2Body: 'توحيد بيئات العمل وأنظمة الهوية والقوالب المعمارية داخلياً، إلى جانب أكثر من عقد من المساهمة في Stack Overflow و GitHub والمجتمع التقني العراقي.',
-        eduDeg: 'بكالوريوس علوم الحاسوب',
-        eduUni: 'جامعة الكوفة',
-        eduExtra: 'خريج FIKRA SPACE · مساهم نشط في المجتمع التقني منذ 2016',
-        ctKicker: '07 // تواصل مباشر',
         ctTitle: 'لنتحدث حول المعمارية، القيادة التقنية، أو بناء المنتجات.',
         ctSub: 'متاح لأدوار القيادة الهندسية العليا، الاستشارات المعمارية، وتصميم الأنظمة ذات الأثر العالي.',
         btnWhatsapp: 'مراسلة عبر واتساب ↗',
@@ -1825,38 +2150,65 @@
         ch0: 'البداية',
         scrollHint: 'مرّر للاستكشاف',
         copied: 'تم نسخ البريد الإلكتروني',
+        cmdPlaceholder: 'اكتب أمراً أو انتقل إلى قسم...',
+        cmdAria: 'لوحة الأوامر السريعة',
+        prevStep: 'السابق',
+        nextStep: 'التالي',
+        footerCopy: 'فلاح حسن عباس · بغداد، العراق',
         footerTag: 'مهندس برمجيات أقدم وقائد تقني'
       }
     };
 
+    // Resilient Avatar Fallback
+    const avatarImg = document.getElementById('heroAvatarImg');
+    const avatarWrap = document.getElementById('heroAvatarWrap');
+    if (avatarImg && avatarWrap) {
+      avatarImg.addEventListener('error', () => avatarWrap.classList.add('is-fallback'), { once: true });
+      if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+        avatarWrap.classList.add('is-fallback');
+      }
+    }
+
     let lang = localStorage.getItem('falah_lang') === 'ar' ? 'ar' : 'en';
     let activeSectorIdx = 0;
+    let swapToggle = false;
 
     const langBtn = document.getElementById('langToggle');
     const tabsEl = document.getElementById('sectorTabs');
     const streamEl = document.getElementById('sectorStream');
     const eraGhostEl = document.getElementById('sectorEraGhost');
     const stepNumEl = document.getElementById('sectorStepNum');
+    const sectorPrevBtn = document.getElementById('sectorPrevBtn');
+    const sectorNextBtn = document.getElementById('sectorNextBtn');
     const tickEls = Array.from(document.querySelectorAll('#sectorTicks .sector-tick s'));
     const achSectionEl = document.getElementById('achievements');
     let sectorCardEls = [];
+    let sectorTabEls = [];
 
-    function syncActiveSectorUI(idx) {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduceMotion = motionQuery.matches;
+
+    function syncActiveSectorUI(idx, focusTab = false) {
       const list = sectorsData[lang];
       if (!list[idx]) return;
       const changed = activeSectorIdx !== idx;
       activeSectorIdx = idx;
-      if (changed) {
-        eraGhostEl.classList.remove('swapping');
-        void eraGhostEl.offsetWidth;
-        eraGhostEl.classList.add('swapping');
+      if (changed && !reduceMotion) {
+        swapToggle = !swapToggle;
+        eraGhostEl.classList.toggle('swap-a', swapToggle);
+        eraGhostEl.classList.toggle('swap-b', !swapToggle);
       }
       eraGhostEl.textContent = list[idx].era;
       stepNumEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-      tabsEl.querySelectorAll('.sector-tab').forEach((b, i) => {
+      if (sectorPrevBtn) sectorPrevBtn.disabled = idx <= 0;
+      if (sectorNextBtn) sectorNextBtn.disabled = idx >= list.length - 1;
+
+      sectorTabEls.forEach((b, i) => {
         const isAct = i === idx;
         b.classList.toggle('active', isAct);
         b.setAttribute('aria-selected', String(isAct));
+        b.tabIndex = isAct ? 0 : -1;
+        if (isAct && focusTab) b.focus();
       });
       sectorCardEls.forEach((el, i) => {
         el.classList.toggle('is-active', i === idx);
@@ -1864,21 +2216,36 @@
       });
     }
 
+    function goToSector(idx, focusTab = false) {
+      const list = sectorsData[lang];
+      const clamped = Math.max(0, Math.min(list.length - 1, idx));
+      if (layout.vw > 920 && achSectionEl) {
+        const targetRatio = (clamped + 0.35) / list.length;
+        window.scrollTo({
+          top: layout.achTop + layout.achRange * targetRatio,
+          behavior: reduceMotion ? 'auto' : 'smooth'
+        });
+      } else if (sectorTabEls[clamped]) {
+        sectorTabEls[clamped].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+      syncActiveSectorUI(clamped, focusTab);
+    }
+
     function renderSectors() {
       const list = sectorsData[lang];
       tabsEl.innerHTML = list.map((s, idx) => `
-        <button type="button" role="tab" aria-selected="${idx === activeSectorIdx}" class="sector-tab ${idx === activeSectorIdx ? 'active' : ''}" data-idx="${idx}">
+        <button type="button" role="tab" id="sectorTab-${idx}" aria-controls="sectorPanel-${idx}" aria-selected="${idx === activeSectorIdx}" tabindex="${idx === activeSectorIdx ? '0' : '-1'}" class="sector-tab ${idx === activeSectorIdx ? 'active' : ''}" data-idx="${idx}">
           <span class="sector-tab-era mono">${s.era}</span>
           <span class="sector-tab-name">${s.tab}</span>
         </button>
       `).join('');
 
       streamEl.innerHTML = list.map((cur, idx) => `
-        <article class="sector-panel ${idx === activeSectorIdx ? 'is-active' : ''}" data-sector-card="${idx}">
+        <article id="sectorPanel-${idx}" role="tabpanel" aria-labelledby="sectorTab-${idx}" class="sector-panel ${idx === activeSectorIdx ? 'is-active' : ''}" data-sector-card="${idx}">
           <div>
             <div class="panel-header">
               <span class="panel-role">${cur.role}</span>
-              <span class="panel-hint mono">${cur.hint}</span>
+              <span class="panel-hint mono">${cur.era} · ${cur.hint}</span>
             </div>
             <h3 class="panel-title">${cur.title}</h3>
             <p class="panel-body">${cur.body}</p>
@@ -1890,21 +2257,36 @@
       `).join('');
 
       sectorCardEls = Array.from(streamEl.querySelectorAll('.sector-panel'));
-      tabsEl.querySelectorAll('.sector-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-idx'));
-          if (window.innerWidth > 920 && achSectionEl) {
-            const ar = achSectionEl.getBoundingClientRect();
-            const trackTop = ar.top + window.scrollY;
-            const range = Math.max(1, achSectionEl.offsetHeight - window.innerHeight);
-            const targetRatio = (idx + 0.35) / list.length;
-            window.scrollTo({ top: trackTop + range * targetRatio, behavior: 'smooth' });
+      sectorTabEls = Array.from(tabsEl.querySelectorAll('.sector-tab'));
+
+      sectorTabEls.forEach((btn) => {
+        btn.addEventListener('click', () => goToSector(Number(btn.getAttribute('data-idx'))));
+        btn.addEventListener('keydown', (e) => {
+          const cur = Number(btn.getAttribute('data-idx'));
+          const isRtl = document.documentElement.dir === 'rtl';
+          const nextKeys = isRtl ? ['ArrowDown', 'ArrowLeft'] : ['ArrowDown', 'ArrowRight'];
+          const prevKeys = isRtl ? ['ArrowUp', 'ArrowRight'] : ['ArrowUp', 'ArrowLeft'];
+          if (nextKeys.includes(e.key)) {
+            e.preventDefault();
+            goToSector((cur + 1) % list.length, true);
+          } else if (prevKeys.includes(e.key)) {
+            e.preventDefault();
+            goToSector((cur - 1 + list.length) % list.length, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            goToSector(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            goToSector(list.length - 1, true);
           }
-          syncActiveSectorUI(idx);
         });
       });
+
       syncActiveSectorUI(activeSectorIdx);
     }
+
+    if (sectorPrevBtn) sectorPrevBtn.addEventListener('click', () => goToSector(activeSectorIdx - 1));
+    if (sectorNextBtn) sectorNextBtn.addEventListener('click', () => goToSector(activeSectorIdx + 1));
 
     let quoteWordEls = [];
 
@@ -1914,6 +2296,319 @@
       const words = qEl.textContent.trim().split(/\s+/);
       qEl.innerHTML = words.map((w) => `<span class="quote-word">${w} </span>`).join('');
       quoteWordEls = Array.from(qEl.querySelectorAll('.quote-word'));
+      if (reduceMotion) {
+        quoteWordEls.forEach((wEl) => { wEl.style.opacity = '1'; });
+      }
+    }
+
+    // Zero-Thrash Cached Geometry Engine
+    const bgGrid = document.getElementById('bgGrid');
+    const orbFlame = document.getElementById('orbFlame');
+    const orbCobalt = document.getElementById('orbCobalt');
+    const bgRing = document.getElementById('bgRing');
+    const scrollLine = document.getElementById('scrollLine');
+    const heroCard = document.getElementById('heroCard');
+    const heroHintEl = document.getElementById('heroScrollHint');
+    const abilityCards = Array.from(document.querySelectorAll('#abilities .card'));
+    const ethosSectionEl = document.getElementById('ethos');
+    const traitEls = Array.from(document.querySelectorAll('#ethos .trait-item'));
+    const casesSceneEl = document.getElementById('cases');
+    const casesStageEl = document.getElementById('casesStage');
+    const casesTrackEl = document.getElementById('casesRailTrack');
+    const casesFillEl = document.getElementById('casesRailFill');
+    const casesPctEl = document.getElementById('casesRailPct');
+    const casesPrevBtn = document.getElementById('casesPrevBtn');
+    const casesNextBtn = document.getElementById('casesNextBtn');
+    const contribSectionEl = document.getElementById('contributions');
+    const contribApertureEl = document.getElementById('contribAperture');
+    const contribCards = Array.from(document.querySelectorAll('#contributions .card'));
+    const engageStepperEl = document.getElementById('engageStepper');
+    const threadFillEl = document.getElementById('threadFill');
+    const stepCards = Array.from(document.querySelectorAll('#engageStepper .step-node-card'));
+    const chapterDots = Array.from(document.querySelectorAll('#chapterRail .ch-dot'));
+    const chapterTargets = chapterDots.map((d) => document.getElementById(d.getAttribute('data-jump')));
+
+    function getDocTop(el) {
+      let top = 0;
+      let node = el;
+      while (node) {
+        top += node.offsetTop || 0;
+        node = node.offsetParent;
+      }
+      return top;
+    }
+
+    function getDocLeft(el) {
+      let left = 0;
+      let node = el;
+      while (node) {
+        left += node.offsetLeft || 0;
+        node = node.offsetParent;
+      }
+      return left;
+    }
+
+    const layout = {
+      vw: window.innerWidth || 1280,
+      vh: window.innerHeight || 900,
+      maxScroll: 1,
+      isRtl: false,
+      heroRect: { left: 0, top: 0, width: 1, height: 1 },
+      chapterTops: [],
+      abilityItems: [],
+      ethosTop: 0,
+      achTop: 0,
+      achRange: 1,
+      casesTop: 0,
+      casesRange: 1,
+      casesMaxShift: 0,
+      contribTop: 0,
+      engageTop: 0,
+      engageHeight: 1,
+      stepTops: []
+    };
+
+    function measureLayout() {
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 900;
+      layout.vw = vw;
+      layout.vh = vh;
+      layout.isRtl = document.documentElement.dir === 'rtl';
+      layout.maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      if (heroCard) {
+        layout.heroRect = {
+          left: getDocLeft(heroCard),
+          top: getDocTop(heroCard),
+          width: Math.max(1, heroCard.clientWidth),
+          height: Math.max(1, heroCard.clientHeight)
+        };
+      }
+
+      layout.chapterTops = chapterTargets.map((el) => (el ? getDocTop(el) : 0));
+      layout.abilityItems = abilityCards.map((c) => ({ top: getDocTop(c), height: Math.max(1, c.offsetHeight) }));
+      layout.ethosTop = ethosSectionEl ? getDocTop(ethosSectionEl) : 0;
+      layout.achTop = achSectionEl ? getDocTop(achSectionEl) : 0;
+      layout.achRange = achSectionEl ? Math.max(1, achSectionEl.offsetHeight - vh) : 1;
+      layout.casesTop = casesSceneEl ? getDocTop(casesSceneEl) : 0;
+      layout.casesRange = casesSceneEl ? Math.max(1, casesSceneEl.offsetHeight - vh) : 1;
+      const stageW = casesStageEl ? casesStageEl.clientWidth : vw;
+      layout.casesMaxShift = casesTrackEl ? Math.max(0, casesTrackEl.scrollWidth - stageW) : 0;
+      layout.contribTop = contribSectionEl ? getDocTop(contribSectionEl) : 0;
+      layout.engageTop = engageStepperEl ? getDocTop(engageStepperEl) : 0;
+      layout.engageHeight = engageStepperEl ? Math.max(1, engageStepperEl.offsetHeight) : 1;
+      layout.stepTops = stepCards.map((c) => getDocTop(c));
+    }
+
+    let lastActiveCh = -1;
+    let lastCasesPct = -1;
+    let lastHeroGone = null;
+    const stepLitState = stepCards.map(() => false);
+
+    function syncCasesControls(cp) {
+      const pctInt = Math.round(cp * 100);
+      if (casesFillEl) casesFillEl.style.transform = `scaleX(${Math.max(0.05, cp).toFixed(4)})`;
+      if (casesPctEl && pctInt !== lastCasesPct) {
+        lastCasesPct = pctInt;
+        casesPctEl.textContent = `${pctInt}%`;
+      }
+      if (casesPrevBtn) casesPrevBtn.disabled = cp <= 0.02;
+      if (casesNextBtn) casesNextBtn.disabled = cp >= 0.98;
+    }
+
+    function applyReducedMotionStaticState() {
+      if (!reduceMotion) return;
+      bgGrid.style.transform = '';
+      orbFlame.style.transform = '';
+      orbCobalt.style.transform = '';
+      bgRing.style.transform = '';
+      heroCard.style.transform = '';
+      abilityCards.forEach((c) => c.style.setProperty('--ty', '0px'));
+      quoteWordEls.forEach((w) => { w.style.opacity = '1'; });
+      traitEls.forEach((t) => { t.style.transform = ''; t.style.opacity = '1'; });
+      if (contribApertureEl) contribApertureEl.style.clipPath = 'none';
+      contribCards.forEach((c) => c.style.setProperty('--tx', '0px'));
+      if (threadFillEl) threadFillEl.style.transform = 'scaleY(1)';
+      stepCards.forEach((c, idx) => {
+        c.classList.add('lit');
+        stepLitState[idx] = true;
+      });
+    }
+
+    let smoothY = window.scrollY;
+    let rafId = null;
+
+    function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+
+    function renderParallaxFrame() {
+      const targetY = window.scrollY;
+      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.14;
+      const vh = layout.vh;
+      const p = clamp01(smoothY / layout.maxScroll);
+
+      scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
+      const heroGone = targetY > 40;
+      if (heroHintEl && heroGone !== lastHeroGone) {
+        lastHeroGone = heroGone;
+        heroHintEl.classList.toggle('gone', heroGone);
+      }
+
+      // Sync active right-edge chapter dot (pure math)
+      let activeCh = 0;
+      const thresholdY = smoothY + vh * 0.42;
+      for (let i = 0; i < layout.chapterTops.length; i++) {
+        if (layout.chapterTops[i] <= thresholdY) activeCh = i;
+      }
+      if (activeCh !== lastActiveCh) {
+        lastActiveCh = activeCh;
+        chapterDots.forEach((d, idx) => d.classList.toggle('active', idx === activeCh));
+      }
+
+      // Sticky stage progression works cleanly in both standard and reduced-motion modes
+      if (layout.vw > 920 && sectorCardEls.length) {
+        const secP = clamp01((smoothY - layout.achTop) / layout.achRange);
+        const count = sectorCardEls.length;
+        const idx = Math.min(count - 1, Math.floor(secP * count));
+        for (let i = 0; i < tickEls.length; i++) {
+          const segP = clamp01(secP * count - i);
+          tickEls[i].style.transform = `scaleX(${segP.toFixed(4)})`;
+        }
+        if (idx !== activeSectorIdx) {
+          syncActiveSectorUI(idx);
+        }
+      }
+
+      if (layout.vw > 920 && casesTrackEl) {
+        const cp = clamp01((smoothY - layout.casesTop) / layout.casesRange);
+        const rtlSign = layout.isRtl ? 1 : -1;
+        casesTrackEl.style.transform = `translate3d(${(rtlSign * cp * layout.casesMaxShift).toFixed(1)}px, 0, 0)`;
+        syncCasesControls(cp);
+      }
+
+      if (!reduceMotion) {
+        bgGrid.style.transform = `translate3d(0, ${(-(smoothY * 0.055) % 96).toFixed(1)}px, 0)`;
+        orbFlame.style.transform = `translate3d(${(p * 20).toFixed(2)}vw, ${(p * 22).toFixed(2)}vh, 0)`;
+        orbCobalt.style.transform = `translate3d(${(-p * 18).toFixed(2)}vw, ${(-p * 20).toFixed(2)}vh, 0)`;
+        bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 135).toFixed(2)}deg) scale(${(0.92 + p * 0.16).toFixed(3)})`;
+
+        // Hero gentle zoom-back on scroll
+        const hNorm = clamp01(smoothY / 560);
+        const hScale = 1 - hNorm * 0.032;
+        heroCard.style.transform = `scale3d(${hScale.toFixed(4)}, ${hScale.toFixed(4)}, 1)`;
+
+        // Section 01 staggered card depth via CSS var (--ty)
+        if (layout.vw > 920) {
+          for (let i = 0; i < abilityCards.length; i++) {
+            const item = layout.abilityItems[i];
+            const viewTop = item.top - smoothY;
+            const c = clamp01((vh - viewTop) / (vh + item.height)) - 0.5;
+            const factor = i === 1 ? -22 : 18;
+            abilityCards[i].style.setProperty('--ty', `${(c * factor).toFixed(1)}px`);
+          }
+        } else {
+          for (let i = 0; i < abilityCards.length; i++) {
+            abilityCards[i].style.setProperty('--ty', '0px');
+          }
+        }
+
+        // Section 02 word-by-word ethos illumination + trait glide
+        if (quoteWordEls.length) {
+          const ethosViewTop = layout.ethosTop - smoothY;
+          const ep = clamp01((vh * 0.85 - ethosViewTop) / (vh * 0.58));
+          const totalW = quoteWordEls.length;
+          for (let i = 0; i < totalW; i++) {
+            const local = clamp01((ep - (i / totalW) * 0.72) / 0.28);
+            quoteWordEls[i].style.opacity = (0.24 + local * 0.76).toFixed(3);
+          }
+          const rtlSign = layout.isRtl ? -1 : 1;
+          for (let i = 0; i < traitEls.length; i++) {
+            const tp = clamp01((ep - i * 0.12) / 0.68);
+            const tx = (1 - tp) * 18 * rtlSign;
+            traitEls[i].style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+            traitEls[i].style.opacity = (0.35 + tp * 0.65).toFixed(3);
+          }
+        }
+
+        // Section 05: Widening Aperture Showcase + Converging Pillars via CSS var (--tx)
+        if (contribApertureEl) {
+          const contribViewTop = layout.contribTop - smoothY;
+          const mp = clamp01((vh * 0.92 - contribViewTop) / (vh * 0.6));
+          const insetPct = (1 - mp) * 7.5;
+          contribApertureEl.style.clipPath = `inset(0 ${insetPct.toFixed(2)}% 0 ${insetPct.toFixed(2)}% round 26px)`;
+          if (contribCards.length === 2) {
+            if (layout.vw > 920) {
+              const rest = (1 - mp) * (layout.isRtl ? -1 : 1);
+              contribCards[0].style.setProperty('--tx', `${(-rest * 18).toFixed(1)}px`);
+              contribCards[1].style.setProperty('--tx', `${(rest * 18).toFixed(1)}px`);
+            } else {
+              contribCards[0].style.setProperty('--tx', '0px');
+              contribCards[1].style.setProperty('--tx', '0px');
+            }
+          }
+        }
+
+        // Section 06: Scroll-Drawn Glowing Thread Stepper
+        if (threadFillEl && stepCards.length) {
+          const engageViewTop = layout.engageTop - smoothY;
+          const ep = clamp01((vh * 0.72 - engageViewTop) / Math.max(1, layout.engageHeight * 0.85));
+          threadFillEl.style.transform = `scaleY(${ep.toFixed(4)})`;
+          for (let i = 0; i < stepCards.length; i++) {
+            const isLit = (layout.stepTops[i] - smoothY) <= vh * 0.74;
+            if (isLit !== stepLitState[i]) {
+              stepLitState[i] = isLit;
+              stepCards[i].classList.toggle('lit', isLit);
+            }
+          }
+        }
+      }
+
+      if (!reduceMotion && Math.abs(targetY - smoothY) > 0.25) {
+        rafId = requestAnimationFrame(renderParallaxFrame);
+      } else {
+        smoothY = targetY;
+        rafId = null;
+      }
+    }
+
+    function kickParallax() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderParallaxFrame);
+      }
+    }
+
+    // Section 04 Tactile Prev / Next + Mobile Horizontal Swipe Progress
+    function stepCasesRail(dir) {
+      if (layout.vw > 920) {
+        const curCp = clamp01((window.scrollY - layout.casesTop) / layout.casesRange);
+        const stops = [0, 0.34, 0.68, 1];
+        let targetCp = curCp;
+        if (dir > 0) {
+          targetCp = stops.find((s) => s > curCp + 0.06) ?? 1;
+        } else {
+          for (let i = stops.length - 1; i >= 0; i--) {
+            if (stops[i] < curCp - 0.06) { targetCp = stops[i]; break; }
+          }
+        }
+        window.scrollTo({
+          top: layout.casesTop + layout.casesRange * targetCp,
+          behavior: reduceMotion ? 'auto' : 'smooth'
+        });
+      } else if (casesTrackEl) {
+        const stepPx = Math.max(260, casesTrackEl.clientWidth * 0.82);
+        const sign = layout.isRtl ? -1 : 1;
+        casesTrackEl.scrollBy({ left: dir * sign * stepPx, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    if (casesPrevBtn) casesPrevBtn.addEventListener('click', () => stepCasesRail(-1));
+    if (casesNextBtn) casesNextBtn.addEventListener('click', () => stepCasesRail(1));
+    if (casesTrackEl) {
+      casesTrackEl.addEventListener('scroll', () => {
+        if (layout.vw > 920) return;
+        const max = Math.max(1, casesTrackEl.scrollWidth - casesTrackEl.clientWidth);
+        const raw = Math.abs(casesTrackEl.scrollLeft) / max;
+        syncCasesControls(clamp01(raw));
+      }, { passive: true });
     }
 
     function applyLang() {
@@ -1929,27 +2624,35 @@
         const k = el.getAttribute('data-i18n-html');
         if (dict[k]) el.innerHTML = dict[k];
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (dict[k]) el.setAttribute('placeholder', dict[k]);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-aria');
+        if (dict[k]) el.setAttribute('aria-label', dict[k]);
+      });
       prepareEthosQuote();
       renderSectors();
       localStorage.setItem('falah_lang', lang);
+      measureLayout();
+      applyReducedMotionStaticState();
+      kickParallax();
     }
 
     langBtn.addEventListener('click', () => {
       lang = lang === 'en' ? 'ar' : 'en';
       applyLang();
     });
-    applyLang();
+
+    motionQuery.addEventListener('change', (e) => {
+      reduceMotion = e.matches;
+      applyReducedMotionStaticState();
+      ensureMeshLoop();
+      kickParallax();
+    });
 
     document.getElementById('yr').textContent = new Date().getFullYear();
-
-    // Hero pointer spotlight
-    const heroCard = document.getElementById('heroCard');
-    heroCard.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
-      const r = heroCard.getBoundingClientRect();
-      heroCard.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-      heroCard.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-    }, { passive: true });
 
     // Copy email toast
     const toast = document.getElementById('toast');
@@ -1972,176 +2675,16 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-    // Eased GPU-composited parallax engine (native scroll, zero wheel blocking)
-    const bgGrid = document.getElementById('bgGrid');
-    const orbE = document.getElementById('orbE');
-    const orbA = document.getElementById('orbA');
-    const bgRing = document.getElementById('bgRing');
-    const scrollLine = document.getElementById('scrollLine');
-    const heroHintEl = document.getElementById('heroScrollHint');
-    const abilityCards = Array.from(document.querySelectorAll('#abilities .card'));
-    const ethosSectionEl = document.getElementById('ethos');
-    const traitEls = Array.from(document.querySelectorAll('#ethos .trait-item'));
-    const casesSceneEl = document.getElementById('cases');
-    const casesTrackEl = document.getElementById('casesRailTrack');
-    const casesFillEl = document.getElementById('casesRailFill');
-    const casesPctEl = document.getElementById('casesRailPct');
-    const contribSectionEl = document.getElementById('contributions');
-    const contribApertureEl = document.getElementById('contribAperture');
-    const contribCards = Array.from(document.querySelectorAll('#contributions .card'));
-    const engageStepperEl = document.getElementById('engageStepper');
-    const threadFillEl = document.getElementById('threadFill');
-    const stepCards = Array.from(document.querySelectorAll('#engageStepper .step-node-card'));
-    const chapterDots = Array.from(document.querySelectorAll('#chapterRail .ch-dot'));
-    const chapterTargets = chapterDots.map((d) => document.getElementById(d.getAttribute('data-jump')));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     chapterDots.forEach((dot) => {
       dot.addEventListener('click', () => {
-        const el = document.getElementById(dot.getAttribute('data-jump'));
-        if (!el) return;
-        const y = el.getBoundingClientRect().top + window.scrollY - 76;
-        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+        const idx = chapterDots.indexOf(dot);
+        const y = Math.max(0, (layout.chapterTops[idx] ?? 0) - 76);
+        window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
       });
     });
-
-    let smoothY = window.scrollY;
-    let rafId = null;
-
-    function clamp01(v) { return Math.min(1, Math.max(0, v)); }
-
-    function renderParallaxFrame() {
-      const targetY = window.scrollY;
-      smoothY += (targetY - smoothY) * 0.14;
-      const vh = window.innerHeight || 900;
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
-      const p = clamp01(smoothY / max);
-
-      scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (heroHintEl) heroHintEl.classList.toggle('gone', targetY > 40);
-
-      // Sync active right-edge chapter dot
-      let activeCh = 0;
-      chapterTargets.forEach((el, idx) => {
-        if (el && el.getBoundingClientRect().top <= vh * 0.42) activeCh = idx;
-      });
-      chapterDots.forEach((d, idx) => d.classList.toggle('active', idx === activeCh));
-
-      if (!reduceMotion) {
-        bgGrid.style.transform = `translate3d(0, ${(-(smoothY * 0.055) % 96).toFixed(1)}px, 0)`;
-        orbE.style.transform = `translate3d(${(p * 20).toFixed(2)}vw, ${(p * 22).toFixed(2)}vh, 0)`;
-        orbA.style.transform = `translate3d(${(-p * 18).toFixed(2)}vw, ${(-p * 20).toFixed(2)}vh, 0)`;
-        bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 135).toFixed(2)}deg) scale(${(0.92 + p * 0.16).toFixed(3)})`;
-
-        // Hero gentle zoom-back on scroll
-        const hNorm = clamp01(smoothY / 560);
-        const hScale = 1 - hNorm * 0.032;
-        heroCard.style.transform = `scale3d(${hScale.toFixed(4)}, ${hScale.toFixed(4)}, 1)`;
-
-        // Section 01 staggered card depth
-        if (window.innerWidth > 920) {
-          abilityCards.forEach((card, idx) => {
-            const r = card.getBoundingClientRect();
-            const c = clamp01((vh - r.top) / (vh + r.height)) - 0.5;
-            const factor = idx === 1 ? -22 : 18;
-            card.style.transform = `translate3d(0, ${(c * factor).toFixed(1)}px, 0)`;
-          });
-        }
-
-        // Section 02 word-by-word ethos illumination + trait glide
-        if (ethosSectionEl && quoteWordEls.length) {
-          const er = ethosSectionEl.getBoundingClientRect();
-          const ep = clamp01((vh * 0.85 - er.top) / (vh * 0.58));
-          const totalW = quoteWordEls.length;
-          quoteWordEls.forEach((wEl, i) => {
-            const local = clamp01((ep - (i / totalW) * 0.72) / 0.28);
-            wEl.style.opacity = (0.24 + local * 0.76).toFixed(3);
-          });
-          const rtlSign = document.documentElement.dir === 'rtl' ? -1 : 1;
-          traitEls.forEach((tEl, i) => {
-            const tp = clamp01((ep - i * 0.12) / 0.68);
-            const tx = (1 - tp) * 18 * rtlSign;
-            tEl.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
-            tEl.style.opacity = (0.35 + tp * 0.65).toFixed(3);
-          });
-        }
-
-        // Section 03 Track Record & Impact: pinned one-by-one step progression
-        if (achSectionEl && sectorCardEls.length && window.innerWidth > 920) {
-          const ar = achSectionEl.getBoundingClientRect();
-          const range = Math.max(1, achSectionEl.offsetHeight - vh);
-          const secP = clamp01(-ar.top / range);
-          const count = sectorCardEls.length;
-          const idx = Math.min(count - 1, Math.floor(secP * count));
-
-          tickEls.forEach((bar, i) => {
-            const segP = clamp01(secP * count - i);
-            bar.style.transform = `scaleX(${segP.toFixed(4)})`;
-          });
-
-          if (idx !== activeSectorIdx) {
-            syncActiveSectorUI(idx);
-          }
-        }
-
-        // Section 04: Horizontal Storytelling Rail
-        if (casesSceneEl && casesTrackEl && window.innerWidth > 920) {
-          const cr = casesSceneEl.getBoundingClientRect();
-          const cRange = Math.max(1, casesSceneEl.offsetHeight - vh);
-          const cp = clamp01(-cr.top / cRange);
-          const stageW = casesTrackEl.parentElement ? casesTrackEl.parentElement.clientWidth : window.innerWidth;
-          const maxShift = Math.max(0, casesTrackEl.scrollWidth - stageW);
-          const rtlSign = document.documentElement.dir === 'rtl' ? 1 : -1;
-          casesTrackEl.style.transform = `translate3d(${(rtlSign * cp * maxShift).toFixed(1)}px, 0, 0)`;
-          if (casesFillEl) casesFillEl.style.transform = `scaleX(${Math.max(0.05, cp).toFixed(4)})`;
-          if (casesPctEl) casesPctEl.textContent = `${Math.round(cp * 100)}%`;
-        }
-
-        // Section 05: Widening Aperture Showcase + Converging Pillars
-        if (contribSectionEl && contribApertureEl) {
-          const mr = contribSectionEl.getBoundingClientRect();
-          const mp = clamp01((vh * 0.92 - mr.top) / (vh * 0.6));
-          const insetPct = (1 - mp) * 7.5;
-          contribApertureEl.style.clipPath = `inset(0 ${insetPct.toFixed(2)}% 0 ${insetPct.toFixed(2)}% round 26px)`;
-          if (contribCards.length === 2 && window.innerWidth > 920) {
-            const rest = 1 - mp;
-            contribCards[0].style.transform = `translate3d(${(-rest * 18).toFixed(1)}px, 0, 0)`;
-            contribCards[1].style.transform = `translate3d(${(rest * 18).toFixed(1)}px, 0, 0)`;
-          }
-        }
-
-        // Section 06: Scroll-Drawn Glowing Thread Stepper
-        if (engageStepperEl && threadFillEl && stepCards.length) {
-          const er = engageStepperEl.getBoundingClientRect();
-          const ep = clamp01((vh * 0.72 - er.top) / Math.max(1, er.height * 0.85));
-          threadFillEl.style.transform = `scaleY(${ep.toFixed(4)})`;
-          stepCards.forEach((card) => {
-            const sr = card.getBoundingClientRect();
-            card.classList.toggle('lit', sr.top <= vh * 0.74);
-          });
-        }
-      }
-
-      if (Math.abs(targetY - smoothY) > 0.25) {
-        rafId = requestAnimationFrame(renderParallaxFrame);
-      } else {
-        smoothY = targetY;
-        rafId = null;
-      }
-    }
-
-    function kickParallax() {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(renderParallaxFrame);
-      }
-    }
-
-    window.addEventListener('scroll', kickParallax, { passive: true });
-    window.addEventListener('resize', kickParallax, { passive: true });
-    renderParallaxFrame();
 
     // 1. vCard Contact Download (.vcf)
     function downloadVcard() {
@@ -2166,155 +2709,271 @@
     }
     document.getElementById('saveVcardBtn').addEventListener('click', downloadVcard);
 
-    // 2. Command Palette (Cmd/Ctrl + K)
+    // 2. Command Palette (Cmd/Ctrl + K + Full Keyboard Navigation)
     const cmdBackdrop = document.getElementById('cmdBackdrop');
     const cmdInput = document.getElementById('cmdInput');
     const cmdList = document.getElementById('cmdList');
+    let filteredCmds = [];
+    let selectedCmdIdx = 0;
+    let lastFocusedEl = null;
+
     const commands = [
-      { label: () => lang === 'ar' ? 'الانتقال إلى: القدرات الجوهرية' : 'Jump to: Core Abilities', kbd: '01', run: () => document.getElementById('abilities').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: المنهجية الهندسية' : 'Jump to: Engineering Ethos', kbd: '02', run: () => document.getElementById('ethos').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: الإنجازات' : 'Jump to: Track Record & Impact', kbd: '03', run: () => document.getElementById('achievements').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: المذكرات المعمارية' : 'Jump to: Architectural Case Notes', kbd: '04', run: () => document.getElementById('cases').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: الإسهامات' : 'Jump to: Mentorship & Contributions', kbd: '05', run: () => document.getElementById('contributions').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: آلية العمل' : 'Jump to: Engagement Playbook', kbd: '06', run: () => document.getElementById('engage').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: التواصل' : 'Jump to: Direct Contact', kbd: '07', run: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: القدرات الجوهرية' : 'Jump to: Core Abilities', kbd: '01', run: () => document.getElementById('abilities').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: المنهجية الهندسية' : 'Jump to: Engineering Ethos', kbd: '02', run: () => document.getElementById('ethos').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: الإنجازات' : 'Jump to: Track Record & Impact', kbd: '03', run: () => document.getElementById('achievements').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: المذكرات المعمارية' : 'Jump to: Architectural Case Notes', kbd: '04', run: () => document.getElementById('cases').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: الإسهامات' : 'Jump to: Mentorship & Contributions', kbd: '05', run: () => document.getElementById('contributions').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: آلية العمل' : 'Jump to: Engagement Playbook', kbd: '06', run: () => document.getElementById('engage').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: التواصل' : 'Jump to: Direct Contact', kbd: '07', run: () => document.getElementById('contact').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }) },
       { label: () => lang === 'ar' ? 'تبديل اللغة (EN / AR)' : 'Toggle Language (EN / AR)', kbd: 'LANG', run: () => langBtn.click() },
       { label: () => lang === 'ar' ? 'حفظ جهة الاتصال (.vcf)' : 'Download Contact vCard (.vcf)', kbd: 'VCF', run: downloadVcard },
       { label: () => lang === 'ar' ? 'نسخ البريد الإلكتروني' : 'Copy Email (FalahH.Abbas@gmail.com)', kbd: 'COPY', run: () => document.getElementById('copyEmailBtn').click() },
       { label: () => lang === 'ar' ? 'فتح LinkedIn' : 'Open LinkedIn Profile', kbd: '↗', run: () => window.open('https://www.linkedin.com/in/falah-h-abbas-234375ab/', '_blank', 'noopener') },
       { label: () => lang === 'ar' ? 'فتح GitHub' : 'Open GitHub Profile', kbd: '↗', run: () => window.open('https://github.com/FalahHAbbas', '_blank', 'noopener') },
       { label: () => lang === 'ar' ? 'فتح Stack Overflow' : 'Open Stack Overflow Profile', kbd: '↗', run: () => window.open('https://stackoverflow.com/users/falahhabbas', '_blank', 'noopener') },
-      { label: () => lang === 'ar' ? 'طباعة / حفظ كـ PDF' : 'Print / Save Executive CV as PDF', kbd: 'PDF', run: () => window.print() },
+      { label: () => lang === 'ar' ? 'طباعة / حفظ كـ PDF' : 'Print / Save Executive CV as PDF', kbd: 'PDF', run: () => window.print() }
     ];
+
+    function syncCmdSelection() {
+      const items = cmdList.querySelectorAll('.cmd-item');
+      items.forEach((btn, idx) => {
+        const isSel = idx === selectedCmdIdx;
+        btn.classList.toggle('selected', isSel);
+        btn.setAttribute('aria-selected', String(isSel));
+        if (isSel) btn.scrollIntoView({ block: 'nearest' });
+      });
+    }
 
     function renderCmds(q = '') {
       const needle = q.trim().toLowerCase();
-      const filtered = commands.filter((c) => c.label().toLowerCase().includes(needle) || c.kbd.toLowerCase().includes(needle));
-      cmdList.innerHTML = filtered.map((c, idx) => `
-        <button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" data-cidx="${commands.indexOf(c)}">
+      filteredCmds = commands.filter((c) => c.label().toLowerCase().includes(needle) || c.kbd.toLowerCase().includes(needle));
+      selectedCmdIdx = 0;
+      cmdList.innerHTML = filteredCmds.map((c, idx) => `
+        <button type="button" role="option" aria-selected="${idx === 0}" class="cmd-item ${idx === 0 ? 'selected' : ''}" data-fidx="${idx}">
           <span>${c.label()}</span>
           <span class="cmd-kbd mono">${c.kbd}</span>
         </button>
       `).join('');
       cmdList.querySelectorAll('.cmd-item').forEach((btn) => {
+        btn.addEventListener('pointerenter', () => {
+          selectedCmdIdx = Number(btn.getAttribute('data-fidx'));
+          syncCmdSelection();
+        });
         btn.addEventListener('click', () => {
-          const item = commands[Number(btn.getAttribute('data-cidx'))];
-          closeCmd();
+          const item = filteredCmds[Number(btn.getAttribute('data-fidx'))];
+          closeCmd(false);
           item?.run();
         });
       });
     }
 
     function openCmd() {
+      lastFocusedEl = document.activeElement;
       cmdBackdrop.classList.add('open');
       cmdInput.value = '';
       renderCmds('');
       setTimeout(() => cmdInput.focus(), 20);
     }
-    function closeCmd() { cmdBackdrop.classList.remove('open'); }
+
+    function closeCmd(restoreFocus = true) {
+      cmdBackdrop.classList.remove('open');
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
 
     document.getElementById('cmdOpenBtn').addEventListener('click', openCmd);
-    document.getElementById('cmdCloseBtn').addEventListener('click', closeCmd);
-    cmdBackdrop.addEventListener('click', (e) => { if (e.target === cmdBackdrop) closeCmd(); });
+    document.getElementById('cmdCloseBtn').addEventListener('click', () => closeCmd(true));
+    cmdBackdrop.addEventListener('click', (e) => { if (e.target === cmdBackdrop) closeCmd(true); });
     cmdInput.addEventListener('input', () => renderCmds(cmdInput.value));
     cmdInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const first = cmdList.querySelector('.cmd-item');
-        if (first) first.click();
+      if (!filteredCmds.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedCmdIdx = (selectedCmdIdx + 1) % filteredCmds.length;
+        syncCmdSelection();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedCmdIdx = (selectedCmdIdx - 1 + filteredCmds.length) % filteredCmds.length;
+        syncCmdSelection();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        selectedCmdIdx = 0;
+        syncCmdSelection();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        selectedCmdIdx = filteredCmds.length - 1;
+        syncCmdSelection();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const chosen = filteredCmds[selectedCmdIdx];
+        closeCmd(false);
+        chosen?.run();
       }
     });
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        cmdBackdrop.classList.contains('open') ? closeCmd() : openCmd();
+        cmdBackdrop.classList.contains('open') ? closeCmd(true) : openCmd();
       } else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) {
-        closeCmd();
+        closeCmd(true);
       }
     });
 
-    // 3. Lightweight Interactive Hero Signal Mesh (24 nodes, pauses when off-screen)
+    // 3. HiDPI Idle-Sleeping Hero Signal Mesh + Unified Spotlight Pointer Handler
     const meshCanvas = document.getElementById('heroMesh');
-    if (meshCanvas && !reduceMotion) {
-      const ctx = meshCanvas.getContext('2d');
-      let mw = 0, mh = 0, heroVisible = true, mx = -999, my = -999;
-      const nodes = Array.from({ length: 24 }, () => ({
-        x: Math.random(), y: Math.random(),
-        vx: (Math.random() - 0.5) * 0.00045, vy: (Math.random() - 0.5) * 0.00045
-      }));
-      function sizeMesh() {
-        const r = heroCard.getBoundingClientRect();
-        mw = meshCanvas.width = Math.max(1, Math.floor(r.width));
-        mh = meshCanvas.height = Math.max(1, Math.floor(r.height));
-      }
-      sizeMesh();
-      window.addEventListener('resize', sizeMesh, { passive: true });
-      heroCard.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
-        const r = heroCard.getBoundingClientRect();
-        mx = e.clientX - r.left;
-        my = e.clientY - r.top;
-      }, { passive: true });
-      heroCard.addEventListener('pointerleave', () => { mx = -999; my = -999; });
-      const meshObs = new IntersectionObserver((entries) => {
-        heroVisible = entries[0]?.isIntersecting ?? true;
-      });
-      meshObs.observe(heroCard);
+    const ctx = meshCanvas ? meshCanvas.getContext('2d') : null;
+    let mw = 0, mh = 0, heroVisible = true, meshRafId = null, mx = -999, my = -999;
+    const nodes = Array.from({ length: 24 }, () => ({
+      x: Math.random(), y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00045, vy: (Math.random() - 0.5) * 0.00045
+    }));
 
-      function drawMesh() {
-        requestAnimationFrame(drawMesh);
-        if (!heroVisible || !ctx) return;
-        ctx.clearRect(0, 0, mw, mh);
-        for (let i = 0; i < nodes.length; i++) {
-          const a = nodes[i];
-          a.x += a.vx; a.y += a.vy;
-          if (a.x < 0 || a.x > 1) a.vx *= -1;
-          if (a.y < 0 || a.y > 1) a.vy *= -1;
-          const ax = a.x * mw, ay = a.y * mh;
-          for (let j = i + 1; j < nodes.length; j++) {
-            const b = nodes[j];
-            const bx = b.x * mw, by = b.y * mh;
-            const d = Math.hypot(ax - bx, ay - by);
-            if (d < 175) {
-              ctx.strokeStyle = `rgba(83, 130, 161, ${((1 - d / 175) * 0.28).toFixed(3)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(ax, ay);
-              ctx.lineTo(bx, by);
-              ctx.stroke();
-            }
-          }
-          const dm = Math.hypot(ax - mx, ay - my);
-          if (dm < 190) {
-            ctx.strokeStyle = `rgba(248, 152, 32, ${((1 - dm / 190) * 0.42).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(ax, ay);
-            ctx.lineTo(mx, my);
-            ctx.stroke();
-          }
-          ctx.fillStyle = dm < 190 ? 'rgba(248, 152, 32, 0.9)' : 'rgba(83, 130, 161, 0.55)';
-          ctx.beginPath();
-          ctx.arc(ax, ay, dm < 190 ? 2.4 : 1.7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(drawMesh);
+    function sizeMesh() {
+      if (!meshCanvas || !ctx || !heroCard) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mw = Math.max(1, heroCard.clientWidth);
+      mh = Math.max(1, heroCard.clientHeight);
+      meshCanvas.width = Math.floor(mw * dpr);
+      meshCanvas.height = Math.floor(mh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    // 4. Subtle 3D Pointer Tilt on Feature Cards
-    if (!reduceMotion) {
-      document.querySelectorAll('#abilities .card, #cases .card, #contributions .card, #engage .card').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          if (e.pointerType === 'touch') return;
-          const r = card.getBoundingClientRect();
-          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -5.5;
-          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 5.5;
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-        }, { passive: true });
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = '';
-          kickParallax();
-        });
+    function drawMesh() {
+      meshRafId = null;
+      if (!ctx || reduceMotion || !heroVisible || document.hidden) return;
+      ctx.clearRect(0, 0, mw, mh);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > 1) a.vx *= -1;
+        if (a.y < 0 || a.y > 1) a.vy *= -1;
+        const ax = a.x * mw, ay = a.y * mh;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const bx = b.x * mw, by = b.y * mh;
+          const d = Math.hypot(ax - bx, ay - by);
+          if (d < 175) {
+            ctx.strokeStyle = `rgba(83, 130, 161, ${((1 - d / 175) * 0.28).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(bx, by);
+            ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(ax - mx, ay - my);
+        if (dm < 190) {
+          ctx.strokeStyle = `rgba(248, 152, 32, ${((1 - dm / 190) * 0.42).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(mx, my);
+          ctx.stroke();
+        }
+        ctx.fillStyle = dm < 190 ? 'rgba(248, 152, 32, 0.9)' : 'rgba(83, 130, 161, 0.55)';
+        ctx.beginPath();
+        ctx.arc(ax, ay, dm < 190 ? 2.4 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      meshRafId = requestAnimationFrame(drawMesh);
+    }
+
+    function ensureMeshLoop() {
+      if (!ctx || reduceMotion || !heroVisible || document.hidden) {
+        if (meshRafId !== null) {
+          cancelAnimationFrame(meshRafId);
+          meshRafId = null;
+        }
+        return;
+      }
+      if (meshRafId === null) {
+        meshRafId = requestAnimationFrame(drawMesh);
+      }
+    }
+
+    if (heroCard) {
+      heroCard.addEventListener('pointerenter', () => {
+        const r = heroCard.getBoundingClientRect();
+        layout.heroRect = { left: r.left, top: r.top + window.scrollY, width: Math.max(1, r.width), height: Math.max(1, r.height) };
+      }, { passive: true });
+
+      heroCard.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const viewTop = layout.heroRect.top - window.scrollY;
+        mx = e.clientX - layout.heroRect.left;
+        my = e.clientY - viewTop;
+        heroCard.style.setProperty('--mx', ((mx / layout.heroRect.width) * 100).toFixed(1) + '%');
+        heroCard.style.setProperty('--my', ((my / layout.heroRect.height) * 100).toFixed(1) + '%');
+      }, { passive: true });
+
+      heroCard.addEventListener('pointerleave', () => { mx = -999; my = -999; });
+
+      const meshObs = new IntersectionObserver((entries) => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+        ensureMeshLoop();
       });
+      meshObs.observe(heroCard);
+    }
+
+    document.addEventListener('visibilitychange', ensureMeshLoop);
+
+    // 4. Composed 3D Pointer Tilt via CSS Custom Properties (--rx, --ry, --lift)
+    document.querySelectorAll('#abilities .card, #cases .story-card, #contributions .card, #engage .card').forEach((card) => {
+      let cardRect = null;
+      let resetTimer = null;
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch' || reduceMotion) return;
+        clearTimeout(resetTimer);
+        card.classList.remove('is-resetting');
+        card.classList.add('is-tilting');
+        cardRect = card.getBoundingClientRect();
+      }, { passive: true });
+
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' || reduceMotion || !cardRect) return;
+        const rx = (((e.clientY - cardRect.top) / cardRect.height) - 0.5) * -5.2;
+        const ry = (((e.clientX - cardRect.left) / cardRect.width) - 0.5) * 5.2;
+        card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+        card.style.setProperty('--lift', '-2px');
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', () => {
+        cardRect = null;
+        card.classList.remove('is-tilting');
+        card.classList.add('is-resetting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--lift', '0px');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => card.classList.remove('is-resetting'), 300);
+      });
+    });
+
+    // Boot & Resize Observers
+    applyLang();
+    sizeMesh();
+    ensureMeshLoop();
+
+    let resizeRaf = null;
+    function onLayoutInvalidated() {
+      if (resizeRaf !== null) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        sizeMesh();
+        measureLayout();
+        kickParallax();
+      });
+    }
+
+    window.addEventListener('scroll', kickParallax, { passive: true });
+    window.addEventListener('resize', onLayoutInvalidated, { passive: true });
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(onLayoutInvalidated);
+      ro.observe(document.body);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(onLayoutInvalidated);
     }
   </script>
 </body>
