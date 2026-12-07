@@ -1695,20 +1695,114 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Floating Chapter Rail & Hero Scroll Hint */
+    /* Floating Chapter Rail & Guided Tour Control */
     .chapter-rail {
       position: fixed;
       right: 18px;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 45;
+      z-index: 9500;
       display: none;
       flex-direction: column;
       align-items: flex-end;
       gap: 0.4rem;
     }
-    @media (min-width: 1260px) { .chapter-rail { display: flex; } }
+    @media (min-width: 921px) { .chapter-rail { display: flex; } }
     [dir="rtl"] .chapter-rail { right: auto; left: 18px; align-items: flex-start; }
+    .ch-tour-btn {
+      --dwell-p: 0;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(248, 152, 32, 0.48);
+      background: rgba(16, 14, 22, 0.88);
+      color: #fde68a;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+    .ch-tour-btn:hover {
+      color: #fff;
+      border-color: var(--flame);
+      background: rgba(248, 152, 32, 0.18);
+      transform: translateY(-1px);
+    }
+    .ch-tour-btn.is-touring {
+      color: #fff;
+      border-color: var(--flame);
+      background: rgba(248, 152, 32, 0.22);
+      box-shadow: 0 0 0 1px rgba(248, 152, 32, 0.22), 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+    .ch-tour-icon {
+      color: var(--flame);
+      font-size: 0.62rem;
+      line-height: 1;
+    }
+    .ch-tour-btn.is-touring .ch-tour-icon {
+      color: #fff;
+    }
+    .ch-tour-prog {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cobalt), var(--flame));
+      transform-origin: left center;
+      transform: scaleX(var(--dwell-p, 0));
+      opacity: 0;
+      pointer-events: none;
+    }
+    [dir="rtl"] .ch-tour-prog {
+      transform-origin: right center;
+    }
+    .ch-tour-btn.is-touring .ch-tour-prog {
+      opacity: 1;
+    }
+    .ch-rail-sep {
+      width: 24px;
+      height: 1px;
+      background: rgba(83, 130, 161, 0.34);
+      margin-block: 0.12rem;
+      margin-inline: 0.35rem;
+    }
+    .hud-tour-btn {
+      --dwell-p: 0;
+      position: relative;
+      overflow: hidden;
+      height: 30px;
+      padding-inline: 0.62rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 152, 32, 0.42);
+      background: rgba(248, 152, 32, 0.1);
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    }
+    .hud-tour-btn:hover,
+    .hud-tour-btn.is-touring {
+      border-color: var(--flame);
+      background: rgba(248, 152, 32, 0.22);
+      color: #fff;
+    }
+    .hud-tour-btn .ch-tour-prog {
+      opacity: 0;
+    }
+    .hud-tour-btn.is-touring .ch-tour-prog {
+      opacity: 1;
+    }
     .ch-dot {
       display: inline-flex;
       align-items: center;
@@ -2303,6 +2397,15 @@
     }
 
     @media screen and (prefers-reduced-motion: no-preference) {
+      body.z-world-active .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+      }
+      body.z-world-active .toast {
+        bottom: 4.15rem;
+      }
       body.z-world-active .z-scroll-spacer {
         display: block;
         width: 100%;
@@ -2548,8 +2651,8 @@
         z-index: 58;
         display: inline-flex;
         align-items: center;
-        gap: 0.65rem;
-        padding: 0.42rem 0.68rem 0.42rem 0.95rem;
+        gap: 0.55rem;
+        padding: 0.38rem 0.6rem;
         border-radius: 999px;
         background: rgba(12, 11, 17, 0.86);
         backdrop-filter: blur(16px);
@@ -2695,12 +2798,18 @@
         body.z-world-active .spatial-hud {
           top: auto;
           bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
-          padding: 0.3rem 0.48rem 0.3rem 0.72rem;
-          gap: 0.45rem;
+          padding: 0.3rem 0.44rem;
+          gap: 0.38rem;
           transition: bottom 0.26s cubic-bezier(0.16, 1, 0.3, 1);
         }
         body.z-world-active.dock-visible .spatial-hud {
           bottom: calc(4.45rem + env(safe-area-inset-bottom, 0px));
+        }
+        body.z-world-active .toast {
+          bottom: calc(3.85rem + env(safe-area-inset-bottom, 0px));
+        }
+        body.z-world-active.dock-visible .toast {
+          bottom: calc(7.45rem + env(safe-area-inset-bottom, 0px));
         }
         .hud-pills { display: none; }
         body.z-world-active .spatial-hud .step-btn {
@@ -2760,6 +2869,12 @@
 
   <main id="top" class="container z-viewport">
     <nav class="chapter-rail mono" id="chapterRail" aria-label="Page chapters">
+      <button type="button" id="chapterTourBtn" class="ch-tour-btn" data-i18n-aria="tourStartAria" aria-label="Start Guided Site Tour" aria-pressed="false">
+        <span id="chapterTourIcon" class="ch-tour-icon" aria-hidden="true">▶</span>
+        <span id="chapterTourLbl" class="ch-tour-lbl" data-i18n="tourBtn">TOUR</span>
+        <span class="ch-tour-prog" aria-hidden="true"></span>
+      </button>
+      <span class="ch-rail-sep" aria-hidden="true"></span>
       <button type="button" class="ch-dot active" data-jump="top"><span class="ch-num">00</span><span class="ch-lbl" data-i18n="ch0">INTRO</span></button>
       <button type="button" class="ch-dot" data-jump="abilities"><span class="ch-num">01</span><span class="ch-lbl" data-i18n="navAbilities">Abilities</span></button>
       <button type="button" class="ch-dot" data-jump="ethos"><span class="ch-num">02</span><span class="ch-lbl" data-i18n="navEthos">Ethos</span></button>
@@ -3646,6 +3761,12 @@
         dockWa: 'WhatsApp ↗',
         dockVcf: 'Save .vcf',
         dockMenu: '☰ Chapters',
+        tourBtn: 'TOUR',
+        tourStop: 'STOP',
+        tourStartAria: 'Start Guided Site Tour',
+        tourStopAria: 'Stop Guided Site Tour',
+        tourStarted: 'Guided tour started — scroll or press Esc anytime to take over',
+        tourFinished: 'Guided tour complete',
         footerCopy: 'FALAH H. ABBAS · BAGHDAD, IRAQ',
         footerTag: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD'
       },
@@ -3798,6 +3919,12 @@
         dockWa: 'واتساب ↗',
         dockVcf: 'حفظ .vcf',
         dockMenu: '☰ الأقسام',
+        tourBtn: 'جولة',
+        tourStop: 'إيقاف',
+        tourStartAria: 'بدء جولة تعريفية في الموقع',
+        tourStopAria: 'إيقاف الجولة التعريفية',
+        tourStarted: 'بدأت الجولة التعريفية — مرّر أو اضغط Esc في أي وقت للتحكم اليدوي',
+        tourFinished: 'اكتملت الجولة التعريفية',
         footerCopy: 'فلاح حسن عباس · بغداد، العراق',
         footerTag: 'مهندس برمجيات أقدم وقائد تقني'
       }
@@ -4405,12 +4532,14 @@
     }
 
     function flyToStation(stIdx) {
+      if (typeof stopGuidedTour === 'function' && tourState && tourState.active) stopGuidedTour(false);
       if (!document.body.classList.contains('z-world-active')) return;
       const y = scrollYForStation(stIdx);
       window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     function flyToChapter(chIdOrIdx) {
+      if (typeof stopGuidedTour === 'function' && tourState && tourState.active) stopGuidedTour(false);
       const chIdx = typeof chIdOrIdx === 'number'
         ? chIdOrIdx
         : Math.max(0, CHAPTER_IDS.indexOf(String(chIdOrIdx).replace(/^#/, '')));
@@ -4910,10 +5039,10 @@
     }
     function scheduleIdleSettle() {
       cancelIdleSettle();
-      if (reduceMotion || isTouchActive || !document.body.classList.contains('z-world-active')) return;
+      if ((tourState && tourState.active) || reduceMotion || isTouchActive || !document.body.classList.contains('z-world-active')) return;
       settleTimer = setTimeout(() => {
         settleTimer = null;
-        if (isTouchActive || reduceMotion || !zStations.length) return;
+        if ((tourState && tourState.active) || isTouchActive || reduceMotion || !zStations.length) return;
         const curY = window.scrollY;
         const pCur = clamp01(curY / layout.maxScroll);
         let bestIdx = 0;
@@ -4929,12 +5058,216 @@
         }
       }, 480);
     }
-    window.addEventListener('touchstart', () => { isTouchActive = true; cancelIdleSettle(); }, { passive: true });
+
+    // Guided Beginning-to-End Site Tour Choreographer (Smooth 3D Glides + Content-Aware Reading Pauses)
+    const chapterTourBtn = document.getElementById('chapterTourBtn');
+    const chapterTourIcon = document.getElementById('chapterTourIcon');
+    const chapterTourLbl = document.getElementById('chapterTourLbl');
+    const hudTourBtn = document.getElementById('hudTourBtn');
+    const hudTourIcon = document.getElementById('hudTourIcon');
+    const hudTourLbl = document.getElementById('hudTourLbl');
+
+    const tourState = {
+      active: false,
+      phase: 'idle',
+      stationIdx: 0,
+      nextIdx: 0,
+      phaseStartTs: 0,
+      phaseDurMs: 0,
+      fromY: 0,
+      toY: 0,
+      expectedY: 0,
+      rafId: null
+    };
+    window.__tourState = tourState;
+
+    function tourScrollTo(y) {
+      tourState.expectedY = y;
+      window.scrollTo({ top: y, behavior: 'instant' });
+      smoothY = y;
+      renderParallaxFrame();
+    }
+
+    function syncTourControlsUI(dwellProg = 0) {
+      const dict = i18n[lang];
+      const on = tourState.active;
+      const lbl = on ? dict.tourStop : dict.tourBtn;
+      const aria = on ? dict.tourStopAria : dict.tourStartAria;
+      const icon = on ? '■' : '▶';
+      const progStr = clamp01(dwellProg).toFixed(3);
+      [chapterTourBtn, hudTourBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.classList.toggle('is-touring', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.setAttribute('aria-label', aria);
+        btn.style.setProperty('--dwell-p', progStr);
+      });
+      if (chapterTourIcon) chapterTourIcon.textContent = icon;
+      if (hudTourIcon) hudTourIcon.textContent = icon;
+      if (chapterTourLbl) chapterTourLbl.textContent = lbl;
+      if (hudTourLbl) hudTourLbl.textContent = lbl;
+    }
+
+    function computeStationReadMs(stIdx) {
+      const scale = window.__tourSpeedScale || 1;
+      const st = zStations[stIdx];
+      if (!st || !st.el) return Math.round(4000 * scale);
+      if (stIdx === 0) return Math.round(4800 * scale);
+      if (stIdx === zStations.length - 1) return Math.round(3200 * scale);
+      const txt = (st.el.innerText || st.el.textContent || '').trim();
+      const words = txt ? txt.split(/\s+/).length : 32;
+      return Math.round(Math.min(5300, Math.max(3400, 2250 + words * 34)) * scale);
+    }
+
+    function enterTourDwell(stIdx, ts) {
+      tourState.phase = 'dwell';
+      tourState.stationIdx = stIdx;
+      tourState.phaseStartTs = ts;
+      tourState.phaseDurMs = Math.max(40, computeStationReadMs(stIdx));
+      if (document.body.classList.contains('z-world-active')) {
+        tourScrollTo(scrollYForStation(stIdx));
+      } else {
+        const st = zStations[stIdx];
+        if (st && st.ch === 3 && typeof st.sectorIdx === 'number') syncActiveSectorUI(st.sectorIdx);
+        st?.el?.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+      syncTourControlsUI(0);
+    }
+
+    function enterTourGlide(fromIdx, toIdx, ts) {
+      const scale = window.__tourSpeedScale || 1;
+      const sameWing = zStations[fromIdx]?.ch === zStations[toIdx]?.ch;
+      tourState.phase = 'glide';
+      tourState.stationIdx = fromIdx;
+      tourState.nextIdx = toIdx;
+      tourState.phaseStartTs = ts;
+      tourState.phaseDurMs = Math.max(40, Math.round((sameWing ? 1480 : 2280) * scale));
+      syncTourControlsUI(0);
+    }
+
+    function stepGuidedTourFrame(ts) {
+      if (!tourState.active) return;
+      const elapsed = Math.max(0, ts - tourState.phaseStartTs);
+      const rawT = clamp01(elapsed / Math.max(1, tourState.phaseDurMs));
+
+      if (tourState.phase === 'rewind') {
+        const e = 0.5 - 0.5 * Math.cos(Math.PI * rawT);
+        const y = tourState.fromY + (tourState.toY - tourState.fromY) * e;
+        tourScrollTo(y);
+        if (rawT >= 1) {
+          enterTourDwell(0, ts);
+        }
+      } else if (tourState.phase === 'dwell') {
+        syncTourControlsUI(rawT);
+        if (rawT >= 1) {
+          if (tourState.stationIdx >= zStations.length - 1) {
+            stopGuidedTour(true);
+            return;
+          }
+          if (document.body.classList.contains('z-world-active')) {
+            enterTourGlide(tourState.stationIdx, tourState.stationIdx + 1, ts);
+          } else {
+            enterTourDwell(tourState.stationIdx + 1, ts);
+          }
+        }
+      } else if (tourState.phase === 'glide') {
+        const f0 = stationScrollFracs[tourState.stationIdx] ?? 0;
+        const f1 = stationScrollFracs[tourState.nextIdx] ?? 1;
+        const e = 0.5 - 0.5 * Math.cos(Math.PI * rawT);
+        // Traverse smoothly across the active camera cruise band [0.16..0.84] between plateaus
+        const pBand = f0 + (f1 - f0) * (0.16 + 0.68 * e);
+        tourScrollTo(pBand * layout.maxScroll);
+        if (rawT >= 1) {
+          enterTourDwell(tourState.nextIdx, ts);
+        }
+      }
+
+      if (tourState.active) {
+        tourState.rafId = requestAnimationFrame(stepGuidedTourFrame);
+      }
+    }
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg, dur = 2400) {
+      if (!toast || !msg) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), dur);
+    }
+
+    function stopGuidedTour(completed = false) {
+      if (!tourState.active && !completed) return;
+      tourState.active = false;
+      tourState.phase = 'idle';
+      if (tourState.rafId !== null) {
+        cancelAnimationFrame(tourState.rafId);
+        tourState.rafId = null;
+      }
+      syncTourControlsUI(0);
+      if (completed) {
+        showToast(i18n[lang].tourFinished, 2400);
+      }
+    }
+
+    function startGuidedTour() {
+      cancelIdleSettle();
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (tourState.rafId !== null) {
+        cancelAnimationFrame(tourState.rafId);
+        tourState.rafId = null;
+      }
+      measureLayout();
+      tourState.active = true;
+      syncTourControlsUI(0);
+      showToast(i18n[lang].tourStarted, 2700);
+
+      const now = performance.now();
+      const scale = window.__tourSpeedScale || 1;
+      if (document.body.classList.contains('z-world-active') && window.scrollY > 48) {
+        tourState.phase = 'rewind';
+        tourState.fromY = window.scrollY;
+        tourState.expectedY = window.scrollY;
+        tourState.toY = 0;
+        tourState.phaseDurMs = Math.max(40, Math.round((950 + 700 * clamp01(window.scrollY / Math.max(1, layout.maxScroll))) * scale));
+        tourState.phaseStartTs = now;
+      } else {
+        tourScrollTo(0);
+        enterTourDwell(0, now);
+      }
+      tourState.rafId = requestAnimationFrame(stepGuidedTourFrame);
+    }
+
+    function toggleGuidedTour() {
+      if (tourState.active) stopGuidedTour(false);
+      else startGuidedTour();
+    }
+
+    if (chapterTourBtn) chapterTourBtn.addEventListener('click', toggleGuidedTour);
+    if (hudTourBtn) hudTourBtn.addEventListener('click', toggleGuidedTour);
+
+    window.addEventListener('touchstart', (e) => {
+      isTouchActive = true;
+      cancelIdleSettle();
+      if (tourState.active && !e.target?.closest?.('#chapterTourBtn, #hudTourBtn')) {
+        stopGuidedTour(false);
+      }
+    }, { passive: true });
     window.addEventListener('touchend', () => { isTouchActive = false; scheduleIdleSettle(); }, { passive: true });
-    window.addEventListener('wheel', cancelIdleSettle, { passive: true });
+    window.addEventListener('wheel', () => {
+      cancelIdleSettle();
+      if (tourState.active) stopGuidedTour(false);
+    }, { capture: true, passive: true });
 
     function kickParallax() {
-      if (rafId === null) {
+      if (tourState.active && document.body.classList.contains('z-world-active') && Math.abs(window.scrollY - tourState.expectedY) > 6) {
+        stopGuidedTour(false);
+      }
+      if (rafId === null && !tourState.active) {
         rafId = requestAnimationFrame(renderParallaxFrame);
       }
       scheduleIdleSettle();
@@ -4989,6 +5322,7 @@
       localStorage.setItem('falah_lang', lang);
       measureLayout();
       applyReducedMotionStaticState();
+      syncTourControlsUI(0);
       renderParallaxFrame();
     }
 
@@ -5013,15 +5347,10 @@
     if (yrTermEl) yrTermEl.textContent = curYr;
 
     // Copy email toast
-    const toast = document.getElementById('toast');
-    let toastTimer;
     document.getElementById('copyEmailBtn').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText('FalahH.Abbas@gmail.com');
-        toast.textContent = i18n[lang].copied;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        showToast(i18n[lang].copied, 2200);
       } catch {}
     });
 
@@ -5075,6 +5404,13 @@
     let lastFocusedEl = null;
 
     const commands = [
+      {
+        label: () => tourState.active
+          ? (lang === 'ar' ? '■ إيقاف الجولة التعريفية التلقائية' : '■ Stop Guided Site Tour')
+          : (lang === 'ar' ? '▶ جولة تعريفية كاملة (من البداية إلى النهاية)' : '▶ Start Guided Site Tour (Beginning to End)'),
+        kbd: 'TOUR',
+        run: () => toggleGuidedTour()
+      },
       { label: () => lang === 'ar' ? 'الانتقال إلى: القدرات الجوهرية' : 'Jump to: Core Abilities', kbd: '01', run: () => flyToChapter('abilities') },
       { label: () => lang === 'ar' ? 'الانتقال إلى: المنهجية الهندسية' : 'Jump to: Engineering Ethos', kbd: '02', run: () => flyToChapter('ethos') },
       { label: () => lang === 'ar' ? 'الانتقال إلى: الإنجازات' : 'Jump to: Track Record & Impact', kbd: '03', run: () => flyToChapter('achievements') },
@@ -5188,6 +5524,9 @@
         cmdBackdrop.classList.contains('open') ? closeCmd(true) : openCmd();
       } else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) {
         closeCmd(true);
+      } else if (e.key === 'Escape' && tourState.active) {
+        e.preventDefault();
+        stopGuidedTour(false);
       } else if (!cmdBackdrop.classList.contains('open') && document.body.classList.contains('z-world-active')) {
         const tag = document.activeElement?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
