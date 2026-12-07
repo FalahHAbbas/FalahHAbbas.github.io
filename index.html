@@ -1978,24 +1978,21 @@
         color: var(--muted);
       }
 
-      /* Stationary 3D World Nodes projected relative to the advancing user camera */
+      /* Stationary 3D World Nodes projected via exact 3D Camera-View matrix3d */
       body.z-world-active .z-world-node {
-        --wx: 0px;
-        --wy: 0px;
-        --wz: -5000px;
-        --wall-ry: 0deg;
         --rx: 0deg;
         --ry: 0deg;
         --lift: 0px;
         --fog: 0;
         position: absolute !important;
         left: 50% !important;
-        top: 52% !important;
+        top: 50% !important;
         right: auto !important;
         bottom: auto !important;
         margin: 0 !important;
         transform-origin: 50% 50% !important;
-        transform: translate3d(calc(-50% + var(--wx)), calc(-50% + var(--wy) + var(--lift)), var(--wz)) rotateX(var(--rx)) rotateY(calc(var(--wall-ry) + var(--ry))) !important;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
         will-change: transform, opacity;
       }
 
@@ -2133,7 +2130,7 @@
           perspective: 880px;
         }
         body.z-world-active .z-world-node {
-          top: 51% !important;
+          top: 50% !important;
         }
         body.z-world-active .z-monolith.z-world-node,
         body.z-world-active #heroCard.z-world-node,
@@ -3284,29 +3281,205 @@
       });
     }
 
+    // =========================================================================
+    // 8-WING WINDING 3D ARCHITECTURAL CORRIDOR SPLINE & MATRIX3D CAMERA ENGINE
+    // Every chapter turns 50°–96° into a distinct 3D wing with climbs, dives,
+    // and banked camera roll — shared 1:1 between CSS3D cards and Three.js WebGL.
+    // =========================================================================
+    const CSS_PX_PER_METER = 88;
+    const DEG2RAD = Math.PI / 180;
+
+    function buildTurningCorridorSpline() {
+      const wings = [
+        { ch: 0, yaw0: 0, yaw1: 0, pitch: 0, turnLen: 0, count: 1 },
+        { ch: 1, yaw0: -50, yaw1: -50, pitch: 6, turnLen: 13.0, count: 3, gantryId: 'gantry01', turnDir: 'right' },
+        { ch: 2, yaw0: 44, yaw1: 44, pitch: -5, turnLen: 14.0, count: 4, gantryId: 'gantry02', turnDir: 'left' },
+        { ch: 3, yaw0: -48, yaw1: -18, pitch: 2, turnLen: 14.0, count: 5, gantryId: 'gantry03', turnDir: 'right' },
+        { ch: 4, yaw0: 54, yaw1: 54, pitch: 8, turnLen: 13.6, count: 3, gantryId: 'gantry04', turnDir: 'left' },
+        { ch: 5, yaw0: -42, yaw1: -42, pitch: -4, turnLen: 14.0, count: 2, gantryId: 'gantry05', turnDir: 'right' },
+        { ch: 6, yaw0: 40, yaw1: 40, pitch: 4, turnLen: 13.6, count: 4, gantryId: 'gantry06', turnDir: 'left' },
+        { ch: 7, yaw0: 0, yaw1: 0, pitch: 0, turnLen: 13.0, count: 1, turnDir: 'right' }
+      ];
+
+      const stationS = [];
+      const gantrySpecs = [];
+      const turnZones = [];
+      const segments = []; // piecewise yaw/pitch intervals along arc-length s
+
+      let cursorS = 13.0;
+      let curYaw = 0;
+      let curPitch = 0;
+      stationS.push({ ch: 0, s: cursorS });
+
+      for (let wIdx = 1; wIdx < wings.length; wIdx++) {
+        const w = wings[wIdx];
+        const tStart = cursorS + 2.0;
+        const tEnd = tStart + w.turnLen;
+        segments.push({ s0: tStart, s1: tEnd, y0: curYaw, y1: w.yaw0, p0: curPitch, p1: w.pitch, isTurn: true });
+        turnZones.push({ chTo: w.ch, s0: tStart, s1: tEnd, dir: w.yaw0 > curYaw ? 1 : -1, deltaDeg: w.yaw0 - curYaw });
+
+        if (w.gantryId) {
+          gantrySpecs.push({ id: w.gantryId, ch: w.ch, s: tEnd + 9.4 });
+        }
+
+        const firstStS = tEnd + 12.6;
+        const lastStS = firstStS + (w.count - 1) * 9.0;
+        if (w.yaw1 !== w.yaw0 && w.count > 1) {
+          segments.push({ s0: firstStS, s1: lastStS, y0: w.yaw0, y1: w.yaw1, p0: w.pitch, p1: w.pitch, isTurn: false });
+        }
+        for (let k = 0; k < w.count; k++) {
+          stationS.push({ ch: w.ch, s: firstStS + k * 9.0 });
+        }
+        cursorS = lastStS;
+        curYaw = w.yaw1;
+        curPitch = w.pitch;
+      }
+
+      const sMin = -8.0;
+      const sMax = cursorS + 22.0;
+      const ds = 0.25;
+      const nSamples = Math.ceil((sMax - sMin) / ds) + 1;
+
+      function anglesAt(s) {
+        let yawDeg = 0;
+        let pitchDeg = 0;
+        for (let i = 0; i < segments.length; i++) {
+          const seg = segments[i];
+          if (s <= seg.s0) break;
+          if (s >= seg.s1) {
+            yawDeg = seg.y1;
+            pitchDeg = seg.p1;
+          } else {
+            const u = (s - seg.s0) / Math.max(0.001, seg.s1 - seg.s0);
+            const e = seg.isTurn ? (u * u * (3 - 2 * u)) : u;
+            yawDeg = seg.y0 + (seg.y1 - seg.y0) * e;
+            pitchDeg = seg.p0 + (seg.p1 - seg.p0) * (u * u * (3 - 2 * u));
+            break;
+          }
+        }
+        return { yaw: yawDeg * DEG2RAD, pitch: pitchDeg * DEG2RAD, yawDeg };
+      }
+
+      const pxArr = new Float32Array(nSamples);
+      const pyArr = new Float32Array(nSamples);
+      const pzArr = new Float32Array(nSamples);
+      const yawArr = new Float32Array(nSamples);
+      const pitchArr = new Float32Array(nSamples);
+      const rollArr = new Float32Array(nSamples);
+
+      // Integrate forward from s = 0 at origin (0, 0, 0) and backward to sMin
+      const zeroIdx = Math.round((0 - sMin) / ds);
+      for (let i = 0; i < nSamples; i++) {
+        const s = sMin + i * ds;
+        const a = anglesAt(s);
+        yawArr[i] = a.yaw;
+        pitchArr[i] = a.pitch;
+      }
+      for (let i = 0; i < nSamples; i++) {
+        const i0 = Math.max(0, i - 2);
+        const i1 = Math.min(nSamples - 1, i + 2);
+        const dYawDs = (yawArr[i1] - yawArr[i0]) / Math.max(ds, (i1 - i0) * ds);
+        // Bank camera smoothly into left/right turns, 0 on straight wings
+        rollArr[i] = Math.max(-0.115, Math.min(0.115, dYawDs * 1.45));
+      }
+
+      pxArr[zeroIdx] = 0; pyArr[zeroIdx] = 0; pzArr[zeroIdx] = 0;
+      for (let i = zeroIdx + 1; i < nSamples; i++) {
+        const ym = 0.5 * (yawArr[i - 1] + yawArr[i]);
+        const pm = 0.5 * (pitchArr[i - 1] + pitchArr[i]);
+        const cp = Math.cos(pm);
+        pxArr[i] = pxArr[i - 1] + (-Math.sin(ym) * cp) * ds;
+        pyArr[i] = pyArr[i - 1] + Math.sin(pm) * ds;
+        pzArr[i] = pzArr[i - 1] + (-Math.cos(ym) * cp) * ds;
+      }
+      for (let i = zeroIdx - 1; i >= 0; i--) {
+        const ym = 0.5 * (yawArr[i + 1] + yawArr[i]);
+        const pm = 0.5 * (pitchArr[i + 1] + pitchArr[i]);
+        const cp = Math.cos(pm);
+        pxArr[i] = pxArr[i + 1] - (-Math.sin(ym) * cp) * ds;
+        pyArr[i] = pyArr[i + 1] - Math.sin(pm) * ds;
+        pzArr[i] = pzArr[i + 1] - (-Math.cos(ym) * cp) * ds;
+      }
+
+      function basisFromAngles(yaw, pitch, roll) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const fx = -sy * cp, fy = sp, fz = -cy * cp;
+        const r0x = cy, r0y = 0, r0z = -sy;
+        const u0x = sy * sp, u0y = cp, u0z = cy * sp;
+        const cr = Math.cos(roll), sr = Math.sin(roll);
+        return {
+          fx, fy, fz,
+          bx: -fx, by: -fy, bz: -fz,
+          rx: r0x * cr + u0x * sr,
+          ry: r0y * cr + u0y * sr,
+          rz: r0z * cr + u0z * sr,
+          ux: -r0x * sr + u0x * cr,
+          uy: -r0y * sr + u0y * cr,
+          uz: -r0z * sr + u0z * cr
+        };
+      }
+
+      function sampleFrame(s, includeRoll = true, extraYaw = 0, extraPitch = 0) {
+        const clamped = Math.max(sMin, Math.min(sMax, s));
+        const fIdx = (clamped - sMin) / ds;
+        const i0 = Math.min(nSamples - 2, Math.max(0, Math.floor(fIdx)));
+        const t = fIdx - i0;
+        const x = pxArr[i0] + (pxArr[i0 + 1] - pxArr[i0]) * t;
+        const y = pyArr[i0] + (pyArr[i0 + 1] - pyArr[i0]) * t;
+        const z = pzArr[i0] + (pzArr[i0 + 1] - pzArr[i0]) * t;
+        const yaw = yawArr[i0] + (yawArr[i0 + 1] - yawArr[i0]) * t + extraYaw;
+        const pitch = pitchArr[i0] + (pitchArr[i0 + 1] - pitchArr[i0]) * t + extraPitch;
+        const roll = includeRoll ? (rollArr[i0] + (rollArr[i0 + 1] - rollArr[i0]) * t) : 0;
+        const b = basisFromAngles(yaw, pitch, roll);
+        return { s: clamped, x, y, z, yaw, pitch, roll, ...b };
+      }
+
+      function worldPointAt(s, localRightM, localUpM, localYawOff = 0) {
+        const fr = sampleFrame(s, false, localYawOff, 0);
+        const fBase = sampleFrame(s, false, 0, 0);
+        return {
+          s,
+          x: fBase.x + fBase.rx * localRightM + fBase.ux * localUpM,
+          y: fBase.y + fBase.ry * localRightM + fBase.uy * localUpM,
+          z: fBase.z + fBase.rz * localRightM + fBase.uz * localUpM,
+          rx: fr.rx, ry: fr.ry, rz: fr.rz,
+          ux: fr.ux, uy: fr.uy, uz: fr.uz,
+          bx: fr.bx, by: fr.by, bz: fr.bz,
+          fx: fr.fx, fy: fr.fy, fz: fr.fz,
+          yaw: fr.yaw, pitch: fr.pitch
+        };
+      }
+
+      return { sMin, sMax, maxStationS: cursorS, stationS, gantrySpecs, turnZones, sampleFrame, worldPointAt };
+    }
+
+    const corridorSpline = buildTurningCorridorSpline();
+    window.__corridorSpline = corridorSpline;
+    let stationScrollFracs = [];
+
     function rebuildZWorldStations() {
       const eraShort = lang === 'ar'
         ? ['23–الآن', '22–23', '21–22', '19–21', '16–18']
         : ['23–Now', '22–23', '21–22', '19–21', '16–18'];
 
-      zStations = [
-        { el: heroCard, ch: 0, pill: '00', wz: 0, dx: 0, dy: 6, mx: 0, my: 4, kind: 'gate' },
-        { el: abilityCards[0], ch: 1, pill: '01', wz: 1360, dx: -245, dy: 24, mx: -46, my: 22, kind: 'wall' },
-        { el: abilityCards[1], ch: 1, pill: '02', wz: 2140, dx: 245, dy: 14, mx: 46, my: -12, kind: 'wall' },
-        { el: abilityCards[2], ch: 1, pill: '03', wz: 2920, dx: -230, dy: 22, mx: -42, my: 20, kind: 'wall' },
-        { el: ethosQuoteCardEl, ch: 2, pill: lang === 'ar' ? 'فلسفة' : 'Quote', wz: 4040, dx: -215, dy: 20, mx: -38, my: 16, kind: 'wall' },
-        { el: traitEls[0], ch: 2, pill: '01', wz: 4820, dx: 245, dy: 14, mx: 46, my: -12, kind: 'wall' },
-        { el: traitEls[1], ch: 2, pill: '02', wz: 5580, dx: -240, dy: 24, mx: -44, my: 20, kind: 'wall' },
-        { el: traitEls[2], ch: 2, pill: '03', wz: 6340, dx: 235, dy: 16, mx: 44, my: -10, kind: 'wall' },
+      const rawList = [
+        { el: heroCard, ch: 0, pill: '00', dx: 0, dy: 0.12, mx: 0, my: 0.08, kind: 'gate' },
+        { el: abilityCards[0], ch: 1, pill: '01', dx: -2.75, dy: 0.24, mx: -0.52, my: 0.22, kind: 'wall' },
+        { el: abilityCards[1], ch: 1, pill: '02', dx: 2.75, dy: 0.14, mx: 0.52, my: -0.10, kind: 'wall' },
+        { el: abilityCards[2], ch: 1, pill: '03', dx: -2.60, dy: 0.22, mx: -0.48, my: 0.18, kind: 'wall' },
+        { el: ethosQuoteCardEl, ch: 2, pill: lang === 'ar' ? 'فلسفة' : 'Quote', dx: -2.45, dy: 0.20, mx: -0.44, my: 0.16, kind: 'wall' },
+        { el: traitEls[0], ch: 2, pill: '01', dx: 2.75, dy: 0.14, mx: 0.52, my: -0.10, kind: 'wall' },
+        { el: traitEls[1], ch: 2, pill: '02', dx: -2.70, dy: 0.24, mx: -0.50, my: 0.18, kind: 'wall' },
+        { el: traitEls[2], ch: 2, pill: '03', dx: 2.65, dy: 0.16, mx: 0.50, my: -0.10, kind: 'wall' },
         ...sectorCardEls.map((el, s) => ({
           el,
           ch: 3,
           pill: eraShort[s] || `0${s + 1}`,
-          wz: 7480 + s * 840,
-          dx: s % 2 === 0 ? -225 : 225,
-          dy: s % 2 === 0 ? 26 : 16,
-          mx: s % 2 === 0 ? -42 : 42,
-          my: s % 2 === 0 ? 18 : -10,
+          dx: s % 2 === 0 ? -2.55 : 2.55,
+          dy: s % 2 === 0 ? 0.24 : 0.16,
+          mx: s % 2 === 0 ? -0.46 : 0.46,
+          my: s % 2 === 0 ? 0.18 : -0.08,
           kind: 'wall',
           sectorIdx: s
         })),
@@ -3314,50 +3487,59 @@
           el,
           ch: 4,
           pill: `0${c + 1}`,
-          wz: 12000 + c * 860,
-          dx: c % 2 === 0 ? 230 : -230,
-          dy: c % 2 === 0 ? 24 : 16,
-          mx: c % 2 === 0 ? 44 : -44,
-          my: c % 2 === 0 ? 16 : -10,
+          dx: c % 2 === 0 ? 2.60 : -2.60,
+          dy: c % 2 === 0 ? 0.22 : 0.14,
+          mx: c % 2 === 0 ? 0.48 : -0.48,
+          my: c % 2 === 0 ? 0.16 : -0.08,
           kind: 'wall',
           caseIdx: c
         })),
-        { el: contribCards[0], ch: 5, pill: '01', wz: 14860, dx: -235, dy: 20, mx: -42, my: 16, kind: 'wall' },
-        { el: contribCards[1], ch: 5, pill: '02', wz: 15660, dx: 235, dy: 22, mx: 42, my: -10, kind: 'wall' },
+        { el: contribCards[0], ch: 5, pill: '01', dx: -2.65, dy: 0.20, mx: -0.48, my: 0.16, kind: 'wall' },
+        { el: contribCards[1], ch: 5, pill: '02', dx: 2.65, dy: 0.22, mx: 0.48, my: -0.08, kind: 'wall' },
         ...stepCards.map((el, p) => ({
           el,
           ch: 6,
           pill: `0${p + 1}`,
-          wz: 16800 + p * 780,
-          dx: p % 2 === 0 ? -240 : 240,
-          dy: p % 2 === 0 ? 22 : 14,
-          mx: p % 2 === 0 ? -44 : 44,
-          my: p % 2 === 0 ? 18 : -10,
+          dx: p % 2 === 0 ? -2.70 : 2.70,
+          dy: p % 2 === 0 ? 0.22 : 0.14,
+          mx: p % 2 === 0 ? -0.48 : 0.48,
+          my: p % 2 === 0 ? 0.16 : -0.08,
           kind: 'wall',
           stepIdx: p
         })),
-        { el: contactCardEl, ch: 7, pill: '07', wz: WORLD_MAX_Z, dx: 0, dy: 6, mx: 0, my: 4, kind: 'terminal' }
+        { el: contactCardEl, ch: 7, pill: '07', dx: 0, dy: 0.10, mx: 0, my: 0.06, kind: 'terminal' }
       ].filter((s) => Boolean(s.el));
 
-      zStations.forEach((s, idx) => {
-        s.idx = idx;
-        s.el.setAttribute('data-station-idx', String(idx));
-        if (s.kind === 'wall') attachPointerTilt(s.el);
+      zStations = rawList.map((item, idx) => {
+        const sp = corridorSpline.stationS[idx] || corridorSpline.stationS[corridorSpline.stationS.length - 1];
+        item.idx = idx;
+        item.s = sp.s;
+        item.el.setAttribute('data-station-idx', String(idx));
+        if (item.kind === 'wall') attachPointerTilt(item.el);
+        return item;
       });
+
+      // Weight scroll distance across turns (~2.2x intra-chapter step) so 90° turns glide unhurriedly
+      const weights = [0];
+      let totalW = 0;
+      for (let i = 1; i < zStations.length; i++) {
+        const dsSeg = Math.max(1, zStations[i].s - zStations[i - 1].s);
+        totalW += Math.pow(dsSeg, 0.74);
+        weights.push(totalW);
+      }
+      stationScrollFracs = weights.map((w) => w / Math.max(1, totalW));
 
       chapterFirstStationIdx = CHAPTER_IDS.map((_, chIdx) => {
         const found = zStations.find((s) => s.ch === chIdx);
         return found ? found.idx : 0;
       });
 
-      zGantries = [
-        { el: document.getElementById('gantry01'), wz: 1080, wyD: -255, wyM: -215 },
-        { el: document.getElementById('gantry02'), wz: 3760, wyD: -255, wyM: -215 },
-        { el: document.getElementById('gantry03'), wz: 7200, wyD: -255, wyM: -215 },
-        { el: document.getElementById('gantry04'), wz: 11720, wyD: -255, wyM: -215 },
-        { el: document.getElementById('gantry05'), wz: 14580, wyD: -255, wyM: -215 },
-        { el: document.getElementById('gantry06'), wz: 16520, wyD: -255, wyM: -215 }
-      ].filter((g) => Boolean(g.el));
+      zGantries = corridorSpline.gantrySpecs.map((gs) => ({
+        el: document.getElementById(gs.id),
+        s: gs.s,
+        upD: 2.88,
+        upM: 2.42
+      })).filter((g) => Boolean(g.el));
 
       lastHudChapter = -1;
       lastHudStation = -1;
@@ -3387,7 +3569,7 @@
       const zActive = syncZWorldActiveMode();
 
       if (zActive && zScrollSpacerEl) {
-        const trackSpan = vw <= 920 ? 14800 : 16800;
+        const trackSpan = vw <= 920 ? 17600 : 19800;
         document.documentElement.style.setProperty('--z-scroll-height', `${trackSpan + vh}px`);
       }
       layout.maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -3402,8 +3584,7 @@
       }
 
       if (zActive && zStations.length > 1) {
-        const denom = zStations.length - 1;
-        layout.chapterTops = chapterFirstStationIdx.map((stIdx) => (stIdx / denom) * layout.maxScroll);
+        layout.chapterTops = chapterFirstStationIdx.map((stIdx) => (stationScrollFracs[stIdx] ?? 0) * layout.maxScroll);
       } else {
         layout.chapterTops = chapterTargets.map((el) => (el ? getDocTop(el) : 0));
       }
@@ -3412,7 +3593,7 @@
     function scrollYForStation(stIdx) {
       if (!zStations.length) return 0;
       const clamped = Math.max(0, Math.min(zStations.length - 1, stIdx));
-      return (clamped / Math.max(1, zStations.length - 1)) * layout.maxScroll;
+      return (stationScrollFracs[clamped] ?? 0) * layout.maxScroll;
     }
 
     function flyToStation(stIdx) {
@@ -3456,10 +3637,19 @@
       return names[chIdx] || names[0];
     }
 
-    function syncSpatialHud(camZ, stIdx, chIdx) {
+    function compassLabel(yawRad, rollRad) {
+      let bearing = Math.round((-yawRad / DEG2RAD) % 360);
+      if (bearing < 0) bearing += 360;
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+      const cardinal = dirs[Math.round(bearing / 45) % 8];
+      const turnGlyph = Math.abs(rollRad) > 0.018 ? (rollRad > 0 ? '↶ ' : '↷ ') : '';
+      return `${turnGlyph}${String(bearing).padStart(3, '0')}° ${cardinal}`;
+    }
+
+    function syncSpatialHud(camS, yawRad, rollRad, stIdx, chIdx) {
       if (hudCoordsEl) {
-        const meters = (camZ / 100).toFixed(1).padStart(5, '0');
-        hudCoordsEl.textContent = `Z · -${meters}m`;
+        const meters = Math.max(0, camS).toFixed(0).padStart(3, '0');
+        hudCoordsEl.textContent = `${meters}m · ${compassLabel(yawRad, rollRad)}`;
       }
       if (hudPrevBtn) hudPrevBtn.disabled = stIdx <= 0;
       if (hudNextBtn) hudNextBtn.disabled = stIdx >= zStations.length - 1;
@@ -3514,36 +3704,19 @@
       });
     }
 
-    // Shared 3D Spatial Bridge between First-Person DOM Camera & Three.js WebGL Z-Corridor
+    // Shared 1:1 3D Camera Pose between CSS3D World & Three.js WebGL Corridor
     const spatialBridge = {
-      worldCamZ: 0,
-      camX: 0,
-      camY: 0,
-      targetCamZ: 9.5,
+      camS: 1.4,
+      camPose: corridorSpline.sampleFrame(1.4, true),
+      ptrTargetX: 0,
+      ptrTargetY: 0,
+      ptrX: 0,
+      ptrY: 0,
       casesCp: 0,
       contribMp: 0,
       secFloat: 0,
       velocity: 0
     };
-
-    function worldZToThreeCamZ(wz) {
-      const wStops = [0, 1360, 2920, 4040, 6340, 7480, 10840, 12000, 13720, 14860, 15660, 16800, 19140, WORLD_MAX_Z];
-      const tStops = [9.5, -18, -35, -45, -64, -77, -118, -130, -152, -163, -173, -184, -198, -213];
-      if (wz <= wStops[0]) return tStops[0];
-      const last = wStops.length - 1;
-      if (wz >= wStops[last]) return tStops[last];
-      for (let i = 0; i < last; i++) {
-        if (wz <= wStops[i + 1]) {
-          const f = (wz - wStops[i]) / Math.max(1, wStops[i + 1] - wStops[i]);
-          return tStops[i] + (tStops[i + 1] - tStops[i]) * f;
-        }
-      }
-      return tStops[last];
-    }
-
-    function computeChapterCameraZ() {
-      return worldZToThreeCamZ(spatialBridge.worldCamZ);
-    }
 
     let smoothY = window.scrollY;
     let rafId = null;
@@ -3556,11 +3729,112 @@
 
     function clamp01(v) { return Math.min(1, Math.max(0, v)); }
 
-    function stationWorldXY(st, isMob, rtlSign) {
+    function stationLocalMeters(st, isMob) {
+      // Note: in 3D world space +Y is UP, whereas earlier CSS dy>0 was slightly below center (negative 3D Y)
       return {
-        wx: (isMob ? st.mx : st.dx) * rtlSign,
-        wy: isMob ? st.my : st.dy
+        rightM: isMob ? st.mx : st.dx,
+        upM: -(isMob ? st.my : st.dy)
       };
+    }
+
+    // Project any 3D world object (pos + orthonormal basis R,U,B) into CSS Camera Space via exact matrix3d
+    function projectNodeToCSS(el, obj, cam, cssPersp, opts) {
+      const dx = obj.x - cam.x;
+      const dy = obj.y - cam.y;
+      const dz = obj.z - cam.z;
+      const dForwardM = dx * cam.fx + dy * cam.fy + dz * cam.fz;
+
+      if (dForwardM < opts.minDistM || dForwardM > opts.maxDistM) {
+        if (el.__vis !== false) {
+          el.__vis = false;
+          el.style.visibility = 'hidden';
+          el.style.pointerEvents = 'none';
+        }
+        return;
+      }
+
+      const xCamM = dx * cam.rx + dy * cam.ry + dz * cam.rz;
+      const yCamM = dx * cam.ux + dy * cam.uy + dz * cam.uz;
+
+      // Off-frustum cone cull for far wings (> 22m away and > 2.3x outside frustum)
+      if (dForwardM > 22 && Math.abs(xCamM) > dForwardM * 2.35) {
+        if (el.__vis !== false) {
+          el.__vis = false;
+          el.style.visibility = 'hidden';
+          el.style.pointerEvents = 'none';
+        }
+        return;
+      }
+
+      const tx = xCamM * CSS_PX_PER_METER;
+      const ty = -yCamM * CSS_PX_PER_METER;
+      const tz = cssPersp - dForwardM * CSS_PX_PER_METER;
+
+      const m00 = obj.rx * cam.rx + obj.ry * cam.ry + obj.rz * cam.rz;
+      const m01 = -(obj.rx * cam.ux + obj.ry * cam.uy + obj.rz * cam.uz);
+      const m02 = obj.rx * cam.bx + obj.ry * cam.by + obj.rz * cam.bz;
+
+      const m10 = -(obj.ux * cam.rx + obj.uy * cam.ry + obj.uz * cam.rz);
+      const m11 = obj.ux * cam.ux + obj.uy * cam.uy + obj.uz * cam.uz;
+      const m12 = -(obj.ux * cam.bx + obj.uy * cam.by + obj.uz * cam.bz);
+
+      const m20 = obj.bx * cam.rx + obj.by * cam.ry + obj.bz * cam.rz;
+      const m21 = -(obj.bx * cam.ux + obj.by * cam.uy + obj.bz * cam.uz);
+      const m22 = obj.bx * cam.bx + obj.by * cam.by + obj.bz * cam.bz;
+
+      // Near-plane vertex safety guard: prevent any rotated card edge from crossing CSS pinhole (+cssPersp)
+      const maxEdgeZ = tz + opts.halfW * Math.abs(m02) + opts.halfH * Math.abs(m12);
+      if (maxEdgeZ > cssPersp - 125 || m22 < -0.15) {
+        if (el.__vis !== false) {
+          el.__vis = false;
+          el.style.visibility = 'hidden';
+          el.style.pointerEvents = 'none';
+        }
+        return;
+      }
+
+      if (el.__vis !== true) {
+        el.__vis = true;
+        el.style.visibility = 'visible';
+      }
+
+      const focalM = cssPersp / CSS_PX_PER_METER;
+      const deltaFromFocalM = dForwardM - focalM;
+
+      // Exponential #09080c atmospheric corridor fog matching Three.js FogExp2(0.017)
+      const fogDist = Math.max(0, deltaFromFocalM - 2.2);
+      const fog = fogDist <= 0 ? 0 : Math.min(0.93, 1 - Math.exp(-fogDist * 0.058));
+
+      let op = 1;
+      if (dForwardM > opts.fadeFarStartM) {
+        op = clamp01(1 - (dForwardM - opts.fadeFarStartM) / Math.max(1, opts.maxDistM - opts.fadeFarStartM));
+      }
+      if (maxEdgeZ > cssPersp - 340) {
+        op = Math.min(op, clamp01((cssPersp - 125 - maxEdgeZ) / 215));
+      }
+      if (deltaFromFocalM < -opts.passFadeStartM) {
+        const passSpan = Math.max(1, (focalM - opts.minDistM) - opts.passFadeStartM);
+        op = Math.min(op, clamp01(1 - (-deltaFromFocalM - opts.passFadeStartM) / passSpan));
+      }
+
+      if (opts.isCard) {
+        const isFocus = Math.abs(deltaFromFocalM) < 3.2;
+        const isInteractive = deltaFromFocalM > -2.4 && deltaFromFocalM < 4.5 && op > 0.35;
+        el.classList.toggle('is-z-focus', isFocus);
+        el.style.pointerEvents = isInteractive ? 'auto' : 'none';
+      } else {
+        el.style.pointerEvents = 'none';
+      }
+
+      el.style.zIndex = String(Math.max(1, Math.round(8000 - dForwardM * 100)));
+      el.style.opacity = op.toFixed(3);
+      el.style.setProperty('--fog', fog.toFixed(3));
+      el.style.setProperty('--tz-dbg', `${tz.toFixed(1)}px`);
+
+      const matStr = `matrix3d(${m00.toFixed(5)},${m01.toFixed(5)},${m02.toFixed(5)},0,${m10.toFixed(5)},${m11.toFixed(5)},${m12.toFixed(5)},0,${m20.toFixed(5)},${m21.toFixed(5)},${m22.toFixed(5)},0,${tx.toFixed(1)},${ty.toFixed(1)},${tz.toFixed(1)},1)`;
+      el.style.transform = opts.isCard
+        ? `translate3d(-50%, -50%, 0) ${matStr} translate3d(0, var(--lift), 0) rotateX(var(--rx)) rotateY(var(--ry))`
+        : `translate3d(-50%, -50%, 0) ${matStr}`;
     }
 
     function renderParallaxFrame() {
@@ -3569,10 +3843,11 @@
       if (!reduceMotion && Math.abs(targetY - smoothY) > vh * 3.5) {
         smoothY = targetY - Math.sign(targetY - smoothY) * vh * 1.6;
       }
-      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.15;
+      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.14;
 
       const isMob = layout.vw <= 920;
-      const rtlSign = layout.isRtl ? -1 : 1;
+      const cssPersp = isMob ? 880 : 1020;
+      const focalM = cssPersp / CSS_PX_PER_METER;
       const p = clamp01(smoothY / layout.maxScroll);
 
       scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -3596,31 +3871,70 @@
         return;
       }
 
-      // Compute First-Person User Camera (camX, camY, camZ) advancing into fixed 3D World
+      // Map scroll progress p -> station segment [seg, seg+1] using turn-weighted stationScrollFracs
       const maxIdx = zStations.length - 1;
-      const u = p * maxIdx;
-      const seg = Math.min(maxIdx - 1, Math.floor(u));
-      const t = clamp01(u - seg);
-      const sA = zStations[seg];
-      const sB = zStations[seg + 1];
+      let seg = 0;
+      for (let i = 0; i < maxIdx; i++) {
+        if (p >= stationScrollFracs[i]) seg = i;
+        else break;
+      }
+      const f0 = stationScrollFracs[seg];
+      const f1 = Math.max(f0 + 0.00001, stationScrollFracs[Math.min(maxIdx, seg + 1)]);
+      const t = clamp01((p - f0) / (f1 - f0));
       const smoothT = t * t * (3 - 2 * t);
-      const cruiseT = 0.62 * t + 0.38 * smoothT;
+      const cruiseT = 0.64 * t + 0.36 * smoothT;
 
-      const camZ = sA.wz + (sB.wz - sA.wz) * cruiseT;
-      const xyA = stationWorldXY(sA, isMob, rtlSign);
-      const xyB = stationWorldXY(sB, isMob, rtlSign);
+      const sA = zStations[seg];
+      const sB = zStations[Math.min(maxIdx, seg + 1)];
+      const targetFocusS = sA.s + (sB.s - sA.s) * cruiseT;
+      const camS = targetFocusS - focalM;
+
+      // Smooth pointer look-around + lateral walkway steering along local corridor frame
+      spatialBridge.ptrX += (spatialBridge.ptrTargetX - spatialBridge.ptrX) * 0.1;
+      spatialBridge.ptrY += (spatialBridge.ptrTargetY - spatialBridge.ptrY) * 0.1;
+      const lookYaw = -spatialBridge.ptrX * (isMob ? 0.02 : 0.055);
+      const lookPitch = -spatialBridge.ptrY * (isMob ? 0.015 : 0.038);
+
+      // Orient camera by the heading at the focus point, then back off along that heading,
+      // so the reading card stays centered even on curving wings (rotunda) and narrow screens.
+      const focusFr = corridorSpline.sampleFrame(targetFocusS, false, 0, 0);
+      const rollFr = corridorSpline.sampleFrame(camS, true, 0, 0);
+      const orientFr = corridorSpline.sampleFrame(targetFocusS, false, lookYaw, lookPitch);
+      const rollBasis = corridorSpline.sampleFrame(targetFocusS, true, lookYaw, lookPitch);
+      const useRoll = Math.abs(rollFr.roll) > Math.abs(rollBasis.roll) ? rollFr.roll : rollBasis.roll;
+      const cr = Math.cos(useRoll - rollBasis.roll), sr = Math.sin(useRoll - rollBasis.roll);
+      const baseCam = {
+        ...rollBasis,
+        rx: rollBasis.rx * cr + rollBasis.ux * sr,
+        ry: rollBasis.ry * cr + rollBasis.uy * sr,
+        rz: rollBasis.rz * cr + rollBasis.uz * sr,
+        ux: -rollBasis.rx * sr + rollBasis.ux * cr,
+        uy: -rollBasis.ry * sr + rollBasis.uy * cr,
+        uz: -rollBasis.rz * sr + rollBasis.uz * cr,
+        roll: useRoll,
+        yaw: orientFr.yaw,
+        x: focusFr.x - focusFr.fx * focalM,
+        y: focusFr.y - focusFr.fy * focalM,
+        z: focusFr.z - focusFr.fz * focalM
+      };
+      const locA = stationLocalMeters(sA, isMob);
+      const locB = stationLocalMeters(sB, isMob);
       const followFactor = isMob ? 1.0 : 0.38;
-      const camX = (xyA.wx + (xyB.wx - xyA.wx) * smoothT) * followFactor;
-      const camY = (xyA.wy + (xyB.wy - xyA.wy) * smoothT) * (isMob ? 1.0 : 0.45);
+      const walkRightM = (locA.rightM + (locB.rightM - locA.rightM) * smoothT) * followFactor;
+      const walkUpM = (locA.upM + (locB.upM - locA.upM) * smoothT) * (isMob ? 1.0 : 0.45);
 
-      spatialBridge.worldCamZ = camZ;
-      spatialBridge.camX = camX;
-      spatialBridge.camY = camY;
+      const camPose = {
+        ...baseCam,
+        x: baseCam.x + baseCam.rx * walkRightM + baseCam.ux * walkUpM,
+        y: baseCam.y + baseCam.ry * walkRightM + baseCam.uy * walkUpM,
+        z: baseCam.z + baseCam.rz * walkRightM + baseCam.uz * walkUpM
+      };
+
+      spatialBridge.camS = camS;
+      spatialBridge.camPose = camPose;
       spatialBridge.velocity = targetY - smoothY;
-      spatialBridge.targetCamZ = worldZToThreeCamZ(camZ);
 
-      // Determine nearest station & active chapter from camera Z
-      activeStationIdx = Math.round(u);
+      activeStationIdx = t < 0.5 ? seg : Math.min(maxIdx, seg + 1);
       const curStation = zStations[activeStationIdx] || zStations[0];
       const activeCh = curStation.ch;
 
@@ -3628,140 +3942,87 @@
         lastActiveCh = activeCh;
         chapterDots.forEach((d, idx) => d.classList.toggle('active', idx === activeCh));
       }
-      syncSpatialHud(camZ, activeStationIdx, activeCh);
+      syncSpatialHud(targetFocusS, baseCam.yaw, baseCam.roll, activeStationIdx, activeCh);
 
-      // Sync WebGL bridge parameters for Era Portals (03), Case Trusses (04), Constellation (05), Beacons (06)
-      const secProg = clamp01((camZ - 7480) / Math.max(1, 10840 - 7480)) * 4;
+      // Sync WebGL dynamic props for Era Portals (03), Constellation (05), and Playbook Beacons (06)
+      const sSec0 = zStations[8] ? zStations[8].s : 142.6;
+      const sSec4 = zStations[12] ? zStations[12].s : 179.4;
+      const secProg = clamp01((targetFocusS - sSec0) / Math.max(1, sSec4 - sSec0)) * 4;
       spatialBridge.secFloat = secProg;
       const nearSecIdx = Math.max(0, Math.min(4, Math.round(secProg)));
       if (nearSecIdx !== activeSectorIdx) syncActiveSectorUI(nearSecIdx);
 
-      spatialBridge.casesCp = clamp01((camZ - 12000) / Math.max(1, 13720 - 12000));
-      spatialBridge.contribMp = clamp01((camZ - 14300) / 1400);
+      const sContrib0 = zStations[16] ? zStations[16].s : 255.0;
+      spatialBridge.contribMp = clamp01((targetFocusS - (sContrib0 - 12)) / 22);
+
       for (let i = 0; i < stepCards.length; i++) {
-        const beaconWz = 16800 + i * 780;
-        const isLit = camZ >= beaconWz - 420;
+        const stPlay = zStations[18 + i];
+        const isLit = stPlay ? (targetFocusS >= stPlay.s - 4.5) : false;
         if (isLit !== stepLitState[i]) {
           stepLitState[i] = isLit;
           stepCards[i].classList.toggle('lit', isLit);
         }
       }
 
-      // Subtle ambient backdrop depth drift
-      bgGrid.style.transform = `translate3d(0, ${(-(camZ * 0.04) % 96).toFixed(1)}px, 0)`;
-      orbFlame.style.transform = `translate3d(${(p * 18).toFixed(2)}vw, ${(p * 20).toFixed(2)}vh, 0)`;
-      orbCobalt.style.transform = `translate3d(${(-p * 16).toFixed(2)}vw, ${(-p * 18).toFixed(2)}vh, 0)`;
-      bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 140).toFixed(2)}deg) scale(${(0.92 + p * 0.18).toFixed(3)})`;
+      // Ambient backdrop drift reacts to 3D heading turns as well as depth!
+      const yawShiftX = (baseCam.yaw * 110) % 96;
+      bgGrid.style.transform = `translate3d(${yawShiftX.toFixed(1)}px, ${(-(targetFocusS * 3.2) % 96).toFixed(1)}px, 0)`;
+      orbFlame.style.transform = `translate3d(${(p * 18 - baseCam.yaw * 8).toFixed(2)}vw, ${(p * 20).toFixed(2)}vh, 0)`;
+      orbCobalt.style.transform = `translate3d(${(-p * 16 + baseCam.yaw * 7).toFixed(2)}vw, ${(-p * 18).toFixed(2)}vh, 0)`;
+      bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 140 + baseCam.yaw * 45).toFixed(2)}deg) scale(${(0.92 + p * 0.18).toFixed(3)})`;
 
-      // Project all Stationary 3D Monolith Stations relative to Camera (camX, camY, camZ)
-      const FAR_CULL = -4900;
-      const NEAR_PASS_GATE = 560;
-      const NEAR_PASS_WALL = 740;
-
+      // Project all 23 Stationary 3D Monoliths into Camera Space via exact matrix3d
       for (let i = 0; i < zStations.length; i++) {
         const st = zStations[i];
-        const el = st.el;
-        const relZ = camZ - st.wz;
-        const nearLimit = st.kind === 'gate' ? NEAR_PASS_GATE : NEAR_PASS_WALL;
+        const loc = stationLocalMeters(st, isMob);
+        let rightM = loc.rightM;
+        let upM = loc.upM;
 
-        if (relZ < FAR_CULL || relZ > nearLimit) {
-          if (el.__vis !== false) {
-            el.__vis = false;
-            el.style.visibility = 'hidden';
-            el.style.pointerEvents = 'none';
-          }
-          continue;
-        }
-        if (el.__vis !== true) {
-          el.__vis = true;
-          el.style.visibility = 'visible';
-        }
+        // Slight inward gallery angle toward corridor centerline when distant, flattening at reading plane
+        const distS = Math.abs(st.s - targetFocusS);
+        const wallAngle = (!isMob && st.kind === 'wall')
+          ? ((rightM < 0 ? -0.075 : 0.075) * clamp01((distS - 2.2) / 10.0))
+          : 0;
 
-        const pos = stationWorldXY(st, isMob, rtlSign);
-        let relX = pos.wx - camX;
-        let relY = pos.wy - camY;
-
-        // When user walks past a centered gate or mobile wall station, part smoothly around peripheral shoulder
-        if (st.kind === 'gate' && relZ > 0) {
-          relY -= relZ * 0.18;
-        } else if (isMob && st.kind === 'wall' && relZ > 36) {
-          const side = Math.sign(pos.wx) || rtlSign;
-          relX += side * (relZ - 36) * 0.34;
+        // When user walks past a centered gate or mobile card, step cleanly aside/overhead
+        if (st.kind === 'gate' && targetFocusS > st.s) {
+          upM += (targetFocusS - st.s) * 0.22;
+        } else if (isMob && st.kind === 'wall' && targetFocusS > st.s + 0.4) {
+          const side = Math.sign(rightM) || 1;
+          rightM += side * (targetFocusS - st.s - 0.4) * 0.36;
         }
 
-        // Subtle gallery wall inward angle in the distance, flattening to 0deg in reading zone
-        let wallRy = 0;
-        if (!isMob && st.kind === 'wall') {
-          const distFactor = clamp01((Math.abs(relZ) - 180) / 900);
-          wallRy = (pos.wx < 0 ? 4.8 : -4.8) * distFactor;
-        }
-
-        // Exponential atmospheric #09080c depth fog in the distance (solid occlusion, zero ghosting)
-        const aheadDist = Math.max(0, -relZ);
-        const fog = aheadDist <= 200 ? 0 : Math.min(0.92, 1 - Math.exp(-(aheadDist - 200) * 0.00072));
-
-        // Opacity stays solid 1.0 throughout corridor; fades only at ultra-far horizon & peripheral shoulder pass
-        let op = 1;
-        if (relZ < -3700) {
-          op = clamp01(1 - (-3700 - relZ) / 1200);
-        } else if (relZ > 0) {
-          const fadeStart = st.kind === 'gate' ? 90 : 190;
-          if (relZ > fadeStart) {
-            op = clamp01(1 - (relZ - fadeStart) / Math.max(1, nearLimit - fadeStart));
-          }
-        }
-
-        const isNearFocus = Math.abs(relZ) < 260;
-        const isInteractive = relZ > -380 && relZ < 210;
-        el.classList.toggle('is-z-focus', isNearFocus);
-        el.style.pointerEvents = isInteractive ? 'auto' : 'none';
-        el.style.zIndex = String(Math.max(1, Math.round(6000 + relZ)));
-        el.style.opacity = op.toFixed(3);
-        el.style.setProperty('--fog', fog.toFixed(3));
-        el.style.setProperty('--wx', `${relX.toFixed(1)}px`);
-        el.style.setProperty('--wy', `${relY.toFixed(1)}px`);
-        el.style.setProperty('--wz', `${relZ.toFixed(1)}px`);
-        el.style.setProperty('--wall-ry', `${wallRy.toFixed(2)}deg`);
+        const obj = corridorSpline.worldPointAt(st.s, rightM, upM, wallAngle);
+        projectNodeToCSS(st.el, obj, camPose, cssPersp, {
+          isCard: true,
+          minDistM: st.kind === 'gate' ? 3.8 : 2.3,
+          maxDistM: 56,
+          fadeFarStartM: 42,
+          passFadeStartM: st.kind === 'gate' ? 1.0 : 2.1,
+          halfW: st.kind === 'wall' ? 275 : 430,
+          halfH: st.kind === 'wall' ? 200 : 280
+        });
       }
 
-      // Project Overhead Chapter Portal Gantries (user flies underneath them into each chapter)
+      // Project Overhead Chapter Portal Gantries along their exact wing orientation
       for (let i = 0; i < zGantries.length; i++) {
         const g = zGantries[i];
-        const el = g.el;
-        const relZ = camZ - g.wz;
-        const gantryNearCull = isMob ? 60 : 560;
-        if (relZ < -4400 || relZ > gantryNearCull) {
-          if (el.__vis !== false) {
-            el.__vis = false;
-            el.style.visibility = 'hidden';
-          }
-          continue;
-        }
-        if (el.__vis !== true) {
-          el.__vis = true;
-          el.style.visibility = 'visible';
-        }
-        const relX = -camX * 0.45;
-        const relY = (isMob ? g.wyM : g.wyD) - camY * 0.4;
-        const aheadDist = Math.max(0, -relZ);
-        const fog = aheadDist <= 280 ? 0 : Math.min(0.9, 1 - Math.exp(-(aheadDist - 280) * 0.00075));
-        let op = 1;
-        const gantryFadeStart = isMob ? -260 : 180;
-        if (relZ < -3400) op = clamp01(1 - (-3400 - relZ) / 1000);
-        else if (relZ > gantryFadeStart) op = clamp01(1 - (relZ - gantryFadeStart) / Math.max(1, gantryNearCull - gantryFadeStart));
-
-        el.style.pointerEvents = 'none';
-        el.style.zIndex = String(Math.max(1, Math.round(6050 + relZ)));
-        el.style.opacity = op.toFixed(3);
-        el.style.setProperty('--fog', fog.toFixed(3));
-        el.style.setProperty('--wx', `${relX.toFixed(1)}px`);
-        el.style.setProperty('--wy', `${relY.toFixed(1)}px`);
-        el.style.setProperty('--wz', `${relZ.toFixed(1)}px`);
+        const obj = corridorSpline.worldPointAt(g.s, 0, isMob ? g.upM : g.upD, 0);
+        projectNodeToCSS(g.el, obj, camPose, cssPersp, {
+          isCard: false,
+          minDistM: isMob ? (focalM - 0.6) : 4.2,
+          maxDistM: 52,
+          fadeFarStartM: 38,
+          passFadeStartM: isMob ? -2.8 : 1.8,
+          halfW: isMob ? 220 : 340,
+          halfH: 42
+        });
       }
 
       if (window.__wakeWebGL) window.__wakeWebGL();
 
-      if (Math.abs(targetY - smoothY) > 0.25) {
+      const pDiff = Math.abs(spatialBridge.ptrTargetX - spatialBridge.ptrX) + Math.abs(spatialBridge.ptrTargetY - spatialBridge.ptrY);
+      if (Math.abs(targetY - smoothY) > 0.25 || pDiff > 0.004) {
         rafId = requestAnimationFrame(renderParallaxFrame);
       } else {
         smoothY = targetY;
@@ -4152,19 +4413,18 @@
       document.fonts.ready.then(onLayoutInvalidated);
     }
 
-    // 5. Three.js 8-Chapter Procedural Z-Axis Spatial Corridor
+    // 5. Three.js 8-Wing Winding & Turning 3D Architectural Corridor
     (function bootThreeZCorridor() {
       const webglCanvas = document.getElementById('webglStage');
       if (!webglCanvas) return;
 
-      window.__threeState = { ready: false, camZ: 9.5, camX: 0, activePortal: 0, drawCalls: 0, sleeping: true };
+      window.__threeState = { ready: false, camS: 0, camYawDeg: 0, activePortal: 0, drawCalls: 0, sleeping: true };
 
-      let ptrTargetX = 0, ptrTargetY = 0;
       window.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch' || reduceMotion) return;
-        ptrTargetX = (e.clientX / Math.max(1, layout.vw)) - 0.5;
-        ptrTargetY = (e.clientY / Math.max(1, layout.vh)) - 0.5;
-        if (window.__wakeWebGL) window.__wakeWebGL();
+        spatialBridge.ptrTargetX = (e.clientX / Math.max(1, layout.vw)) - 0.5;
+        spatialBridge.ptrTargetY = (e.clientY / Math.max(1, layout.vh)) - 0.5;
+        kickParallax();
       }, { passive: true });
 
       import('./assets/three.module.min.js').then((THREE) => {
@@ -4187,10 +4447,15 @@
         const COL_SILVER = 0xd5d3dc;
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(COL_BG, 0.017);
+        scene.fog = new THREE.FogExp2(COL_BG, 0.0165);
 
-        const camera = new THREE.PerspectiveCamera(50, (layout.vw || 1280) / (layout.vh || 900), 0.4, 150);
-        camera.position.set(0, 0, 9.5);
+        const camera = new THREE.PerspectiveCamera(48, (layout.vw || 1280) / (layout.vh || 900), 0.35, 145);
+
+        function computeExactCssFov() {
+          const h = Math.max(1, layout.vh);
+          const cssPersp = layout.vw <= 920 ? 880 : 1020;
+          return 2 * Math.atan((h * 0.5) / cssPersp) * (180 / Math.PI);
+        }
 
         function syncRendererSize() {
           const w = Math.max(1, layout.vw);
@@ -4199,12 +4464,26 @@
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
-          camera.fov = w <= 768 ? 55 : 50;
+          camera.fov = computeExactCssFov();
           camera.updateProjectionMatrix();
         }
         syncRendererSize();
 
-        // Procedural soft radial glow sprite for crisp circular Points
+        const basisMat = new THREE.Matrix4();
+        const vR = new THREE.Vector3();
+        const vU = new THREE.Vector3();
+        const vB = new THREE.Vector3();
+
+        function placeOnSpline(obj3d, s, rightM = 0, upM = 0) {
+          const wp = corridorSpline.worldPointAt(s, rightM, upM, 0);
+          obj3d.position.set(wp.x, wp.y, wp.z);
+          vR.set(wp.rx, wp.ry, wp.rz);
+          vU.set(wp.ux, wp.uy, wp.uz);
+          vB.set(wp.bx, wp.by, wp.bz);
+          basisMat.makeBasis(vR, vU, vB);
+          obj3d.quaternion.setFromRotationMatrix(basisMat);
+        }
+
         function makeGlowSprite() {
           const c = document.createElement('canvas');
           c.width = 64; c.height = 64;
@@ -4231,64 +4510,99 @@
           });
         }
 
-        // A. Global Architectural Perspective Rails (z: +12 -> -232)
+        // A. Winding 8-Wing Architectural Perspective Rails + Floor Centerline + Corner Brackets
         const railVerts = [];
-        const rx = 7.4, ry = 4.2;
+        const rx = 7.2, ry = 4.1;
         const corners = [[-rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]];
-        for (const [cx, cy] of corners) {
-          railVerts.push(cx, cy, 12, cx, cy, -232);
-        }
-        for (let z = 6; z >= -228; z -= 6) {
-          for (const [cx, cy] of corners) {
-            const sx = Math.sign(cx), sy = Math.sign(cy);
-            railVerts.push(cx, cy, z, cx - sx * 0.65, cy, z);
-            railVerts.push(cx, cy, z, cx, cy - sy * 0.65, z);
+        const sStart = -4, sEnd = corridorSpline.sMax - 2, sStep = 2.0;
+        let prevCorners = null;
+        let prevFloor = null;
+        for (let s = sStart; s <= sEnd; s += sStep) {
+          const curCorners = corners.map(([cx, cy]) => corridorSpline.worldPointAt(s, cx, cy));
+          const curFloor = corridorSpline.worldPointAt(s, 0, -ry);
+          if (prevCorners) {
+            for (let k = 0; k < 4; k++) {
+              railVerts.push(prevCorners[k].x, prevCorners[k].y, prevCorners[k].z, curCorners[k].x, curCorners[k].y, curCorners[k].z);
+            }
+            // Dashed floor walkway centerline guiding user around every bend
+            if (Math.round(s / sStep) % 2 === 0 && prevFloor) {
+              railVerts.push(prevFloor.x, prevFloor.y, prevFloor.z, curFloor.x, curFloor.y, curFloor.z);
+            }
           }
+          // Cross-sectional L-brackets every 6m
+          if (Math.round((s - sStart) / sStep) % 3 === 0) {
+            for (let k = 0; k < 4; k++) {
+              const [cx, cy] = corners[k];
+              const sx = Math.sign(cx), sy = Math.sign(cy);
+              const pH = corridorSpline.worldPointAt(s, cx - sx * 0.85, cy);
+              const pV = corridorSpline.worldPointAt(s, cx, cy - sy * 0.85);
+              railVerts.push(curCorners[k].x, curCorners[k].y, curCorners[k].z, pH.x, pH.y, pH.z);
+              railVerts.push(curCorners[k].x, curCorners[k].y, curCorners[k].z, pV.x, pV.y, pV.z);
+            }
+          }
+          prevCorners = curCorners;
+          prevFloor = curFloor;
         }
         const railGeo = new THREE.BufferGeometry();
         railGeo.setAttribute('position', new THREE.Float32BufferAttribute(railVerts, 3));
-        scene.add(new THREE.LineSegments(railGeo, lineMat(COL_COBALT, 0.26)));
+        scene.add(new THREE.LineSegments(railGeo, lineMat(COL_COBALT, 0.28)));
 
-        // B. Peripheral Depth Signal Dust (Flame + Cobalt hollow cylinder)
+        // A2. Glowing Java-Flame Turn Guide Chevrons along the Outer Wall of All 7 Bends!
+        const turnVerts = [];
+        corridorSpline.turnZones.forEach((tz) => {
+          // If turning left (dir > 0), outer wall is right (+rx); if turning right (dir < 0), outer wall is left (-rx)
+          const outerX = tz.dir > 0 ? (rx * 0.92) : (-rx * 0.92);
+          const leadDir = -Math.sign(outerX);
+          for (let k = 0; k < 5; k++) {
+            const sMid = tz.s0 + (tz.s1 - tz.s0) * ((k + 0.5) / 5);
+            const tip = corridorSpline.worldPointAt(sMid + 1.1, outerX + leadDir * 0.5, 0);
+            const top = corridorSpline.worldPointAt(sMid - 0.7, outerX, 1.55);
+            const bot = corridorSpline.worldPointAt(sMid - 0.7, outerX, -1.55);
+            turnVerts.push(top.x, top.y, top.z, tip.x, tip.y, tip.z);
+            turnVerts.push(bot.x, bot.y, bot.z, tip.x, tip.y, tip.z);
+          }
+        });
+        const turnGeo = new THREE.BufferGeometry();
+        turnGeo.setAttribute('position', new THREE.Float32BufferAttribute(turnVerts, 3));
+        scene.add(new THREE.LineSegments(turnGeo, lineMat(COL_FLAME, 0.66)));
+
+        // B. Winding Peripheral Depth Signal Dust following the 3D Spine
         function makeDustCloud(count, color, size, opacity, seedOffset) {
           const pos = new Float32Array(count * 3);
+          const spanS = corridorSpline.sMax - 6;
           for (let i = 0; i < count; i++) {
-            const s = (i + seedOffset) * 1.6180339;
-            const ang = (s * 7.13) % (Math.PI * 2);
-            const rad = 2.4 + ((s * 3.71) % 9.5);
-            pos[i * 3] = Math.cos(ang) * rad;
-            pos[i * 3 + 1] = Math.sin(ang) * rad * 0.68;
-            pos[i * 3 + 2] = 14 - ((i / count) * 246);
+            const seed = (i + seedOffset) * 1.6180339;
+            const ang = (seed * 7.13) % (Math.PI * 2);
+            const rad = 2.6 + ((seed * 3.71) % 8.8);
+            const s = -2 + (i / count) * spanS;
+            const wp = corridorSpline.worldPointAt(s, Math.cos(ang) * rad, Math.sin(ang) * rad * 0.65);
+            pos[i * 3] = wp.x;
+            pos[i * 3 + 1] = wp.y;
+            pos[i * 3 + 2] = wp.z;
           }
           const geo = new THREE.BufferGeometry();
           geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          const mat = new THREE.PointsMaterial({
-            color,
-            size,
-            map: glowMap,
-            transparent: true,
-            opacity,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false
-          });
-          return new THREE.Points(geo, mat);
+          return new THREE.Points(geo, new THREE.PointsMaterial({
+            color, size, map: glowMap, transparent: true, opacity,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          }));
         }
         const isMob = layout.vw <= 920;
-        scene.add(makeDustCloud(isMob ? 120 : 220, COL_COBALT, 0.24, 0.62, 3));
-        scene.add(makeDustCloud(isMob ? 90 : 160, COL_FLAME, 0.28, 0.72, 19));
+        scene.add(makeDustCloud(isMob ? 150 : 280, COL_COBALT, 0.25, 0.62, 3));
+        scene.add(makeDustCloud(isMob ? 110 : 210, COL_FLAME, 0.29, 0.74, 19));
 
-        // C. Chapter 00 (z = 0): Hero Geodesic Core & Dual Orbital Telemetry Rings
+        const stS = (idx, fallback) => (corridorSpline.stationS[idx] ? corridorSpline.stationS[idx].s : fallback);
+
+        // C. Chapter 00: Hero Geodesic Core & Dual Orbital Rings
         const heroGroup = new THREE.Group();
-        heroGroup.position.set(0, 0.15, 0);
+        placeOnSpline(heroGroup, stS(0, 13.0) + 1.5, 0, 0.1);
         const icoGeo = new THREE.IcosahedronGeometry(2.95, 1);
-        const icoEdges = new THREE.EdgesGeometry(icoGeo);
-        const heroOuterShell = new THREE.LineSegments(icoEdges, lineMat(COL_COBALT, 0.52));
+        const heroOuterShell = new THREE.LineSegments(new THREE.EdgesGeometry(icoGeo), lineMat(COL_COBALT, 0.52));
         const heroOuterNodes = new THREE.Points(icoGeo, new THREE.PointsMaterial({
           color: COL_FLAME, size: 0.26, map: glowMap, transparent: true, opacity: 0.92,
           blending: THREE.AdditiveBlending, depthWrite: false
         }));
-        const octEdges = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.38, 0));
-        const heroInnerCore = new THREE.LineSegments(octEdges, lineMat(COL_FLAME, 0.72));
+        const heroInnerCore = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.38, 0)), lineMat(COL_FLAME, 0.72));
 
         function makeCircleLoop(radius, segs, color, opacity) {
           const pts = [];
@@ -4307,7 +4621,7 @@
         heroGroup.add(heroOuterShell, heroOuterNodes, heroInnerCore, orbitFlame, orbitCobalt);
         scene.add(heroGroup);
 
-        // D. Chapter 01 (z = -23 .. -35): Core Abilities Tri-Strata Monoliths
+        // D. Chapter 01 (NE Ascending Wing): Core Abilities Tri-Strata Monoliths
         function makeChamferFrame(w, h, chamfer) {
           const hw = w * 0.5, hh = h * 0.5, c = chamfer;
           const pts = [
@@ -4319,31 +4633,32 @@
           return g;
         }
         const strataSpecs = [
-          { x: -3.5, y: 0.7, z: -23, col: COL_FLAME, op: 0.34, rz: 0.08 },
-          { x: 3.6, y: -0.6, z: -29, col: COL_COBALT, op: 0.36, rz: -0.08 },
-          { x: -3.1, y: -0.8, z: -35, col: COL_SILVER, op: 0.24, rz: 0.05 }
+          { s: stS(1, 40.4) + 1.2, rx: -3.2, uy: 0.5, col: COL_FLAME, op: 0.42 },
+          { s: stS(2, 49.4) + 1.2, rx: 3.3, uy: -0.4, col: COL_COBALT, op: 0.44 },
+          { s: stS(3, 58.4) + 1.2, rx: -3.0, uy: 0.3, col: COL_SILVER, op: 0.32 }
         ];
-        const strataMeshes = strataSpecs.map((s) => {
-          const m = new THREE.LineLoop(makeChamferFrame(3.8, 2.5, 0.42), lineMat(s.col, s.op));
-          m.position.set(s.x, s.y, s.z);
-          m.rotation.z = s.rz;
+        const strataMeshes = strataSpecs.map((sp) => {
+          const m = new THREE.LineLoop(makeChamferFrame(4.4, 2.9, 0.48), lineMat(sp.col, sp.op));
+          placeOnSpline(m, sp.s, sp.rx, sp.uy);
           scene.add(m);
           return m;
         });
 
-        // E. Chapter 02 (z = -56): Ethos Harmonic Sine-Wave Ribbon
-        const waveCols = 24, waveRows = 12;
+        // E. Chapter 02 (NW Gallery Wing): Ethos Harmonic Sine-Wave Floor Ribbon
+        const waveCols = 22, waveRows = 16;
         const wavePos = new Float32Array(waveCols * waveRows * 3);
         const waveIdx = [];
+        const sEthStart = stS(4, 87.0) - 4, sEthEnd = stS(7, 114.0) + 4;
         for (let r = 0; r < waveRows; r++) {
+          const sRow = sEthStart + (r / (waveRows - 1)) * (sEthEnd - sEthStart);
           for (let c = 0; c < waveCols; c++) {
             const idx = r * waveCols + c;
-            const x = (c / (waveCols - 1) - 0.5) * 15;
-            const z = -47 - (r / (waveRows - 1)) * 20;
-            const y = -2.45 + Math.sin(x * 0.55) * 0.48 + Math.cos(z * 0.45) * 0.36;
-            wavePos[idx * 3] = x;
-            wavePos[idx * 3 + 1] = y;
-            wavePos[idx * 3 + 2] = z;
+            const lx = (c / (waveCols - 1) - 0.5) * 14.5;
+            const ly = -2.6 + Math.sin(lx * 0.55) * 0.46 + Math.cos(r * 0.55) * 0.34;
+            const wp = corridorSpline.worldPointAt(sRow, lx, ly);
+            wavePos[idx * 3] = wp.x;
+            wavePos[idx * 3 + 1] = wp.y;
+            wavePos[idx * 3 + 2] = wp.z;
             if (c < waveCols - 1) waveIdx.push(idx, idx + 1);
             if (r < waveRows - 1) waveIdx.push(idx, idx + waveCols);
           }
@@ -4351,13 +4666,13 @@
         const waveGeo = new THREE.BufferGeometry();
         waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
         waveGeo.setIndex(waveIdx);
-        scene.add(new THREE.LineSegments(waveGeo, lineMat(COL_COBALT, 0.22)));
+        scene.add(new THREE.LineSegments(waveGeo, lineMat(COL_COBALT, 0.26)));
         scene.add(new THREE.Points(waveGeo, new THREE.PointsMaterial({
-          color: COL_FLAME, size: 0.16, map: glowMap, transparent: true, opacity: 0.52,
+          color: COL_FLAME, size: 0.17, map: glowMap, transparent: true, opacity: 0.56,
           blending: THREE.AdditiveBlending, depthWrite: false
         })));
 
-        // F. Chapter 03 (z = -82, -90, -98, -106, -114): Five Sequential Career Era Portals
+        // F. Chapter 03 (Panoramic Curving Rotunda): Five Sequential Career Era Portals
         function makePortalGeometry(w, h) {
           const verts = [];
           const pushOct = (pw, ph, ch) => {
@@ -4381,43 +4696,46 @@
           g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
           return g;
         }
-        const sharedPortalGeo = makePortalGeometry(8.6, 5.2);
+        const sharedPortalGeo = makePortalGeometry(9.2, 5.4);
         const eraPortals = [0, 1, 2, 3, 4].map((i) => {
-          const mat = lineMat(i === 0 ? COL_FLAME : COL_COBALT, i === 0 ? 0.78 : 0.28);
+          const mat = lineMat(i === 0 ? COL_FLAME : COL_COBALT, i === 0 ? 0.82 : 0.34);
           const mesh = new THREE.LineSegments(sharedPortalGeo, mat);
-          mesh.position.set(0, 0, -82 - i * 8);
+          placeOnSpline(mesh, stS(8 + i, 142.6 + i * 9.2) + 0.6, 0, 0);
           scene.add(mesh);
           return { mesh, mat };
         });
 
-        // G. Chapter 04 (z = -145): Lateral Schematic Truss Bays
+        // G. Chapter 04 (Elevated Truss Skyway): Lateral Architectural Trusses curving along Wing 04
         const trussVerts = [];
-        [-5.2, 0, 5.2].forEach((bx) => {
-          const w = 2.1, h = 1.9, z0 = -140, z1 = -150;
-          const pts0 = [[-w, -h], [w, -h], [w, h], [-w, h]];
-          for (let i = 0; i < 4; i++) {
-            const a = pts0[i], b = pts0[(i + 1) % 4];
-            trussVerts.push(bx + a[0], a[1], z0, bx + b[0], b[1], z0);
-            trussVerts.push(bx + a[0], a[1], z1, bx + b[0], b[1], z1);
-            trussVerts.push(bx + a[0], a[1], z0, bx + a[0], a[1], z1);
-            trussVerts.push(bx + a[0], a[1], z0, bx + b[0], b[1], z1);
+        const sCase0 = stS(13, 207.6) - 2, sCase1 = stS(15, 226.4) + 3;
+        [-5.2, 5.2].forEach((bx) => {
+          const w = 1.6, h = 2.1;
+          const box = [[-w, -h], [w, -h], [w, h], [-w, h]];
+          for (let s = sCase0; s < sCase1; s += 4.5) {
+            const p0 = box.map(([ox, oy]) => corridorSpline.worldPointAt(s, bx + ox, oy));
+            const p1 = box.map(([ox, oy]) => corridorSpline.worldPointAt(s + 4.5, bx + ox, oy));
+            for (let i = 0; i < 4; i++) {
+              const ni = (i + 1) % 4;
+              trussVerts.push(p0[i].x, p0[i].y, p0[i].z, p0[ni].x, p0[ni].y, p0[ni].z);
+              trussVerts.push(p0[i].x, p0[i].y, p0[i].z, p1[i].x, p1[i].y, p1[i].z);
+              trussVerts.push(p0[i].x, p0[i].y, p0[i].z, p1[ni].x, p1[ni].y, p1[ni].z);
+            }
           }
         });
         const trussGeo = new THREE.BufferGeometry();
         trussGeo.setAttribute('position', new THREE.Float32BufferAttribute(trussVerts, 3));
-        scene.add(new THREE.LineSegments(trussGeo, lineMat(COL_COBALT, 0.28)));
+        scene.add(new THREE.LineSegments(trussGeo, lineMat(COL_COBALT, 0.32)));
 
-        // H. Chapter 05 (z = -173): Expanding Mentorship Constellation Crown
+        // H. Chapter 05: Expanding Mentorship Constellation Crown
         const constGroup = new THREE.Group();
-        constGroup.position.set(0, 0, -173);
-        const cCount = 40;
-        const cNodes = [];
-        const cNodeFlat = [];
-        const cEdges = [];
+        placeOnSpline(constGroup, (stS(16, 255.0) + stS(17, 264.2)) * 0.5, 0, 0);
+        const constInner = new THREE.Group();
+        const cCount = 42;
+        const cNodes = [], cNodeFlat = [], cEdges = [];
         for (let i = 0; i < cCount; i++) {
           const phi = Math.acos(1 - 2 * (i + 0.5) / cCount);
           const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-          const r = 3.35;
+          const r = 3.8;
           const x = r * Math.sin(phi) * Math.cos(theta);
           const y = r * Math.sin(phi) * Math.sin(theta) * 0.78;
           const z = r * Math.cos(phi);
@@ -4426,8 +4744,7 @@
         }
         for (let i = 0; i < cCount; i++) {
           for (let j = i + 1; j < cCount; j++) {
-            const d = Math.hypot(cNodes[i][0] - cNodes[j][0], cNodes[i][1] - cNodes[j][1], cNodes[i][2] - cNodes[j][2]);
-            if (d < 2.05) {
+            if (Math.hypot(cNodes[i][0] - cNodes[j][0], cNodes[i][1] - cNodes[j][1], cNodes[i][2] - cNodes[j][2]) < 2.35) {
               cEdges.push(cNodes[i][0], cNodes[i][1], cNodes[i][2], cNodes[j][0], cNodes[j][1], cNodes[j][2]);
             }
           }
@@ -4436,40 +4753,46 @@
         cEdgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(cEdges, 3));
         const cNodeGeo = new THREE.BufferGeometry();
         cNodeGeo.setAttribute('position', new THREE.Float32BufferAttribute(cNodeFlat, 3));
-        constGroup.add(new THREE.LineSegments(cEdgeGeo, lineMat(COL_COBALT, 0.3)));
-        constGroup.add(new THREE.Points(cNodeGeo, new THREE.PointsMaterial({
-          color: COL_FLAME, size: 0.24, map: glowMap, transparent: true, opacity: 0.85,
+        constInner.add(new THREE.LineSegments(cEdgeGeo, lineMat(COL_COBALT, 0.34)));
+        constInner.add(new THREE.Points(cNodeGeo, new THREE.PointsMaterial({
+          color: COL_FLAME, size: 0.25, map: glowMap, transparent: true, opacity: 0.88,
           blending: THREE.AdditiveBlending, depthWrite: false
         })));
+        constGroup.add(constInner);
         scene.add(constGroup);
 
-        // I. Chapter 06 (z = -186 .. -202): Playbook 4-Beacon Axial Spine
+        // I. Chapter 06: Playbook 4-Beacon Axial Spine
+        const p0 = corridorSpline.worldPointAt(stS(18, 292.4) - 3, 0, 0);
+        const p1 = corridorSpline.worldPointAt(stS(21, 319.4) + 4, 0, 0);
         const spineGeo = new THREE.BufferGeometry();
-        spineGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -184, 0, 0, -205], 3));
-        scene.add(new THREE.LineSegments(spineGeo, lineMat(COL_COBALT, 0.34)));
-        const beaconDiamondGeo = makeChamferFrame(3.2, 3.2, 1.1);
+        spineGeo.setAttribute('position', new THREE.Float32BufferAttribute([p0.x, p0.y, p0.z, p1.x, p1.y, p1.z], 3));
+        scene.add(new THREE.LineSegments(spineGeo, lineMat(COL_COBALT, 0.36)));
+        const beaconDiamondGeo = makeChamferFrame(4.2, 4.2, 1.35);
         const stepBeacons = [0, 1, 2, 3].map((i) => {
-          const mat = lineMat(COL_COBALT, 0.28);
+          const mat = lineMat(COL_COBALT, 0.32);
+          const group = new THREE.Group();
+          placeOnSpline(group, stS(18 + i, 292.4 + i * 9.0) + 0.8, 0, 0);
           const mesh = new THREE.LineLoop(beaconDiamondGeo, mat);
-          mesh.position.set(0, 0, -187 - i * 4.8);
           mesh.rotation.z = Math.PI * 0.25;
-          scene.add(mesh);
+          group.add(mesh);
+          scene.add(group);
           return { mesh, mat };
         });
 
-        // J. Chapter 07 (z = -221): Contact Horizon Convergence Halo
+        // J. Chapter 07: Contact Horizon Convergence Halo
         const horizonGroup = new THREE.Group();
-        horizonGroup.position.set(0, 0, -221);
-        horizonGroup.add(makeCircleLoop(4.6, 88, COL_FLAME, 0.56));
-        horizonGroup.add(makeCircleLoop(5.5, 88, COL_COBALT, 0.34));
+        placeOnSpline(horizonGroup, stS(22, 347.4) + 4.5, 0, 0);
+        const horizonInner = new THREE.Group();
+        horizonInner.add(makeCircleLoop(4.9, 88, COL_FLAME, 0.62));
+        horizonInner.add(makeCircleLoop(5.9, 88, COL_COBALT, 0.38));
+        horizonGroup.add(horizonInner);
         scene.add(horizonGroup);
 
-        // Camera Rig & Demand-Driven Render Loop
+        // 1:1 Synchronized Camera Rig & Demand-Driven Render Loop
         const colFlameObj = new THREE.Color(COL_FLAME);
         const colCobaltObj = new THREE.Color(COL_COBALT);
-        let curCamZ = computeChapterCameraZ(window.scrollY);
-        let curCamX = 0, curCamY = 0, curRoll = 0, curFov = camera.fov;
-        let ptrX = 0, ptrY = 0;
+        let lastRenderedS = -999;
+        let lastRenderedYaw = -999;
         let webglRaf = null;
         let contextLost = false;
         let clockT = 0;
@@ -4492,45 +4815,17 @@
           }
 
           clockT += 0.014;
-          const targetZ = computeChapterCameraZ(smoothY);
-          const isNarrow = layout.vw <= 768;
-          const rtlMul = layout.isRtl ? -1 : 1;
+          const cp = spatialBridge.camPose;
 
-          // First-Person Lateral Camera Lockstep across DOM Corridor & Three.js World
-          const corridorWalkX = (spatialBridge.camX / 120) * (isNarrow ? 0.95 : 1.75);
-          const corridorWalkY = -(spatialBridge.camY / 80) * (isNarrow ? 0.45 : 0.75);
-          const inCasesBand = targetZ <= -124 && targetZ >= -160;
-          const lateralBase = corridorWalkX + (inCasesBand ? ((spatialBridge.casesCp - 0.5) * (isNarrow ? 1.8 : 3.2) * rtlMul) : 0);
-          const rollTarget = -(corridorWalkX * 0.012) + (inCasesBand ? (-(spatialBridge.casesCp - 0.5) * 0.028 * rtlMul) : 0);
-
-          ptrX += (ptrTargetX - ptrX) * 0.08;
-          ptrY += (ptrTargetY - ptrY) * 0.08;
-
-          const targetX = lateralBase + ptrX * (isNarrow ? 0.45 : 1.15);
-          const targetY = corridorWalkY - ptrY * (isNarrow ? 0.35 : 0.78);
-
-          curCamZ += (targetZ - curCamZ) * 0.14;
-          curCamX += (targetX - curCamX) * 0.12;
-          curCamY += (targetY - curCamY) * 0.12;
-          curRoll += (rollTarget - curRoll) * 0.12;
-
-          // Velocity FOV micro-warp
-          const baseFov = isNarrow ? 55 : 50;
-          const warpFov = baseFov + Math.min(4.6, Math.abs(spatialBridge.velocity) * 0.018);
-          curFov += (warpFov - curFov) * 0.15;
-          if (Math.abs(camera.fov - curFov) > 0.02) {
-            camera.fov = curFov;
-            camera.updateProjectionMatrix();
-          }
-
-          camera.position.set(curCamX, curCamY, curCamZ);
-          camera.lookAt(curCamX * 0.65, curCamY * 0.55, curCamZ - 16);
-          camera.rotation.z += curRoll;
+          // Lock Three.js camera pose 100% identically to CSS3D camera pose (zero phase lag during 90° turns!)
+          camera.position.set(cp.x, cp.y, cp.z);
+          vR.set(cp.rx, cp.ry, cp.rz);
+          vU.set(cp.ux, cp.uy, cp.uz);
+          vB.set(cp.bx, cp.by, cp.bz);
+          basisMat.makeBasis(vR, vU, vB);
+          camera.quaternion.setFromRotationMatrix(basisMat);
 
           // Animate Chapter 00 Geodesic Core
-          const heroOffsetMul = isNarrow ? 0 : (2.15 * rtlMul);
-          const heroCenterBlend = clamp01((9.5 - curCamZ) / 11);
-          heroGroup.position.x = heroOffsetMul * (1 - heroCenterBlend);
           heroOuterShell.rotation.y = clockT * 0.24;
           heroOuterShell.rotation.x = clockT * 0.12;
           heroOuterNodes.rotation.copy(heroOuterShell.rotation);
@@ -4539,58 +4834,48 @@
           orbitFlame.rotation.z = clockT * 0.32;
           orbitCobalt.rotation.z = -clockT * 0.22;
 
-          // Animate Chapter 01 Tri-Strata subtle drift
-          for (let i = 0; i < strataMeshes.length; i++) {
-            strataMeshes[i].rotation.z = strataSpecs[i].rz + Math.sin(clockT * 0.7 + i) * 0.035;
-          }
-
           // Dynamic Era Ignition on Chapter 03 Portals
           for (let i = 0; i < eraPortals.length; i++) {
             const pItem = eraPortals[i];
             const isAct = i === activeSectorIdx;
             const isPast = i < activeSectorIdx;
             pItem.mat.color.copy(isAct ? colFlameObj : colCobaltObj);
-            const targetOp = isAct ? 0.94 : (isPast ? 0.2 : 0.42);
-            pItem.mat.opacity += (targetOp - pItem.mat.opacity) * 0.18;
+            const targetOp = isAct ? 0.94 : (isPast ? 0.22 : 0.44);
+            pItem.mat.opacity += (targetOp - pItem.mat.opacity) * 0.2;
             const sc = isAct ? 1.05 : 0.985;
-            pItem.mesh.scale.setScalar(pItem.mesh.scale.x + (sc - pItem.mesh.scale.x) * 0.16);
+            pItem.mesh.scale.setScalar(pItem.mesh.scale.x + (sc - pItem.mesh.scale.x) * 0.18);
           }
 
-          // Chapter 05 Mentorship Constellation radial expansion
-          const cScale = 0.72 + spatialBridge.contribMp * 0.48;
-          constGroup.scale.setScalar(cScale);
-          constGroup.rotation.y = clockT * 0.16 + spatialBridge.contribMp * 0.65;
+          // Chapter 05 Mentorship Constellation expansion
+          const cScale = 0.76 + spatialBridge.contribMp * 0.44;
+          constInner.scale.setScalar(cScale);
+          constInner.rotation.y = clockT * 0.16 + spatialBridge.contribMp * 0.65;
 
           // Chapter 06 Playbook Beacons ignition
           for (let i = 0; i < stepBeacons.length; i++) {
             const lit = stepLitState[i];
             stepBeacons[i].mat.color.copy(lit ? colFlameObj : colCobaltObj);
-            stepBeacons[i].mat.opacity = lit ? 0.76 : 0.22;
+            stepBeacons[i].mat.opacity = lit ? 0.78 : 0.24;
             stepBeacons[i].mesh.rotation.z = Math.PI * 0.25 + (lit ? clockT * 0.18 * (i % 2 ? -1 : 1) : 0);
           }
 
           // Chapter 07 Horizon subtle pulse
-          horizonGroup.rotation.z = clockT * 0.1;
+          horizonInner.rotation.z = clockT * 0.1;
 
           renderer.render(scene, camera);
 
           window.__threeState.ready = true;
-          window.__threeState.camZ = Number(curCamZ.toFixed(2));
-          window.__threeState.camX = Number(curCamX.toFixed(2));
+          window.__threeState.camS = Number(spatialBridge.camS.toFixed(2));
+          window.__threeState.camYawDeg = Number((cp.yaw / DEG2RAD).toFixed(1));
           window.__threeState.activePortal = activeSectorIdx;
           window.__threeState.drawCalls = renderer.info.render.calls;
 
-          const onHero = window.scrollY < layout.vh * 0.85;
-          const zDiff = Math.abs(targetZ - curCamZ);
-          const xDiff = Math.abs(targetX - curCamX);
-          const pDiff = Math.abs(ptrTargetX - ptrX) + Math.abs(ptrTargetY - ptrY);
-          const moving = zDiff > 0.03 || xDiff > 0.01 || pDiff > 0.008 || Math.abs(spatialBridge.velocity) > 0.3;
-
-          if (!moving) {
-            curCamZ = targetZ;
-            curCamX = targetX;
-            curCamY = targetY;
-          }
+          const onHero = window.scrollY < layout.vh * 0.6;
+          const sDiff = Math.abs(spatialBridge.camS - lastRenderedS);
+          const yawDiff = Math.abs(cp.yaw - lastRenderedYaw);
+          lastRenderedS = spatialBridge.camS;
+          lastRenderedYaw = cp.yaw;
+          const moving = sDiff > 0.002 || yawDiff > 0.0004 || Math.abs(spatialBridge.velocity) > 0.3 || rafId !== null;
 
           if (onHero || moving) {
             window.__threeState.sleeping = false;
