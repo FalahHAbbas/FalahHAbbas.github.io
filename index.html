@@ -667,7 +667,56 @@
     }
     [dir="rtl"] .impact-list li::before { content: "←"; }
 
-    /* 04: Contributions & Mentorship */
+    /* 04 & 06: Case Notes & Engagement Playbook */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      will-change: transform;
+    }
+    .case-step {
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+    }
+    .case-lbl {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.25rem;
+    }
+    .case-lbl.outcome { color: var(--emerald); }
+    .case-text {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .engage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .engage-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .engage-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(248, 152, 32, 0.35);
+      margin-bottom: 0.25rem;
+    }
+
+    /* 05: Contributions & Mentorship */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -908,8 +957,8 @@
     }
 
     @media (max-width: 920px) {
-      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-2, .voice-layout, .contact-card { grid-template-columns: 1fr; }
+      .hero-metrics, .engage-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .cases-grid, .voice-layout, .contact-card { grid-template-columns: 1fr; }
       .sector-track { height: auto; }
       .sector-sticky-stage { position: relative; top: 0; height: auto; max-height: none; grid-template-columns: 1fr; }
       .sector-tabs { flex-direction: row; overflow-x: auto; padding-bottom: 0.35rem; }
@@ -920,7 +969,7 @@
       .nav-links { display: none; }
     }
     @media (max-width: 520px) {
-      .hero-metrics { grid-template-columns: 1fr 1fr; }
+      .hero-metrics, .engage-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -949,7 +998,9 @@
         <a href="#abilities" class="nav-link" data-i18n="navAbilities">Abilities</a>
         <a href="#ethos" class="nav-link" data-i18n="navEthos">Ethos</a>
         <a href="#achievements" class="nav-link" data-i18n="navAchievements">Achievements</a>
-        <a href="#contributions" class="nav-link" data-i18n="navContrib">Contributions</a>
+        <a href="#cases" class="nav-link" data-i18n="navCases">Case Notes</a>
+        <a href="#contributions" class="nav-link" data-i18n="navContrib">Mentorship</a>
+        <a href="#engage" class="nav-link" data-i18n="navEngage">Playbook</a>
         <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
       </nav>
 
@@ -968,8 +1019,10 @@
       <button type="button" class="ch-dot" data-jump="abilities"><span class="ch-num">01</span><span class="ch-lbl" data-i18n="navAbilities">Abilities</span></button>
       <button type="button" class="ch-dot" data-jump="ethos"><span class="ch-num">02</span><span class="ch-lbl" data-i18n="navEthos">Ethos</span></button>
       <button type="button" class="ch-dot" data-jump="achievements"><span class="ch-num">03</span><span class="ch-lbl" data-i18n="navAchievements">Achievements</span></button>
-      <button type="button" class="ch-dot" data-jump="contributions"><span class="ch-num">04</span><span class="ch-lbl" data-i18n="navContrib">Contributions</span></button>
-      <button type="button" class="ch-dot" data-jump="contact"><span class="ch-num">05</span><span class="ch-lbl" data-i18n="navContact">Contact</span></button>
+      <button type="button" class="ch-dot" data-jump="cases"><span class="ch-num">04</span><span class="ch-lbl" data-i18n="navCases">Case Notes</span></button>
+      <button type="button" class="ch-dot" data-jump="contributions"><span class="ch-num">05</span><span class="ch-lbl" data-i18n="navContrib">Mentorship</span></button>
+      <button type="button" class="ch-dot" data-jump="engage"><span class="ch-num">06</span><span class="ch-lbl" data-i18n="navEngage">Playbook</span></button>
+      <button type="button" class="ch-dot" data-jump="contact"><span class="ch-num">07</span><span class="ch-lbl" data-i18n="navContact">Contact</span></button>
     </nav>
 
     <!-- 1. Identity & Voice -->
@@ -1123,11 +1176,75 @@
       </div>
     </section>
 
-    <!-- 5. Contributions, Mentorship & Roots -->
+    <!-- 5. Architectural Case Notes -->
+    <section id="cases" class="section reveal">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="csKicker">04 // ARCHITECTURAL CASE NOTES</div>
+          <h2 class="section-title" data-i18n="csTitle">Decisions Under Real Constraints</h2>
+          <p class="section-sub" data-i18n="csSub">How complex operational problems were framed, simplified, and shipped into dependable production.</p>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        <article class="card case-card">
+          <div class="card-index mono">CASE 01 · HIGH-ASSURANCE</div>
+          <h3 data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</h3>
+          <div class="case-step">
+            <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
+            <p class="case-text" data-i18n="cs1Ch">Manual, inconsistent screening and record verification operating across national-scale institutions.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-lbl mono" data-i18n="lblApproach">Approach</span>
+            <p class="case-text" data-i18n="cs1Ap">Designed explicit, rule-driven scoring and validation workflows backed by auditable state transitions.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-lbl outcome mono" data-i18n="lblOutcome">Outcome</span>
+            <p class="case-text" data-i18n="cs1Out">Faster, traceable institutional decisions with strict data integrity at population scale.</p>
+          </div>
+        </article>
+
+        <article class="card case-card">
+          <div class="card-index mono">CASE 02 · MULTI-SQUAD SYNC</div>
+          <h3 data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</h3>
+          <div class="case-step">
+            <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
+            <p class="case-text" data-i18n="cs2Ch">Parallel mobile, desktop, and outsourced teams building interconnected services on tight deadlines.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-lbl mono" data-i18n="lblApproach">Approach</span>
+            <p class="case-text" data-i18n="cs2Ap">Established shared API contracts, clear domain boundaries, and hands-on code review governance.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-lbl outcome mono" data-i18n="lblOutcome">Outcome</span>
+            <p class="case-text" data-i18n="cs2Out">Cohesive releases across consumer apps, operator consoles, and field terminals.</p>
+          </div>
+        </article>
+
+        <article class="card case-card">
+          <div class="card-index mono">CASE 03 · LIVE OPERATIONS</div>
+          <h3 data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</h3>
+          <div class="case-step">
+            <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
+            <p class="case-text" data-i18n="cs3Ch">High-concurrency ticket drops paired with unpredictable connectivity at physical venue doors.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-lbl mono" data-i18n="lblApproach">Approach</span>
+            <p class="case-text" data-i18n="cs3Ap">Locked inventory holds with timed expiry alongside local cryptographic verification and background sync.</p>
+          </div>
+          <div class="case-step">
+            <span class="case-lbl outcome mono" data-i18n="lblOutcome">Outcome</span>
+            <p class="case-text" data-i18n="cs3Out">Eliminated double-selling and kept live entry moving smoothly even when networks drop.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Contributions, Mentorship & Roots -->
     <section id="contributions" class="section reveal">
       <div class="section-head">
         <div>
-          <div class="kicker mono" data-i18n="cnKicker">04 // CONTRIBUTIONS &amp; MENTORSHIP</div>
+          <div class="kicker mono" data-i18n="cnKicker">05 // CONTRIBUTIONS &amp; MENTORSHIP</div>
           <h2 class="section-title" data-i18n="cnTitle">Leaving Teams Stronger Than I Found Them</h2>
         </div>
       </div>
@@ -1155,11 +1272,45 @@
       </div>
     </section>
 
-    <!-- 6. Direct Contact & Verified Channels -->
+    <!-- 7. Working With Me / Engagement Playbook -->
+    <section id="engage" class="section reveal">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="egKicker">06 // ENGAGEMENT PLAYBOOK</div>
+          <h2 class="section-title" data-i18n="egTitle">How I Step In &amp; Deliver</h2>
+          <p class="section-sub" data-i18n="egSub">Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.</p>
+        </div>
+      </div>
+
+      <div class="engage-grid">
+        <article class="card engage-card">
+          <div class="engage-num mono">01</div>
+          <h3 data-i18n="eg1Title">Architecture Audit</h3>
+          <p data-i18n="eg1Body">Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.</p>
+        </article>
+        <article class="card engage-card">
+          <div class="engage-num mono">02</div>
+          <h3 data-i18n="eg2Title">Core System Build</h3>
+          <p data-i18n="eg2Body">Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.</p>
+        </article>
+        <article class="card engage-card">
+          <div class="engage-num mono">03</div>
+          <h3 data-i18n="eg3Title">Team Enablement</h3>
+          <p data-i18n="eg3Body">Guide in-house or external developers through reviews, pairing, and clear engineering standards.</p>
+        </article>
+        <article class="card engage-card">
+          <div class="engage-num mono">04</div>
+          <h3 data-i18n="eg4Title">Production Stewardship</h3>
+          <p data-i18n="eg4Body">Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Direct Contact & Verified Channels -->
     <section id="contact" class="section reveal">
       <div class="contact-card">
         <div>
-          <div class="kicker mono" data-i18n="ctKicker">05 // DIRECT CONTACT</div>
+          <div class="kicker mono" data-i18n="ctKicker">07 // DIRECT CONTACT</div>
           <h2 class="section-title" data-i18n="ctTitle">Let's talk architecture, leadership, or product delivery.</h2>
           <p style="color: var(--text-soft); margin-top: 0.65rem;" data-i18n="ctSub">
             Available for Senior / Principal Engineering leadership, technical advisory, and high-impact system architecture.
@@ -1358,7 +1509,9 @@
         navAbilities: 'Abilities',
         navEthos: 'Ethos',
         navAchievements: 'Achievements',
-        navContrib: 'Contributions',
+        navCases: 'Case Notes',
+        navContrib: 'Mentorship',
+        navEngage: 'Playbook',
         navContact: 'Contact',
         heroBadge: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD',
         heroLoc: 'BAGHDAD, IRAQ · 10+ YEARS',
@@ -1391,8 +1544,38 @@
         acKicker: '03 // TRACK RECORD & IMPACT',
         acTitle: 'Achievements Across Five Sectors',
         acSub: 'A decade of progressive responsibility — from early mobile and backend craftsmanship to leading multi-team enterprise architecture.',
-        cnKicker: '04 // CONTRIBUTIONS & MENTORSHIP',
+        cnKicker: '05 // CONTRIBUTIONS & MENTORSHIP',
         cnTitle: 'Leaving Teams Stronger Than I Found Them',
+        csKicker: '04 // ARCHITECTURAL CASE NOTES',
+        csTitle: 'Decisions Under Real Constraints',
+        csSub: 'How complex operational problems were framed, simplified, and shipped into dependable production.',
+        lblChallenge: 'Challenge',
+        lblApproach: 'Approach',
+        lblOutcome: 'Outcome',
+        cs1Title: 'Deterministic Financial & Civil Pipelines',
+        cs1Ch: 'Manual, inconsistent screening and record verification operating across national-scale institutions.',
+        cs1Ap: 'Designed explicit, rule-driven scoring and validation workflows backed by auditable state transitions.',
+        cs1Out: 'Faster, traceable institutional decisions with strict data integrity at population scale.',
+        cs2Title: 'Aligning Distributed Mobility & POS Tracks',
+        cs2Ch: 'Parallel mobile, desktop, and outsourced teams building interconnected services on tight deadlines.',
+        cs2Ap: 'Established shared API contracts, clear domain boundaries, and hands-on code review governance.',
+        cs2Out: 'Cohesive releases across consumer apps, operator consoles, and field terminals.',
+        cs3Title: 'Zero-Oversell Commerce & Offline Entry',
+        cs3Ch: 'High-concurrency ticket drops paired with unpredictable connectivity at physical venue doors.',
+        cs3Ap: 'Locked inventory holds with timed expiry alongside local cryptographic verification and background sync.',
+        cs3Out: 'Eliminated double-selling and kept live entry moving smoothly even when networks drop.',
+        egKicker: '06 // ENGAGEMENT PLAYBOOK',
+        egTitle: 'How I Step In & Deliver',
+        egSub: 'Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.',
+        eg1Title: 'Architecture Audit',
+        eg1Body: 'Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.',
+        eg2Title: 'Core System Build',
+        eg2Body: 'Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.',
+        eg3Title: 'Team Enablement',
+        eg3Body: 'Guide in-house or external developers through reviews, pairing, and clear engineering standards.',
+        eg4Title: 'Production Stewardship',
+        eg4Body: 'Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.',
+        ctKicker: '07 // DIRECT CONTACT',
         c1Title: 'Hiring, Onboarding & Mentoring Engineers',
         c1Body: 'Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.',
         c2Title: 'Shared Foundations & Open Community',
@@ -1400,7 +1583,7 @@
         eduDeg: 'B.Sc. in Computer Science',
         eduUni: 'University of Kufa',
         eduExtra: 'FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016',
-        ctKicker: '05 // DIRECT CONTACT',
+        ctKicker: '07 // DIRECT CONTACT',
         ctTitle: "Let's talk architecture, leadership, or product delivery.",
         ctSub: 'Available for Senior / Principal Engineering leadership, technical advisory, and high-impact system architecture.',
         btnWhatsapp: 'Message on WhatsApp ↗',
@@ -1419,7 +1602,9 @@
         navAbilities: 'القدرات',
         navEthos: 'المنهجية',
         navAchievements: 'الإنجازات',
+        navCases: 'دراسات حالة',
         navContrib: 'الإسهامات',
+        navEngage: 'آلية العمل',
         navContact: 'التواصل',
         heroBadge: 'مهندس برمجيات أقدم وقائد تقني',
         heroLoc: 'بغداد، العراق · +10 سنوات خبرة',
@@ -1452,8 +1637,38 @@
         acKicker: '03 // السجل المهني والأثر',
         acTitle: 'إنجازات عبر خمسة قطاعات رئيسية',
         acSub: 'مسيرة متدرجة المسؤولية عبر أكثر من عقد — من بناء التطبيقات والخدمات الأساسية إلى قيادة المعمارية والفرق المتعددة.',
-        cnKicker: '04 // الإسهامات وبناء الكفاءات',
+        cnKicker: '05 // الإسهامات وبناء الكفاءات',
         cnTitle: 'ترك الفرق أقوى مما كانت عليه',
+        csKicker: '04 // مذكرات معمارية',
+        csTitle: 'قرارات تحت قيود الواقع',
+        csSub: 'كيف تم تأطير المشكلات التشغيلية المعقدة وتبسيطها وتسليمها إلى بيئة إنتاج مستقرة.',
+        lblChallenge: 'التحدي',
+        lblApproach: 'المعالجة المعمارية',
+        lblOutcome: 'الأثر والنتيجة',
+        cs1Title: 'مسارات مالية ومدنية حتمية الدقة',
+        cs1Ch: 'تفاوت إجراءات التدقيق والتحقق اليدوي في مؤسسات تعمل على نطاق وطني.',
+        cs1Ap: 'تصميم مسارات تقييم وتحقق محكومة بقواعد صريحة وانتقالات حالة قابلة للتدقيق.',
+        cs1Out: 'قرارات مؤسسية أسرع وأكثر شفافية مع سلامة بيانات عالية على مستوى الملايين.',
+        cs2Title: 'مواءمة فرق النقل ونقاط البيع الموزعة',
+        cs2Ch: 'عمل فرق متوازية داخلية وخارجية على تطبيقات مترابطة ضمن جداول زمنية ضاغطة.',
+        cs2Ap: 'توحيد العقود البرمجية وحدود النطاقات وقيادة مراجعات الكود عبر الفرق.',
+        cs2Out: 'إطلاقات متناغمة عبر تطبيقات المستخدمين ولوحات المشغلين والأجهزة الميدانية.',
+        cs3Title: 'تجارة آمنة التزامن ودخول بلا إنترنت',
+        cs3Ch: 'ذروة حجوزات متزامنة مع عدم استقرار الاتصال في بوابات الدخول الفعلية.',
+        cs3Ap: 'حجوزات مخزون مؤقتة مقفلة التزامن مع تحقق تشفيري محلي ومزامنة خلفية.',
+        cs3Out: 'منع البيع المزدوج تماماً واستمرار تدفق الدخول حتى عند انقطاع الشبكة.',
+        egKicker: '06 // آلية العمل والتنفيذ',
+        egTitle: 'كيف أتدخّل وأسلّم النتائج',
+        egSub: 'سواء عند إطلاق منصة جديدة أو استقرار منظومة قائمة، يبقى المسار منظماً وواضحاً.',
+        eg1Title: 'تدقيق المعمارية',
+        eg1Body: 'تحديد الاختناقات ونقاط الفشل وحدود الخدمات لوضع خطة تنفيذ واقعية.',
+        eg2Title: 'بناء النواة الأساسية',
+        eg2Body: 'تأسيس واجهات برمجية نظيفة، سلامة بيانات، ومعايير أمان متينة.',
+        eg3Title: 'تمكين الفريق',
+        eg3Body: 'توجيه المطورين عبر مراجعات الكود والعمل المشترك وتوحيد المعايير.',
+        eg4Title: 'رعاية بيئة الإنتاج',
+        eg4Body: 'ضمان إطلاقات سلسة، مراقبة واضحة، نسخ احتياطي مؤتمت، وتطوير هادئ.',
+        ctKicker: '07 // تواصل مباشر',
         c1Title: 'استقطاب وتدريب وتوجيه المهندسين',
         c1Body: 'إجراء المقابلات وتوظيف وتدريب عشرات المطورين عبر عدة شركات — مع ترسيخ مراجعات الكود والأنماط المعمارية النظيفة لبناء مهندسين مستقلين.',
         c2Title: 'إرساء الأسس والمساهمة المجتمعية',
@@ -1461,7 +1676,7 @@
         eduDeg: 'بكالوريوس علوم الحاسوب',
         eduUni: 'جامعة الكوفة',
         eduExtra: 'خريج FIKRA SPACE · مساهم نشط في المجتمع التقني منذ 2016',
-        ctKicker: '05 // تواصل مباشر',
+        ctKicker: '07 // تواصل مباشر',
         ctTitle: 'لنتحدث حول المعمارية، القيادة التقنية، أو بناء المنتجات.',
         ctSub: 'متاح لأدوار القيادة الهندسية العليا، الاستشارات المعمارية، وتصميم الأنظمة ذات الأثر العالي.',
         btnWhatsapp: 'مراسلة عبر واتساب ↗',
@@ -1786,8 +2001,10 @@
       { label: () => lang === 'ar' ? 'الانتقال إلى: القدرات الجوهرية' : 'Jump to: Core Abilities', kbd: '01', run: () => document.getElementById('abilities').scrollIntoView({ behavior: 'smooth' }) },
       { label: () => lang === 'ar' ? 'الانتقال إلى: المنهجية الهندسية' : 'Jump to: Engineering Ethos', kbd: '02', run: () => document.getElementById('ethos').scrollIntoView({ behavior: 'smooth' }) },
       { label: () => lang === 'ar' ? 'الانتقال إلى: الإنجازات' : 'Jump to: Track Record & Impact', kbd: '03', run: () => document.getElementById('achievements').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: الإسهامات' : 'Jump to: Mentorship & Contributions', kbd: '04', run: () => document.getElementById('contributions').scrollIntoView({ behavior: 'smooth' }) },
-      { label: () => lang === 'ar' ? 'الانتقال إلى: التواصل' : 'Jump to: Direct Contact', kbd: '05', run: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: المذكرات المعمارية' : 'Jump to: Architectural Case Notes', kbd: '04', run: () => document.getElementById('cases').scrollIntoView({ behavior: 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: الإسهامات' : 'Jump to: Mentorship & Contributions', kbd: '05', run: () => document.getElementById('contributions').scrollIntoView({ behavior: 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: آلية العمل' : 'Jump to: Engagement Playbook', kbd: '06', run: () => document.getElementById('engage').scrollIntoView({ behavior: 'smooth' }) },
+      { label: () => lang === 'ar' ? 'الانتقال إلى: التواصل' : 'Jump to: Direct Contact', kbd: '07', run: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) },
       { label: () => lang === 'ar' ? 'تبديل اللغة (EN / AR)' : 'Toggle Language (EN / AR)', kbd: 'LANG', run: () => langBtn.click() },
       { label: () => lang === 'ar' ? 'حفظ جهة الاتصال (.vcf)' : 'Download Contact vCard (.vcf)', kbd: 'VCF', run: downloadVcard },
       { label: () => lang === 'ar' ? 'نسخ البريد الإلكتروني' : 'Copy Email (FalahH.Abbas@gmail.com)', kbd: 'COPY', run: () => document.getElementById('copyEmailBtn').click() },
@@ -1912,7 +2129,7 @@
 
     // 4. Subtle 3D Pointer Tilt on Feature Cards
     if (!reduceMotion) {
-      document.querySelectorAll('#abilities .card, #contributions .card').forEach((card) => {
+      document.querySelectorAll('#abilities .card, #cases .card, #contributions .card, #engage .card').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           if (e.pointerType === 'touch') return;
           const r = card.getBoundingClientRect();
