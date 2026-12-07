@@ -3379,14 +3379,14 @@
       let cardRect = null;
       let resetTimer = null;
       card.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'touch' || reduceMotion || document.body.classList.contains('z-world-active')) return;
+        if (e.pointerType === 'touch' || reduceMotion) return;
         clearTimeout(resetTimer);
         card.classList.remove('is-resetting');
         card.classList.add('is-tilting');
         cardRect = card.getBoundingClientRect();
       }, { passive: true });
       card.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || reduceMotion || document.body.classList.contains('z-world-active') || !cardRect) return;
+        if (e.pointerType === 'touch' || reduceMotion || !cardRect) return;
         const rx = (((e.clientY - cardRect.top) / Math.max(1, cardRect.height)) - 0.5) * -4.2;
         const ry = (((e.clientX - cardRect.left) / Math.max(1, cardRect.width)) - 0.5) * 4.2;
         card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
@@ -3589,21 +3589,21 @@
 
       const rawList = [
         { el: heroCard, ch: 0, pill: '00', dx: 0, dy: 0.02, mx: 0, my: 0.02, kind: 'gate' },
-        { el: abilityCards[0], ch: 1, pill: '01', dx: -1.45, dy: 0.04, mx: -0.32, my: 0.02, kind: 'wall' },
-        { el: abilityCards[1], ch: 1, pill: '02', dx: 1.45, dy: 0.04, mx: 0.32, my: 0.02, kind: 'wall' },
-        { el: abilityCards[2], ch: 1, pill: '03', dx: -1.40, dy: 0.04, mx: -0.30, my: 0.02, kind: 'wall' },
-        { el: ethosQuoteCardEl, ch: 2, pill: lang === 'ar' ? 'فلسفة' : 'Quote', dx: -1.35, dy: 0.04, mx: -0.28, my: 0.02, kind: 'wall' },
-        { el: traitEls[0], ch: 2, pill: '01', dx: 1.45, dy: 0.04, mx: 0.32, my: 0.02, kind: 'wall' },
-        { el: traitEls[1], ch: 2, pill: '02', dx: -1.45, dy: 0.04, mx: -0.30, my: 0.02, kind: 'wall' },
-        { el: traitEls[2], ch: 2, pill: '03', dx: 1.40, dy: 0.04, mx: 0.30, my: 0.02, kind: 'wall' },
+        { el: abilityCards[0], ch: 1, pill: '01', dx: -2.15, dy: 0.06, mx: -0.44, my: 0.04, kind: 'wall' },
+        { el: abilityCards[1], ch: 1, pill: '02', dx: 2.15, dy: 0.02, mx: 0.44, my: -0.02, kind: 'wall' },
+        { el: abilityCards[2], ch: 1, pill: '03', dx: -2.05, dy: 0.06, mx: -0.42, my: 0.04, kind: 'wall' },
+        { el: ethosQuoteCardEl, ch: 2, pill: lang === 'ar' ? 'فلسفة' : 'Quote', dx: -1.95, dy: 0.04, mx: -0.40, my: 0.03, kind: 'wall' },
+        { el: traitEls[0], ch: 2, pill: '01', dx: 2.15, dy: 0.02, mx: 0.44, my: -0.02, kind: 'wall' },
+        { el: traitEls[1], ch: 2, pill: '02', dx: -2.10, dy: 0.06, mx: -0.42, my: 0.04, kind: 'wall' },
+        { el: traitEls[2], ch: 2, pill: '03', dx: 2.05, dy: 0.02, mx: 0.42, my: -0.02, kind: 'wall' },
         ...sectorCardEls.map((el, s) => ({
           el,
           ch: 3,
           pill: eraShort[s] || `0${s + 1}`,
-          dx: s % 2 === 0 ? -1.40 : 1.40,
-          dy: 0.04,
-          mx: s % 2 === 0 ? -0.30 : 0.30,
-          my: 0.02,
+          dx: s % 2 === 0 ? -2.05 : 2.05,
+          dy: s % 2 === 0 ? 0.06 : 0.02,
+          mx: s % 2 === 0 ? -0.42 : 0.42,
+          my: s % 2 === 0 ? 0.04 : -0.02,
           kind: 'wall',
           sectorIdx: s
         })),
@@ -3611,23 +3611,23 @@
           el,
           ch: 4,
           pill: `0${c + 1}`,
-          dx: c % 2 === 0 ? 1.42 : -1.42,
-          dy: 0.04,
-          mx: c % 2 === 0 ? 0.30 : -0.30,
-          my: 0.02,
+          dx: c % 2 === 0 ? 2.10 : -2.10,
+          dy: c % 2 === 0 ? 0.06 : 0.02,
+          mx: c % 2 === 0 ? 0.42 : -0.42,
+          my: c % 2 === 0 ? 0.04 : -0.02,
           kind: 'wall',
           caseIdx: c
         })),
-        { el: contribCards[0], ch: 5, pill: '01', dx: -1.42, dy: 0.04, mx: -0.30, my: 0.02, kind: 'wall' },
-        { el: contribCards[1], ch: 5, pill: '02', dx: 1.42, dy: 0.04, mx: 0.30, my: 0.02, kind: 'wall' },
+        { el: contribCards[0], ch: 5, pill: '01', dx: -2.08, dy: 0.05, mx: -0.42, my: 0.03, kind: 'wall' },
+        { el: contribCards[1], ch: 5, pill: '02', dx: 2.08, dy: 0.03, mx: 0.42, my: -0.02, kind: 'wall' },
         ...stepCards.map((el, p) => ({
           el,
           ch: 6,
           pill: `0${p + 1}`,
-          dx: p % 2 === 0 ? -1.45 : 1.45,
-          dy: 0.04,
-          mx: p % 2 === 0 ? -0.30 : 0.30,
-          my: 0.02,
+          dx: p % 2 === 0 ? -2.12 : 2.12,
+          dy: p % 2 === 0 ? 0.06 : 0.02,
+          mx: p % 2 === 0 ? -0.42 : 0.42,
+          my: p % 2 === 0 ? 0.04 : -0.02,
           kind: 'wall',
           stepIdx: p
         })),
@@ -4041,12 +4041,11 @@
       const targetFocusS = sA.s + (sB.s - sA.s) * cruiseT;
       const camS = targetFocusS - focalM;
 
-      // Mute cursor camera sway on reading plateau so text never shifts under the pointer
-      const inTransit = Math.sin(Math.PI * cruiseT);
+      // Smooth pointer look-around + lateral swing across corridor walls
       spatialBridge.ptrX += (spatialBridge.ptrTargetX - spatialBridge.ptrX) * 0.1;
       spatialBridge.ptrY += (spatialBridge.ptrTargetY - spatialBridge.ptrY) * 0.1;
-      const lookYaw = -spatialBridge.ptrX * (isMob ? 0.01 : 0.022) * inTransit;
-      const lookPitch = -spatialBridge.ptrY * (isMob ? 0.008 : 0.016) * inTransit;
+      const lookYaw = -spatialBridge.ptrX * (isMob ? 0.02 : 0.055);
+      const lookPitch = -spatialBridge.ptrY * (isMob ? 0.015 : 0.038);
 
       // Orient camera by the heading at the focus point, then back off along that heading,
       // so the reading card stays centered even on curving wings (rotunda) and narrow screens.
@@ -4072,9 +4071,9 @@
       };
       const locA = stationLocalMeters(sA, isMob);
       const locB = stationLocalMeters(sB, isMob);
-      const followFactor = isMob ? 1.0 : 0.82;
+      const followFactor = isMob ? 1.0 : 0.56;
       const walkRightM = (locA.rightM + (locB.rightM - locA.rightM) * cruiseT) * followFactor;
-      const walkUpM = (locA.upM + (locB.upM - locA.upM) * cruiseT) * (isMob ? 1.0 : 0.72);
+      const walkUpM = (locA.upM + (locB.upM - locA.upM) * cruiseT) * (isMob ? 1.0 : 0.6);
 
       const camPose = {
         ...baseCam,
