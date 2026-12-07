@@ -667,16 +667,171 @@
     }
     [dir="rtl"] .impact-list li::before { content: "←"; }
 
-    /* 04, 05 & 06: Shared Pinned Tracks (Cases, Contributions, Playbook) */
-    .pinned-track-3 { height: 290vh; }
-    .pinned-track-2 { height: 220vh; }
-    .pinned-track-4 { height: 340vh; }
-    .sector-progress-rail-3 { grid-template-columns: repeat(3, 1fr); }
-    .sector-progress-rail-2 { grid-template-columns: repeat(2, 1fr); }
-    .sector-progress-rail-4 { grid-template-columns: repeat(4, 1fr); }
+    /* 04: Horizontal Storytelling Rail (Architectural Case Notes) */
+    .rail-scene {
+      position: relative;
+      height: 290vh;
+    }
+    .rail-sticky {
+      position: sticky;
+      top: 84px;
+      height: calc(100vh - 108px);
+      min-height: 490px;
+      max-height: 700px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(155deg, rgba(17, 16, 22, 0.94), rgba(23, 22, 30, 0.78));
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .rail-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      width: max-content;
+      padding-inline: clamp(1.75rem, 4.5vw, 4rem);
+      will-change: transform;
+    }
+    .rail-intro {
+      width: clamp(260px, 28vw, 360px);
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .story-card {
+      width: clamp(300px, 34vw, 430px);
+      flex: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 2.6vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .story-card:nth-child(even) { transform: translateY(-10px) rotate(-0.8deg); }
+    .story-card:nth-child(odd) { transform: translateY(10px) rotate(0.8deg); }
+    .rail-bar-wrap {
+      position: absolute;
+      left: clamp(1.5rem, 4vw, 3rem);
+      right: clamp(1.5rem, 4vw, 3rem);
+      bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .rail-bar {
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .rail-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      transform-origin: left center;
+      transform: scaleX(0.05);
+      will-change: transform;
+    }
+    [dir="rtl"] .rail-bar-fill { transform-origin: right center; }
+
+    /* 05: Contributions & Mentorship (Widening Aperture Ledger) */
+    .aperture-shell {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(83, 130, 161, 0.1), rgba(17, 16, 22, 0.95));
+      border: 1px solid rgba(83, 130, 161, 0.34);
+      padding: clamp(1.75rem, 4vw, 3rem);
+      will-change: clip-path;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .edu-strip {
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 9, 13, 0.62);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    /* 06: Engagement Playbook (Scroll-Drawn Glowing Thread Stepper) */
+    .thread-stepper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      padding-inline-start: clamp(2.25rem, 4vw, 3.25rem);
+    }
+    .thread-rail {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      inset-inline-start: 11px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .thread-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--amber), var(--emerald));
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+    .step-node-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      opacity: 0.45;
+      transform: translate3d(14px, 0, 0);
+      transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    }
+    [dir="rtl"] .step-node-card { transform: translate3d(-14px, 0, 0); }
+    .step-node-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: calc(-1 * clamp(2.25rem, 4vw, 3.25rem) + 5px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+    }
+    .step-node-card.lit {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      border-color: rgba(248, 152, 32, 0.45);
+    }
+    .step-node-card.lit::before {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(248, 152, 32, 0.65);
+    }
 
     .case-step {
-      padding-top: 0.7rem;
+      padding-top: 0.65rem;
       border-top: 1px solid var(--border);
     }
     .case-lbl {
@@ -685,30 +840,18 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--amber);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.22rem;
     }
     .case-lbl.outcome { color: var(--emerald); }
     .case-text {
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       color: var(--text-soft);
     }
     .engage-num {
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       font-weight: 700;
       line-height: 1;
-      color: rgba(248, 152, 32, 0.42);
-      margin-bottom: 0.35rem;
-    }
-    .edu-strip {
-      padding: 0.95rem 1.1rem;
-      border-radius: var(--radius-md);
-      background: rgba(7, 9, 13, 0.62);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.84rem;
-      color: var(--text-soft);
+      color: rgba(248, 152, 32, 0.45);
     }
 
     /* 05: Direct Contact */
@@ -931,10 +1074,14 @@
     }
 
     @media (max-width: 920px) {
-      .hero-metrics, .engage-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-2, .cases-grid, .voice-layout, .contact-card { grid-template-columns: 1fr; }
-      .sector-track { height: auto; }
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .voice-layout, .contact-card { grid-template-columns: 1fr; }
+      .sector-track, .rail-scene { height: auto; }
       .sector-sticky-stage { position: relative; top: 0; height: auto; max-height: none; grid-template-columns: 1fr; }
+      .rail-sticky { position: relative; top: 0; height: auto; max-height: none; padding-block: 1.5rem 2.75rem; }
+      .rail-track { width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; padding-block: 0.5rem; }
+      .rail-intro, .story-card { scroll-snap-align: start; transform: none !important; }
+      .step-node-card { grid-template-columns: 1fr; }
       .sector-tabs { flex-direction: row; overflow-x: auto; padding-bottom: 0.35rem; }
       .sector-tab { flex: 0 0 auto; min-width: 195px; }
       .sector-stage-deck { min-height: 0; display: block; }
@@ -1150,51 +1297,19 @@
       </div>
     </section>
 
-    <!-- 5. Architectural Case Notes (Pinned One-by-One Scroll Stage) -->
-    <section id="cases" class="section sector-track pinned-track-3" data-pinned-stage>
-      <div class="sector-sticky-stage">
-        <div class="sector-sidebar">
-          <div>
+    <!-- 5. Architectural Case Notes (Horizontal Storytelling Rail) -->
+    <section id="cases" class="section rail-scene">
+      <div class="rail-sticky">
+        <div id="casesRailTrack" class="rail-track">
+          <div class="rail-intro">
             <div class="kicker mono" data-i18n="csKicker">04 // ARCHITECTURAL CASE NOTES</div>
             <h2 class="section-title" data-i18n="csTitle">Decisions Under Real Constraints</h2>
             <p class="section-sub" data-i18n="csSub">How complex operational problems were framed, simplified, and shipped into dependable production.</p>
           </div>
 
-          <div class="sector-era-row">
-            <div class="sector-era-ghost mono" data-pinned-badge>CASE 01</div>
-            <div class="sector-step-num mono" data-pinned-step>01 / 03</div>
-          </div>
-
-          <div class="sector-progress-rail sector-progress-rail-3" aria-hidden="true">
-            <div class="sector-tick"><s></s></div>
-            <div class="sector-tick"><s></s></div>
-            <div class="sector-tick"><s></s></div>
-          </div>
-
-          <div class="sector-tabs" role="tablist">
-            <button type="button" class="sector-tab active" data-pinned-tab="0" data-badge="CASE 01">
-              <span class="sector-tab-era mono">HIGH-ASSURANCE</span>
-              <span class="sector-tab-name" data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</span>
-            </button>
-            <button type="button" class="sector-tab" data-pinned-tab="1" data-badge="CASE 02">
-              <span class="sector-tab-era mono">MULTI-SQUAD SYNC</span>
-              <span class="sector-tab-name" data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</span>
-            </button>
-            <button type="button" class="sector-tab" data-pinned-tab="2" data-badge="CASE 03">
-              <span class="sector-tab-era mono">LIVE OPERATIONS</span>
-              <span class="sector-tab-name" data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="sector-stage-deck" role="tabpanel">
-          <article class="sector-panel is-active" data-pinned-panel="0">
-            <div>
-              <div class="panel-header">
-                <span class="panel-role">CASE 01 · HIGH-ASSURANCE</span>
-              </div>
-              <h3 class="panel-title" data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</h3>
-            </div>
+          <article class="story-card">
+            <div class="card-index mono">CASE 01 · HIGH-ASSURANCE</div>
+            <h3 data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
               <p class="case-text" data-i18n="cs1Ch">Manual, inconsistent screening and record verification operating across national-scale institutions.</p>
@@ -1209,13 +1324,9 @@
             </div>
           </article>
 
-          <article class="sector-panel" data-pinned-panel="1">
-            <div>
-              <div class="panel-header">
-                <span class="panel-role">CASE 02 · MULTI-SQUAD SYNC</span>
-              </div>
-              <h3 class="panel-title" data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</h3>
-            </div>
+          <article class="story-card">
+            <div class="card-index mono">CASE 02 · MULTI-SQUAD SYNC</div>
+            <h3 data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
               <p class="case-text" data-i18n="cs2Ch">Parallel mobile, desktop, and outsourced teams building interconnected services on tight deadlines.</p>
@@ -1230,13 +1341,9 @@
             </div>
           </article>
 
-          <article class="sector-panel" data-pinned-panel="2">
-            <div>
-              <div class="panel-header">
-                <span class="panel-role">CASE 03 · LIVE OPERATIONS</span>
-              </div>
-              <h3 class="panel-title" data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</h3>
-            </div>
+          <article class="story-card">
+            <div class="card-index mono">CASE 03 · LIVE OPERATIONS</div>
+            <h3 data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
               <p class="case-text" data-i18n="cs3Ch">High-concurrency ticket drops paired with unpredictable connectivity at physical venue doors.</p>
@@ -1251,144 +1358,88 @@
             </div>
           </article>
         </div>
+
+        <div class="rail-bar-wrap" aria-hidden="true">
+          <div class="rail-bar"><div id="casesRailFill" class="rail-bar-fill"></div></div>
+          <span id="casesRailPct" class="mono" style="font-size:0.72rem;color:var(--muted)">0%</span>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Contributions, Mentorship & Roots (Pinned One-by-One Scroll Stage) -->
-    <section id="contributions" class="section sector-track pinned-track-2" data-pinned-stage>
-      <div class="sector-sticky-stage">
-        <div class="sector-sidebar">
+    <!-- 6. Contributions & Mentorship (Widening Aperture Showcase) -->
+    <section id="contributions" class="section">
+      <div id="contribAperture" class="aperture-shell">
+        <div class="section-head" style="margin-bottom:0">
           <div>
             <div class="kicker mono" data-i18n="cnKicker">05 // CONTRIBUTIONS &amp; MENTORSHIP</div>
             <h2 class="section-title" data-i18n="cnTitle">Leaving Teams Stronger Than I Found Them</h2>
           </div>
-
-          <div class="sector-era-row">
-            <div class="sector-era-ghost mono" data-pinned-badge>PEOPLE</div>
-            <div class="sector-step-num mono" data-pinned-step>01 / 02</div>
-          </div>
-
-          <div class="sector-progress-rail sector-progress-rail-2" aria-hidden="true">
-            <div class="sector-tick"><s></s></div>
-            <div class="sector-tick"><s></s></div>
-          </div>
-
-          <div class="sector-tabs" role="tablist">
-            <button type="button" class="sector-tab active" data-pinned-tab="0" data-badge="PEOPLE">
-              <span class="sector-tab-era mono">PEOPLE &amp; CULTURE</span>
-              <span class="sector-tab-name" data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</span>
-            </button>
-            <button type="button" class="sector-tab" data-pinned-tab="1" data-badge="COMMUNITY">
-              <span class="sector-tab-era mono">ECOSYSTEM &amp; STANDARDS</span>
-              <span class="sector-tab-name" data-i18n="c2Title">Shared Foundations &amp; Open Community</span>
-            </button>
-          </div>
-
-          <div class="edu-strip">
-            <div><strong data-i18n="eduDeg">B.Sc. in Computer Science</strong> · <span data-i18n="eduUni">University of Kufa</span></div>
-            <div class="mono" style="font-size:0.72rem;color:var(--emerald)" data-i18n="eduExtra">FIKRA SPACE · OPEN COMMUNITY SINCE 2016</div>
-          </div>
         </div>
 
-        <div class="sector-stage-deck" role="tabpanel">
-          <article class="sector-panel is-active" data-pinned-panel="0">
-            <div>
-              <div class="panel-header">
-                <span class="panel-role">PEOPLE &amp; CULTURE</span>
-              </div>
-              <h3 class="panel-title" data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</h3>
-              <p class="panel-body" data-i18n="c1Body">Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.</p>
-            </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-index mono">PEOPLE &amp; CULTURE</div>
+            <h3 data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</h3>
+            <p data-i18n="c1Body">Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.</p>
           </article>
+          <article class="card">
+            <div class="card-index mono">ECOSYSTEM &amp; STANDARDS</div>
+            <h3 data-i18n="c2Title">Shared Foundations &amp; Open Community</h3>
+            <p data-i18n="c2Body">Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.</p>
+          </article>
+        </div>
 
-          <article class="sector-panel" data-pinned-panel="1">
-            <div>
-              <div class="panel-header">
-                <span class="panel-role">ECOSYSTEM &amp; STANDARDS</span>
-              </div>
-              <h3 class="panel-title" data-i18n="c2Title">Shared Foundations &amp; Open Community</h3>
-              <p class="panel-body" data-i18n="c2Body">Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.</p>
-            </div>
-          </article>
+        <div class="edu-strip">
+          <div><strong data-i18n="eduDeg">B.Sc. in Computer Science</strong> · <span data-i18n="eduUni">University of Kufa</span></div>
+          <div class="mono" style="font-size:0.76rem;color:var(--emerald)" data-i18n="eduExtra">FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016</div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Working With Me / Engagement Playbook (Pinned One-by-One Scroll Stage) -->
-    <section id="engage" class="section sector-track pinned-track-4" data-pinned-stage>
-      <div class="sector-sticky-stage">
-        <div class="sector-sidebar">
+    <!-- 7. Working With Me / Engagement Playbook (Scroll-Drawn Thread Stepper) -->
+    <section id="engage" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker mono" data-i18n="egKicker">06 // ENGAGEMENT PLAYBOOK</div>
+          <h2 class="section-title" data-i18n="egTitle">How I Step In &amp; Deliver</h2>
+          <p class="section-sub" data-i18n="egSub">Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.</p>
+        </div>
+      </div>
+
+      <div id="engageStepper" class="thread-stepper">
+        <div class="thread-rail" aria-hidden="true"><div id="threadFill" class="thread-fill"></div></div>
+
+        <article class="card step-node-card">
+          <div class="engage-num mono">01</div>
           <div>
-            <div class="kicker mono" data-i18n="egKicker">06 // ENGAGEMENT PLAYBOOK</div>
-            <h2 class="section-title" data-i18n="egTitle">How I Step In &amp; Deliver</h2>
-            <p class="section-sub" data-i18n="egSub">Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.</p>
+            <h3 data-i18n="eg1Title">Architecture Audit</h3>
+            <p data-i18n="eg1Body">Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.</p>
           </div>
+        </article>
 
-          <div class="sector-era-row">
-            <div class="sector-era-ghost mono" data-pinned-badge>STEP 01</div>
-            <div class="sector-step-num mono" data-pinned-step>01 / 04</div>
+        <article class="card step-node-card">
+          <div class="engage-num mono">02</div>
+          <div>
+            <h3 data-i18n="eg2Title">Core System Build</h3>
+            <p data-i18n="eg2Body">Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.</p>
           </div>
+        </article>
 
-          <div class="sector-progress-rail sector-progress-rail-4" aria-hidden="true">
-            <div class="sector-tick"><s></s></div>
-            <div class="sector-tick"><s></s></div>
-            <div class="sector-tick"><s></s></div>
-            <div class="sector-tick"><s></s></div>
+        <article class="card step-node-card">
+          <div class="engage-num mono">03</div>
+          <div>
+            <h3 data-i18n="eg3Title">Team Enablement</h3>
+            <p data-i18n="eg3Body">Guide in-house or external developers through reviews, pairing, and clear engineering standards.</p>
           </div>
+        </article>
 
-          <div class="sector-tabs" role="tablist">
-            <button type="button" class="sector-tab active" data-pinned-tab="0" data-badge="STEP 01">
-              <span class="sector-tab-era mono">01</span>
-              <span class="sector-tab-name" data-i18n="eg1Title">Architecture Audit</span>
-            </button>
-            <button type="button" class="sector-tab" data-pinned-tab="1" data-badge="STEP 02">
-              <span class="sector-tab-era mono">02</span>
-              <span class="sector-tab-name" data-i18n="eg2Title">Core System Build</span>
-            </button>
-            <button type="button" class="sector-tab" data-pinned-tab="2" data-badge="STEP 03">
-              <span class="sector-tab-era mono">03</span>
-              <span class="sector-tab-name" data-i18n="eg3Title">Team Enablement</span>
-            </button>
-            <button type="button" class="sector-tab" data-pinned-tab="3" data-badge="STEP 04">
-              <span class="sector-tab-era mono">04</span>
-              <span class="sector-tab-name" data-i18n="eg4Title">Production Stewardship</span>
-            </button>
+        <article class="card step-node-card">
+          <div class="engage-num mono">04</div>
+          <div>
+            <h3 data-i18n="eg4Title">Production Stewardship</h3>
+            <p data-i18n="eg4Body">Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.</p>
           </div>
-        </div>
-
-        <div class="sector-stage-deck" role="tabpanel">
-          <article class="sector-panel is-active" data-pinned-panel="0">
-            <div>
-              <div class="engage-num mono">01</div>
-              <h3 class="panel-title" data-i18n="eg1Title">Architecture Audit</h3>
-              <p class="panel-body" data-i18n="eg1Body">Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.</p>
-            </div>
-          </article>
-
-          <article class="sector-panel" data-pinned-panel="1">
-            <div>
-              <div class="engage-num mono">02</div>
-              <h3 class="panel-title" data-i18n="eg2Title">Core System Build</h3>
-              <p class="panel-body" data-i18n="eg2Body">Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.</p>
-            </div>
-          </article>
-
-          <article class="sector-panel" data-pinned-panel="2">
-            <div>
-              <div class="engage-num mono">03</div>
-              <h3 class="panel-title" data-i18n="eg3Title">Team Enablement</h3>
-              <p class="panel-body" data-i18n="eg3Body">Guide in-house or external developers through reviews, pairing, and clear engineering standards.</p>
-            </div>
-          </article>
-
-          <article class="sector-panel" data-pinned-panel="3">
-            <div>
-              <div class="engage-num mono">04</div>
-              <h3 class="panel-title" data-i18n="eg4Title">Production Stewardship</h3>
-              <p class="panel-body" data-i18n="eg4Body">Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.</p>
-            </div>
-          </article>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -1934,49 +1985,16 @@
     const abilityCards = Array.from(document.querySelectorAll('#abilities .card'));
     const ethosSectionEl = document.getElementById('ethos');
     const traitEls = Array.from(document.querySelectorAll('#ethos .trait-item'));
-    const pinnedStages = Array.from(document.querySelectorAll('[data-pinned-stage]')).map((el) => {
-      const tabs = Array.from(el.querySelectorAll('[data-pinned-tab]'));
-      const panels = Array.from(el.querySelectorAll('[data-pinned-panel]'));
-      const ticks = Array.from(el.querySelectorAll('.sector-tick s'));
-      const stepEl = el.querySelector('[data-pinned-step]');
-      const badgeEl = el.querySelector('[data-pinned-badge]');
-      const stageObj = { el, tabs, panels, ticks, stepEl, badgeEl, activeIdx: 0 };
-      tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-pinned-tab'));
-          if (window.innerWidth > 920) {
-            const sr = el.getBoundingClientRect();
-            const trackTop = sr.top + window.scrollY;
-            const range = Math.max(1, el.offsetHeight - window.innerHeight);
-            window.scrollTo({ top: trackTop + range * ((idx + 0.35) / panels.length), behavior: 'smooth' });
-          }
-          syncGenericPinnedStage(stageObj, idx);
-        });
-      });
-      return stageObj;
-    });
-
-    function syncGenericPinnedStage(stage, idx) {
-      if (!stage.panels[idx]) return;
-      const changed = stage.activeIdx !== idx;
-      stage.activeIdx = idx;
-      if (stage.stepEl) {
-        stage.stepEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(stage.panels.length).padStart(2, '0')}`;
-      }
-      if (stage.badgeEl && stage.tabs[idx]) {
-        if (changed) {
-          stage.badgeEl.classList.remove('swapping');
-          void stage.badgeEl.offsetWidth;
-          stage.badgeEl.classList.add('swapping');
-        }
-        stage.badgeEl.textContent = stage.tabs[idx].getAttribute('data-badge') || '';
-      }
-      stage.tabs.forEach((b, i) => b.classList.toggle('active', i === idx));
-      stage.panels.forEach((p, i) => {
-        p.classList.toggle('is-active', i === idx);
-        p.classList.toggle('is-past', i < idx);
-      });
-    }
+    const casesSceneEl = document.getElementById('cases');
+    const casesTrackEl = document.getElementById('casesRailTrack');
+    const casesFillEl = document.getElementById('casesRailFill');
+    const casesPctEl = document.getElementById('casesRailPct');
+    const contribSectionEl = document.getElementById('contributions');
+    const contribApertureEl = document.getElementById('contribAperture');
+    const contribCards = Array.from(document.querySelectorAll('#contributions .card'));
+    const engageStepperEl = document.getElementById('engageStepper');
+    const threadFillEl = document.getElementById('threadFill');
+    const stepCards = Array.from(document.querySelectorAll('#engageStepper .step-node-card'));
     const chapterDots = Array.from(document.querySelectorAll('#chapterRail .ch-dot'));
     const chapterTargets = chapterDots.map((d) => document.getElementById(d.getAttribute('data-jump')));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2069,21 +2087,40 @@
           }
         }
 
-        // Shared Pinned One-by-One Scroll Stages (Sections 04, 05 & 06)
-        if (window.innerWidth > 920) {
-          pinnedStages.forEach((stage) => {
-            const sr = stage.el.getBoundingClientRect();
-            const range = Math.max(1, stage.el.offsetHeight - vh);
-            const sp = clamp01(-sr.top / range);
-            const count = stage.panels.length;
-            const idx = Math.min(count - 1, Math.floor(sp * count));
+        // Section 04: Horizontal Storytelling Rail
+        if (casesSceneEl && casesTrackEl && window.innerWidth > 920) {
+          const cr = casesSceneEl.getBoundingClientRect();
+          const cRange = Math.max(1, casesSceneEl.offsetHeight - vh);
+          const cp = clamp01(-cr.top / cRange);
+          const stageW = casesTrackEl.parentElement ? casesTrackEl.parentElement.clientWidth : window.innerWidth;
+          const maxShift = Math.max(0, casesTrackEl.scrollWidth - stageW);
+          const rtlSign = document.documentElement.dir === 'rtl' ? 1 : -1;
+          casesTrackEl.style.transform = `translate3d(${(rtlSign * cp * maxShift).toFixed(1)}px, 0, 0)`;
+          if (casesFillEl) casesFillEl.style.transform = `scaleX(${Math.max(0.05, cp).toFixed(4)})`;
+          if (casesPctEl) casesPctEl.textContent = `${Math.round(cp * 100)}%`;
+        }
 
-            stage.ticks.forEach((bar, i) => {
-              bar.style.transform = `scaleX(${clamp01(sp * count - i).toFixed(4)})`;
-            });
-            if (idx !== stage.activeIdx) {
-              syncGenericPinnedStage(stage, idx);
-            }
+        // Section 05: Widening Aperture Showcase + Converging Pillars
+        if (contribSectionEl && contribApertureEl) {
+          const mr = contribSectionEl.getBoundingClientRect();
+          const mp = clamp01((vh * 0.92 - mr.top) / (vh * 0.6));
+          const insetPct = (1 - mp) * 7.5;
+          contribApertureEl.style.clipPath = `inset(0 ${insetPct.toFixed(2)}% 0 ${insetPct.toFixed(2)}% round 26px)`;
+          if (contribCards.length === 2 && window.innerWidth > 920) {
+            const rest = 1 - mp;
+            contribCards[0].style.transform = `translate3d(${(-rest * 18).toFixed(1)}px, 0, 0)`;
+            contribCards[1].style.transform = `translate3d(${(rest * 18).toFixed(1)}px, 0, 0)`;
+          }
+        }
+
+        // Section 06: Scroll-Drawn Glowing Thread Stepper
+        if (engageStepperEl && threadFillEl && stepCards.length) {
+          const er = engageStepperEl.getBoundingClientRect();
+          const ep = clamp01((vh * 0.72 - er.top) / Math.max(1, er.height * 0.85));
+          threadFillEl.style.transform = `scaleY(${ep.toFixed(4)})`;
+          stepCards.forEach((card) => {
+            const sr = card.getBoundingClientRect();
+            card.classList.toggle('lit', sr.top <= vh * 0.74);
           });
         }
       }
