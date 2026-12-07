@@ -1831,7 +1831,7 @@
     /* Executive CV Print / PDF Layout */
     @media print {
       .backdrop, .webgl-stage, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .mobile-dock,
-      .z-scroll-spacer, .spatial-hud, .z-gantry-only, .contact-terminal-foot,
+      .z-scroll-spacer, .sticky-chapter-header, .spatial-hud, .z-gantry-only, .contact-terminal-foot,
       .btn, .stage-nav, .z-layer-pills, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
       .hero-mesh, .hero-spotlight, .z-world-node::after { display: none !important; }
       body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
@@ -1898,6 +1898,7 @@
        Cards stand stationary in fixed 3D world space; scrolling moves ONLY the user's camera into Z.
        ========================================================================== */
     .z-scroll-spacer,
+    .sticky-chapter-header,
     .spatial-hud,
     .z-gantry-only,
     .contact-terminal-foot {
@@ -1961,9 +1962,54 @@
         display: none !important;
       }
 
+      body.z-world-active .z-gantry-node,
       body.z-world-active .z-gantry-only {
-        display: flex !important;
+        display: none !important;
       }
+
+      /* Sticky Pinned Chapter Header (stays locked at top while traversing each wing) */
+      body.z-world-active .sticky-chapter-header {
+        position: fixed;
+        top: 74px;
+        left: 50%;
+        transform: translate3d(-50%, -6px, 0);
+        z-index: 48;
+        width: min(640px, calc(100vw - 2rem));
+        padding: 0.48rem 1.35rem;
+        border-radius: 999px;
+        background: rgba(13, 12, 19, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(83, 130, 161, 0.42);
+        border-top-color: rgba(248, 152, 32, 0.65);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.06rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.24s ease, transform 0.24s ease;
+      }
+      body.z-world-active .sticky-chapter-header.visible {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+      .sticky-chapter-header .kicker {
+        margin-bottom: 0;
+        font-size: 0.66rem;
+        line-height: 1.2;
+      }
+      .sticky-ch-title {
+        font-size: clamp(0.95rem, 1.55vw, 1.18rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: var(--text);
+      }
+      [dir="rtl"] .sticky-ch-title { letter-spacing: 0; }
       body.z-world-active .contact-terminal-foot {
         display: flex !important;
         flex-wrap: wrap;
@@ -1985,7 +2031,7 @@
         --fog: 0;
         position: absolute !important;
         left: 50% !important;
-        top: 50% !important;
+        top: 53.5% !important;
         right: auto !important;
         bottom: auto !important;
         margin: 0 !important;
@@ -2169,8 +2215,17 @@
         body.z-world-active main.z-viewport {
           perspective: 880px;
         }
+        body.z-world-active .sticky-chapter-header {
+          top: 64px;
+          width: calc(100vw - 1.4rem);
+          max-width: 480px;
+          padding: 0.38rem 0.9rem;
+        }
+        body.z-world-active .sticky-ch-title {
+          font-size: 0.9rem;
+        }
         body.z-world-active .z-world-node {
-          top: 50% !important;
+          top: 51% !important;
         }
         body.z-world-active .z-monolith.z-world-node,
         body.z-world-active #heroCard.z-world-node,
@@ -2219,9 +2274,9 @@
           padding: 0.55rem 1rem !important;
         }
         body.z-world-active .spatial-hud {
-          top: 68px;
-          bottom: auto;
-          padding: 0.3rem 0.45rem 0.3rem 0.72rem;
+          top: auto;
+          bottom: calc(4.45rem + env(safe-area-inset-bottom, 0px));
+          padding: 0.3rem 0.48rem 0.3rem 0.72rem;
           gap: 0.45rem;
         }
         .hud-pills { display: none; }
@@ -2683,6 +2738,11 @@
       </div>
     </section>
   </main>
+
+  <header id="stickyChapterHeader" class="sticky-chapter-header" aria-live="polite">
+    <div id="stickyChKicker" class="kicker mono"></div>
+    <div id="stickyChTitle" class="sticky-ch-title"></div>
+  </header>
 
   <aside id="spatialHud" class="spatial-hud" aria-label="3D Corridor Telemetry">
     <span id="hudCoords" class="hud-coords mono">Z · 000.0m</span>
@@ -3296,6 +3356,9 @@
     const hudPillsEl = document.getElementById('hudPills');
     const hudPrevBtn = document.getElementById('hudPrevBtn');
     const hudNextBtn = document.getElementById('hudNextBtn');
+    const stickyHeaderEl = document.getElementById('stickyChapterHeader');
+    const stickyChKickerEl = document.getElementById('stickyChKicker');
+    const stickyChTitleEl = document.getElementById('stickyChTitle');
 
     function getDocTop(el) {
       let top = 0;
@@ -3329,16 +3392,16 @@
       let cardRect = null;
       let resetTimer = null;
       card.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'touch' || reduceMotion) return;
+        if (e.pointerType === 'touch' || reduceMotion || document.body.classList.contains('z-world-active')) return;
         clearTimeout(resetTimer);
         card.classList.remove('is-resetting');
         card.classList.add('is-tilting');
         cardRect = card.getBoundingClientRect();
       }, { passive: true });
       card.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || reduceMotion || !cardRect) return;
-        const rx = (((e.clientY - cardRect.top) / Math.max(1, cardRect.height)) - 0.5) * -4.6;
-        const ry = (((e.clientX - cardRect.left) / Math.max(1, cardRect.width)) - 0.5) * 4.6;
+        if (e.pointerType === 'touch' || reduceMotion || document.body.classList.contains('z-world-active') || !cardRect) return;
+        const rx = (((e.clientY - cardRect.top) / Math.max(1, cardRect.height)) - 0.5) * -4.2;
+        const ry = (((e.clientX - cardRect.left) / Math.max(1, cardRect.width)) - 0.5) * 4.2;
         card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
         card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
         card.style.setProperty('--lift', '-2px');
@@ -3538,22 +3601,22 @@
         : ['23–Now', '22–23', '21–22', '19–21', '16–18'];
 
       const rawList = [
-        { el: heroCard, ch: 0, pill: '00', dx: 0, dy: 0.12, mx: 0, my: 0.08, kind: 'gate' },
-        { el: abilityCards[0], ch: 1, pill: '01', dx: -2.75, dy: 0.24, mx: -0.52, my: 0.22, kind: 'wall' },
-        { el: abilityCards[1], ch: 1, pill: '02', dx: 2.75, dy: 0.14, mx: 0.52, my: -0.10, kind: 'wall' },
-        { el: abilityCards[2], ch: 1, pill: '03', dx: -2.60, dy: 0.22, mx: -0.48, my: 0.18, kind: 'wall' },
-        { el: ethosQuoteCardEl, ch: 2, pill: lang === 'ar' ? 'فلسفة' : 'Quote', dx: -2.45, dy: 0.20, mx: -0.44, my: 0.16, kind: 'wall' },
-        { el: traitEls[0], ch: 2, pill: '01', dx: 2.75, dy: 0.14, mx: 0.52, my: -0.10, kind: 'wall' },
-        { el: traitEls[1], ch: 2, pill: '02', dx: -2.70, dy: 0.24, mx: -0.50, my: 0.18, kind: 'wall' },
-        { el: traitEls[2], ch: 2, pill: '03', dx: 2.65, dy: 0.16, mx: 0.50, my: -0.10, kind: 'wall' },
+        { el: heroCard, ch: 0, pill: '00', dx: 0, dy: 0.02, mx: 0, my: 0.02, kind: 'gate' },
+        { el: abilityCards[0], ch: 1, pill: '01', dx: -1.45, dy: 0.04, mx: -0.32, my: 0.02, kind: 'wall' },
+        { el: abilityCards[1], ch: 1, pill: '02', dx: 1.45, dy: 0.04, mx: 0.32, my: 0.02, kind: 'wall' },
+        { el: abilityCards[2], ch: 1, pill: '03', dx: -1.40, dy: 0.04, mx: -0.30, my: 0.02, kind: 'wall' },
+        { el: ethosQuoteCardEl, ch: 2, pill: lang === 'ar' ? 'فلسفة' : 'Quote', dx: -1.35, dy: 0.04, mx: -0.28, my: 0.02, kind: 'wall' },
+        { el: traitEls[0], ch: 2, pill: '01', dx: 1.45, dy: 0.04, mx: 0.32, my: 0.02, kind: 'wall' },
+        { el: traitEls[1], ch: 2, pill: '02', dx: -1.45, dy: 0.04, mx: -0.30, my: 0.02, kind: 'wall' },
+        { el: traitEls[2], ch: 2, pill: '03', dx: 1.40, dy: 0.04, mx: 0.30, my: 0.02, kind: 'wall' },
         ...sectorCardEls.map((el, s) => ({
           el,
           ch: 3,
           pill: eraShort[s] || `0${s + 1}`,
-          dx: s % 2 === 0 ? -2.55 : 2.55,
-          dy: s % 2 === 0 ? 0.24 : 0.16,
-          mx: s % 2 === 0 ? -0.46 : 0.46,
-          my: s % 2 === 0 ? 0.18 : -0.08,
+          dx: s % 2 === 0 ? -1.40 : 1.40,
+          dy: 0.04,
+          mx: s % 2 === 0 ? -0.30 : 0.30,
+          my: 0.02,
           kind: 'wall',
           sectorIdx: s
         })),
@@ -3561,27 +3624,27 @@
           el,
           ch: 4,
           pill: `0${c + 1}`,
-          dx: c % 2 === 0 ? 2.60 : -2.60,
-          dy: c % 2 === 0 ? 0.22 : 0.14,
-          mx: c % 2 === 0 ? 0.48 : -0.48,
-          my: c % 2 === 0 ? 0.16 : -0.08,
+          dx: c % 2 === 0 ? 1.42 : -1.42,
+          dy: 0.04,
+          mx: c % 2 === 0 ? 0.30 : -0.30,
+          my: 0.02,
           kind: 'wall',
           caseIdx: c
         })),
-        { el: contribCards[0], ch: 5, pill: '01', dx: -2.65, dy: 0.20, mx: -0.48, my: 0.16, kind: 'wall' },
-        { el: contribCards[1], ch: 5, pill: '02', dx: 2.65, dy: 0.22, mx: 0.48, my: -0.08, kind: 'wall' },
+        { el: contribCards[0], ch: 5, pill: '01', dx: -1.42, dy: 0.04, mx: -0.30, my: 0.02, kind: 'wall' },
+        { el: contribCards[1], ch: 5, pill: '02', dx: 1.42, dy: 0.04, mx: 0.30, my: 0.02, kind: 'wall' },
         ...stepCards.map((el, p) => ({
           el,
           ch: 6,
           pill: `0${p + 1}`,
-          dx: p % 2 === 0 ? -2.70 : 2.70,
-          dy: p % 2 === 0 ? 0.22 : 0.14,
-          mx: p % 2 === 0 ? -0.48 : 0.48,
-          my: p % 2 === 0 ? 0.16 : -0.08,
+          dx: p % 2 === 0 ? -1.45 : 1.45,
+          dy: 0.04,
+          mx: p % 2 === 0 ? -0.30 : 0.30,
+          my: 0.02,
           kind: 'wall',
           stepIdx: p
         })),
-        { el: contactCardEl, ch: 7, pill: '07', dx: 0, dy: 0.10, mx: 0, my: 0.06, kind: 'terminal' }
+        { el: contactCardEl, ch: 7, pill: '07', dx: 0, dy: 0.02, mx: 0, my: 0.02, kind: 'terminal' }
       ].filter((s) => Boolean(s.el));
 
       zStations = rawList.map((item, idx) => {
@@ -3643,7 +3706,7 @@
       const zActive = syncZWorldActiveMode();
 
       if (zActive && zScrollSpacerEl) {
-        const trackSpan = vw <= 920 ? 17600 : 19800;
+        const trackSpan = vw <= 920 ? 13600 : 15200;
         document.documentElement.style.setProperty('--z-scroll-height', `${trackSpan + vh}px`);
       }
       layout.maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -3731,6 +3794,7 @@
       if (chIdx !== lastHudChapter) {
         lastHudChapter = chIdx;
         if (hudChapterEl) hudChapterEl.textContent = chapterLabelForHud(chIdx);
+        syncStickyChapterHeader(chIdx);
         if (hudPillsEl) {
           const chStations = zStations.filter((s) => s.ch === chIdx);
           if (chStations.length <= 1) {
@@ -3750,6 +3814,27 @@
         });
       }
       lastHudStation = stIdx;
+    }
+
+    function syncStickyChapterHeader(chIdx) {
+      if (!stickyHeaderEl || !stickyChKickerEl || !stickyChTitleEl) return;
+      const dict = i18n[lang];
+      const map = {
+        1: [dict.abKicker, dict.abTitle],
+        2: [dict.etKicker, dict.etTitle],
+        3: [dict.acKicker, dict.acTitle],
+        4: [dict.csKicker, dict.csTitle],
+        5: [dict.cnKicker, dict.cnTitle],
+        6: [dict.egKicker, dict.egTitle]
+      };
+      const entry = map[chIdx];
+      if (!entry || reduceMotion) {
+        stickyHeaderEl.classList.remove('visible');
+        return;
+      }
+      stickyChKickerEl.textContent = entry[0] || '';
+      stickyChTitleEl.textContent = entry[1] || '';
+      stickyHeaderEl.classList.add('visible');
     }
 
     if (hudPrevBtn) hudPrevBtn.addEventListener('click', () => flyToStation(activeStationIdx - 1));
@@ -3875,9 +3960,9 @@
       const focalM = cssPersp / CSS_PX_PER_METER;
       const deltaFromFocalM = dForwardM - focalM;
 
-      // Exponential #09080c atmospheric corridor fog matching Three.js FogExp2(0.017)
-      const fogDist = Math.max(0, deltaFromFocalM - 2.2);
-      const fog = fogDist <= 0 ? 0 : Math.min(0.93, 1 - Math.exp(-fogDist * 0.058));
+      // Exponential #09080c atmospheric corridor fog — deeper falloff so upcoming cards never distract
+      const fogDist = Math.max(0, deltaFromFocalM - 0.8);
+      const fog = fogDist <= 0 ? 0 : Math.min(0.95, 1 - Math.exp(-fogDist * 0.11));
 
       let op = 1;
       if (dForwardM > opts.fadeFarStartM) {
@@ -3945,7 +4030,7 @@
         return;
       }
 
-      // Map scroll progress p -> station segment [seg, seg+1] using turn-weighted stationScrollFracs
+      // Per-station reading dwell plateau (16% hold on each card before gliding smoothly into turn)
       const maxIdx = zStations.length - 1;
       let seg = 0;
       for (let i = 0; i < maxIdx; i++) {
@@ -3955,19 +4040,26 @@
       const f0 = stationScrollFracs[seg];
       const f1 = Math.max(f0 + 0.00001, stationScrollFracs[Math.min(maxIdx, seg + 1)]);
       const t = clamp01((p - f0) / (f1 - f0));
-      const smoothT = t * t * (3 - 2 * t);
-      const cruiseT = 0.64 * t + 0.36 * smoothT;
+      const dwell = 0.16;
+      let cruiseT = 0;
+      if (t >= 1 - dwell) {
+        cruiseT = 1;
+      } else if (t > dwell) {
+        const u = (t - dwell) / (1 - 2 * dwell);
+        cruiseT = u * u * (3 - 2 * u);
+      }
 
       const sA = zStations[seg];
       const sB = zStations[Math.min(maxIdx, seg + 1)];
       const targetFocusS = sA.s + (sB.s - sA.s) * cruiseT;
       const camS = targetFocusS - focalM;
 
-      // Smooth pointer look-around + lateral walkway steering along local corridor frame
+      // Mute cursor camera sway on reading plateau so text never shifts under the pointer
+      const inTransit = Math.sin(Math.PI * cruiseT);
       spatialBridge.ptrX += (spatialBridge.ptrTargetX - spatialBridge.ptrX) * 0.1;
       spatialBridge.ptrY += (spatialBridge.ptrTargetY - spatialBridge.ptrY) * 0.1;
-      const lookYaw = -spatialBridge.ptrX * (isMob ? 0.02 : 0.055);
-      const lookPitch = -spatialBridge.ptrY * (isMob ? 0.015 : 0.038);
+      const lookYaw = -spatialBridge.ptrX * (isMob ? 0.01 : 0.022) * inTransit;
+      const lookPitch = -spatialBridge.ptrY * (isMob ? 0.008 : 0.016) * inTransit;
 
       // Orient camera by the heading at the focus point, then back off along that heading,
       // so the reading card stays centered even on curving wings (rotunda) and narrow screens.
@@ -3993,9 +4085,9 @@
       };
       const locA = stationLocalMeters(sA, isMob);
       const locB = stationLocalMeters(sB, isMob);
-      const followFactor = isMob ? 1.0 : 0.38;
-      const walkRightM = (locA.rightM + (locB.rightM - locA.rightM) * smoothT) * followFactor;
-      const walkUpM = (locA.upM + (locB.upM - locA.upM) * smoothT) * (isMob ? 1.0 : 0.45);
+      const followFactor = isMob ? 1.0 : 0.82;
+      const walkRightM = (locA.rightM + (locB.rightM - locA.rightM) * cruiseT) * followFactor;
+      const walkUpM = (locA.upM + (locB.upM - locA.upM) * cruiseT) * (isMob ? 1.0 : 0.72);
 
       const camPose = {
         ...baseCam,
@@ -4105,10 +4197,40 @@
       }
     }
 
+    let settleTimer = null;
+    let isTouchActive = false;
+    function cancelIdleSettle() {
+      if (settleTimer !== null) { clearTimeout(settleTimer); settleTimer = null; }
+    }
+    function scheduleIdleSettle() {
+      cancelIdleSettle();
+      if (reduceMotion || isTouchActive || !document.body.classList.contains('z-world-active')) return;
+      settleTimer = setTimeout(() => {
+        settleTimer = null;
+        if (isTouchActive || reduceMotion || !zStations.length) return;
+        const curY = window.scrollY;
+        const pCur = clamp01(curY / layout.maxScroll);
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < stationScrollFracs.length; i++) {
+          const d = Math.abs(pCur - stationScrollFracs[i]);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        const targetY = scrollYForStation(bestIdx);
+        if (Math.abs(targetY - curY) > 16) {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+      }, 240);
+    }
+    window.addEventListener('touchstart', () => { isTouchActive = true; cancelIdleSettle(); }, { passive: true });
+    window.addEventListener('touchend', () => { isTouchActive = false; scheduleIdleSettle(); }, { passive: true });
+    window.addEventListener('wheel', cancelIdleSettle, { passive: true });
+
     function kickParallax() {
       if (rafId === null) {
         rafId = requestAnimationFrame(renderParallaxFrame);
       }
+      scheduleIdleSettle();
     }
 
     // Intercept in-page #hash links & keyboard focus so navigation flies smoothly along the Z-corridor
@@ -4358,6 +4480,19 @@
         cmdBackdrop.classList.contains('open') ? closeCmd(true) : openCmd();
       } else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) {
         closeCmd(true);
+      } else if (!cmdBackdrop.classList.contains('open') && document.body.classList.contains('z-world-active')) {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const isRtl = document.documentElement.dir === 'rtl';
+        if (e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === (isRtl ? 'ArrowLeft' : 'ArrowRight'))) {
+          e.preventDefault();
+          cancelIdleSettle();
+          flyToStation(activeStationIdx + 1);
+        } else if (e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === (isRtl ? 'ArrowRight' : 'ArrowLeft'))) {
+          e.preventDefault();
+          cancelIdleSettle();
+          flyToStation(activeStationIdx - 1);
+        }
       }
     });
 
