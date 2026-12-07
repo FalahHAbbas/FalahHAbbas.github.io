@@ -695,6 +695,68 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Floating Chapter Rail & Hero Scroll Hint */
+    .chapter-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+    @media (min-width: 1260px) { .chapter-rail { display: flex; } }
+    [dir="rtl"] .chapter-rail { right: auto; left: 18px; align-items: flex-start; }
+    .ch-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.58rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: rgba(13, 17, 23, 0.72);
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+    .ch-lbl {
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0;
+      transition: max-width 0.22s ease, opacity 0.22s ease;
+    }
+    .ch-dot:hover .ch-lbl,
+    .ch-dot.active .ch-lbl { max-width: 96px; opacity: 1; }
+    .ch-dot.active {
+      color: #fff;
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+    }
+    .ch-dot.active .ch-num { color: var(--emerald); font-weight: 700; }
+
+    .hero-scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1.5rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: opacity 0.3s ease;
+    }
+    .hero-scroll-hint.gone { opacity: 0; pointer-events: none; }
+    .quote-word { transition: opacity 0.12s linear; }
+    .trait-item, #contributions .card, .hero-card { will-change: transform, opacity; }
+
     @media (max-width: 920px) {
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .grid-2, .voice-layout, .contact-card { grid-template-columns: 1fr; }
@@ -750,6 +812,15 @@
   </header>
 
   <main id="top" class="container">
+    <nav class="chapter-rail mono" id="chapterRail" aria-label="Page chapters">
+      <button type="button" class="ch-dot active" data-jump="top"><span class="ch-num">00</span><span class="ch-lbl" data-i18n="ch0">INTRO</span></button>
+      <button type="button" class="ch-dot" data-jump="abilities"><span class="ch-num">01</span><span class="ch-lbl" data-i18n="navAbilities">Abilities</span></button>
+      <button type="button" class="ch-dot" data-jump="ethos"><span class="ch-num">02</span><span class="ch-lbl" data-i18n="navEthos">Ethos</span></button>
+      <button type="button" class="ch-dot" data-jump="achievements"><span class="ch-num">03</span><span class="ch-lbl" data-i18n="navAchievements">Achievements</span></button>
+      <button type="button" class="ch-dot" data-jump="contributions"><span class="ch-num">04</span><span class="ch-lbl" data-i18n="navContrib">Contributions</span></button>
+      <button type="button" class="ch-dot" data-jump="contact"><span class="ch-num">05</span><span class="ch-lbl" data-i18n="navContact">Contact</span></button>
+    </nav>
+
     <!-- 1. Identity & Voice -->
     <section class="hero">
       <div id="heroCard" class="hero-card">
@@ -795,6 +866,11 @@
             <div class="metric-lbl" data-i18n="m4Lbl">Architecture to Live Impact</div>
           </div>
         </div>
+
+        <div id="heroScrollHint" class="hero-scroll-hint mono" aria-hidden="true">
+          <span data-i18n="scrollHint">Scroll to explore</span>
+          <span style="color: var(--emerald)">↓</span>
+        </div>
       </div>
     </section>
 
@@ -838,7 +914,7 @@
 
       <div class="voice-layout">
         <div class="quote-card">
-          <p class="quote-text" data-i18n="etQuote">
+          <p id="ethosQuote" class="quote-text" data-i18n="etQuote">
             “Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”
           </p>
           <div class="quote-sign mono" data-i18n="etSign">— ENGINEERING PHILOSOPHY · EARNED OVER A DECADE IN PRODUCTION</div>
@@ -1163,6 +1239,8 @@
         btnLiveShowcase: 'Live Product Showcase ↗',
         chEmail: 'Email',
         chPhone: 'Phone / WhatsApp',
+        ch0: 'INTRO',
+        scrollHint: 'Scroll to explore',
         copied: 'Copied FalahH.Abbas@gmail.com',
         footerTag: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD'
       },
@@ -1221,6 +1299,8 @@
         btnLiveShowcase: 'نموذج منتج حي ↗',
         chEmail: 'البريد الإلكتروني',
         chPhone: 'الهاتف / واتساب',
+        ch0: 'البداية',
+        scrollHint: 'مرّر للاستكشاف',
         copied: 'تم نسخ البريد الإلكتروني',
         footerTag: 'مهندس برمجيات أقدم وقائد تقني'
       }
@@ -1297,6 +1377,16 @@
       syncActiveSectorUI(activeSectorIdx);
     }
 
+    let quoteWordEls = [];
+
+    function prepareEthosQuote() {
+      const qEl = document.getElementById('ethosQuote');
+      if (!qEl) return;
+      const words = qEl.textContent.trim().split(/\s+/);
+      qEl.innerHTML = words.map((w) => `<span class="quote-word">${w} </span>`).join('');
+      quoteWordEls = Array.from(qEl.querySelectorAll('.quote-word'));
+    }
+
     function applyLang() {
       const dict = i18n[lang];
       document.documentElement.lang = lang;
@@ -1310,6 +1400,7 @@
         const k = el.getAttribute('data-i18n-html');
         if (dict[k]) el.innerHTML = dict[k];
       });
+      prepareEthosQuote();
       renderSectors();
       localStorage.setItem('falah_lang', lang);
     }
@@ -1361,8 +1452,24 @@
     const orbA = document.getElementById('orbA');
     const bgRing = document.getElementById('bgRing');
     const scrollLine = document.getElementById('scrollLine');
+    const heroHintEl = document.getElementById('heroScrollHint');
     const abilityCards = Array.from(document.querySelectorAll('#abilities .card'));
+    const ethosSectionEl = document.getElementById('ethos');
+    const traitEls = Array.from(document.querySelectorAll('#ethos .trait-item'));
+    const contribSectionEl = document.getElementById('contributions');
+    const contribCards = Array.from(document.querySelectorAll('#contributions .card'));
+    const chapterDots = Array.from(document.querySelectorAll('#chapterRail .ch-dot'));
+    const chapterTargets = chapterDots.map((d) => document.getElementById(d.getAttribute('data-jump')));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    chapterDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const el = document.getElementById(dot.getAttribute('data-jump'));
+        if (!el) return;
+        const y = el.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
 
     let smoothY = window.scrollY;
     let rafId = null;
@@ -1377,12 +1484,25 @@
       const p = clamp01(smoothY / max);
 
       scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (heroHintEl) heroHintEl.classList.toggle('gone', targetY > 40);
+
+      // Sync active right-edge chapter dot
+      let activeCh = 0;
+      chapterTargets.forEach((el, idx) => {
+        if (el && el.getBoundingClientRect().top <= vh * 0.42) activeCh = idx;
+      });
+      chapterDots.forEach((d, idx) => d.classList.toggle('active', idx === activeCh));
 
       if (!reduceMotion) {
         bgGrid.style.transform = `translate3d(0, ${(-(smoothY * 0.055) % 96).toFixed(1)}px, 0)`;
         orbE.style.transform = `translate3d(${(p * 20).toFixed(2)}vw, ${(p * 22).toFixed(2)}vh, 0)`;
         orbA.style.transform = `translate3d(${(-p * 18).toFixed(2)}vw, ${(-p * 20).toFixed(2)}vh, 0)`;
         bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 135).toFixed(2)}deg) scale(${(0.92 + p * 0.16).toFixed(3)})`;
+
+        // Hero gentle zoom-back on scroll
+        const hNorm = clamp01(smoothY / 560);
+        const hScale = 1 - hNorm * 0.032;
+        heroCard.style.transform = `scale3d(${hScale.toFixed(4)}, ${hScale.toFixed(4)}, 1)`;
 
         // Section 01 staggered card depth
         if (window.innerWidth > 920) {
@@ -1391,6 +1511,24 @@
             const c = clamp01((vh - r.top) / (vh + r.height)) - 0.5;
             const factor = idx === 1 ? -22 : 18;
             card.style.transform = `translate3d(0, ${(c * factor).toFixed(1)}px, 0)`;
+          });
+        }
+
+        // Section 02 word-by-word ethos illumination + trait glide
+        if (ethosSectionEl && quoteWordEls.length) {
+          const er = ethosSectionEl.getBoundingClientRect();
+          const ep = clamp01((vh * 0.85 - er.top) / (vh * 0.58));
+          const totalW = quoteWordEls.length;
+          quoteWordEls.forEach((wEl, i) => {
+            const local = clamp01((ep - (i / totalW) * 0.72) / 0.28);
+            wEl.style.opacity = (0.24 + local * 0.76).toFixed(3);
+          });
+          const rtlSign = document.documentElement.dir === 'rtl' ? -1 : 1;
+          traitEls.forEach((tEl, i) => {
+            const tp = clamp01((ep - i * 0.12) / 0.68);
+            const tx = (1 - tp) * 18 * rtlSign;
+            tEl.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+            tEl.style.opacity = (0.35 + tp * 0.65).toFixed(3);
           });
         }
 
@@ -1410,6 +1548,15 @@
           if (idx !== activeSectorIdx) {
             syncActiveSectorUI(idx);
           }
+        }
+
+        // Section 04 converging mentorship cards
+        if (contribSectionEl && contribCards.length === 2 && window.innerWidth > 920) {
+          const cr = contribSectionEl.getBoundingClientRect();
+          const cp = clamp01((vh * 0.9 - cr.top) / (vh * 0.55));
+          const rest = 1 - cp;
+          contribCards[0].style.transform = `translate3d(${(-rest * 16).toFixed(1)}px, 0, 0)`;
+          contribCards[1].style.transform = `translate3d(${(rest * 16).toFixed(1)}px, 0, 0)`;
         }
       }
 
