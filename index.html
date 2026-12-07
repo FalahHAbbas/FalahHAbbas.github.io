@@ -77,7 +77,9 @@
       --radius-lg: 26px;
       --radius-md: 18px;
       --radius-pill: 999px;
+      --plate-x: 1;
     }
+    [dir="rtl"] { --plate-x: -1; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
@@ -262,20 +264,33 @@
     }
     [dir="rtl"] .scroll-line { transform-origin: right center; }
 
-    /* Hero (3D Z-Space Stage) */
+    /* Hero (Pinned 3D Z-Portal Fly-Through Stage) */
     .hero {
-      padding-block: clamp(3rem, 6.5vw, 5.25rem) clamp(2rem, 4vw, 3rem);
-      perspective: 1200px;
+      position: relative;
+      height: 146vh;
+      padding-block: 0;
+    }
+    .hero-sticky {
+      position: sticky;
+      top: 78px;
+      min-height: calc(100vh - 96px);
+      min-height: calc(100svh - 96px);
+      display: flex;
+      align-items: center;
+      perspective: 960px;
+      overflow: hidden;
+      padding-block: 0.75rem 1.25rem;
     }
     .hero-card {
+      width: 100%;
       position: relative;
-      padding: clamp(2rem, 5vw, 4rem);
+      padding: clamp(1.85rem, 4.4vw, 3.5rem);
       border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(15, 14, 20, 0.76), rgba(21, 20, 28, 0.62));
+      background: linear-gradient(155deg, rgba(15, 14, 20, 0.8), rgba(21, 20, 28, 0.66));
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border-strong);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       overflow: hidden;
       transform-style: preserve-3d;
       will-change: transform, opacity;
@@ -496,7 +511,7 @@
       margin-top: 0.35rem;
     }
 
-    /* Composed GPU 3D Card Transform Architecture (--tx, --ty, --tz, --rx, --ry, --arc-ry, --rz) */
+    /* Multi-Layer Physical 3D Card Architecture & Z-Corridor Stages */
     .card, .story-card {
       --tx: 0px;
       --ty: 0px;
@@ -504,16 +519,166 @@
       --lift: 0px;
       --rx: 0deg;
       --ry: 0deg;
+      --arc-rx: 0deg;
       --arc-ry: 0deg;
       --rz: 0deg;
-      background: rgba(17, 16, 22, 0.86);
-      border: 1px solid var(--border);
+      position: relative;
+      background: #121118;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 1.65rem;
-      transform: perspective(1080px) translate3d(var(--tx), calc(var(--ty) + var(--lift)), var(--tz)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--arc-ry))) rotate(var(--rz));
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transform: translate3d(var(--tx), calc(var(--ty) + var(--lift)), var(--tz)) rotateX(calc(var(--rx) + var(--arc-rx))) rotateY(calc(var(--ry) + var(--arc-ry))) rotate(var(--rz));
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      will-change: transform;
+      will-change: transform, opacity;
     }
+    /* Physical Multi-Plate Lanyard / Layered 3D Chassis Rim */
+    .z-plate {
+      border-color: rgba(83, 130, 161, 0.46);
+      border-top-color: rgba(135, 184, 218, 0.66);
+      box-shadow:
+        calc(6px * var(--plate-x)) 6px 0 -1px #0d0c13,
+        calc(6px * var(--plate-x)) 6px 0 0 rgba(83, 130, 161, 0.42),
+        calc(12px * var(--plate-x)) 12px 0 -1px #09080d,
+        calc(12px * var(--plate-x)) 12px 0 0 rgba(83, 130, 161, 0.22),
+        0 26px 64px rgba(0, 0, 0, 0.64),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .z-plate.is-z-focus {
+      border-color: rgba(248, 152, 32, 0.58);
+      border-top-color: rgba(253, 186, 116, 0.78);
+      box-shadow:
+        calc(6px * var(--plate-x)) 6px 0 -1px #100e16,
+        calc(6px * var(--plate-x)) 6px 0 0 rgba(248, 152, 32, 0.5),
+        calc(12px * var(--plate-x)) 12px 0 -1px #09080d,
+        calc(12px * var(--plate-x)) 12px 0 0 rgba(83, 130, 161, 0.3),
+        0 30px 76px rgba(0, 0, 0, 0.74),
+        0 0 0 1px rgba(248, 152, 32, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .z-deck-card,
+    .traits-z-deck .trait-item,
+    .sector-panel,
+    .story-card,
+    .step-node-card {
+      transform-origin: 50% 12%;
+    }
+
+    /* Universal Pinned 3D Z-Traversal Stage */
+    .z-track-abilities { position: relative; height: 270vh; }
+    .z-track-ethos { position: relative; height: 245vh; }
+    .z-track-contrib { position: relative; height: 210vh; }
+    .z-track-engage { position: relative; height: 295vh; }
+
+    .z-stage-sticky {
+      position: sticky;
+      top: 84px;
+      height: calc(100vh - 104px);
+      height: calc(100svh - 104px);
+      min-height: 490px;
+      max-height: 750px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(155deg, rgba(15, 14, 20, 0.68), rgba(21, 20, 28, 0.5));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: clamp(1.4rem, 3vw, 2.35rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      overflow: hidden;
+      perspective: 920px;
+    }
+    .z-stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: relative;
+      z-index: 20;
+    }
+    .z-layer-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .z-pill {
+      min-width: 38px;
+      min-height: 34px;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: rgba(9, 8, 12, 0.65);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .z-pill.active {
+      color: #fff;
+      border-color: var(--flame);
+      background: var(--flame-dim);
+    }
+
+    .z-deck-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 880px;
+      perspective-origin: 50% 4%;
+      transform-style: preserve-3d;
+      padding-top: 2.9rem;
+    }
+    .z-deck-card {
+      position: absolute;
+      width: min(670px, 100%);
+      margin: 0 auto;
+      padding: clamp(1.5rem, 3vw, 2.3rem);
+      border-radius: var(--radius-lg);
+      background: #121118;
+      border: 1px solid rgba(83, 130, 161, 0.42);
+      will-change: transform, opacity;
+    }
+    .z-deck-card h3 { font-size: clamp(1.25rem, 2.3vw, 1.62rem); margin-bottom: 0.65rem; }
+    .z-deck-card p { font-size: clamp(0.92rem, 1.5vw, 1.02rem); line-height: 1.65; color: var(--text-soft); }
+
+    .ethos-z-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.35rem;
+      align-items: center;
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+    .traits-z-deck {
+      position: relative;
+      height: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 860px;
+      perspective-origin: 50% 4%;
+      transform-style: preserve-3d;
+      padding-top: 2.5rem;
+    }
+    .traits-z-deck .trait-item {
+      position: absolute;
+      width: 100%;
+      padding: clamp(1.35rem, 2.6vw, 1.9rem);
+      background: #121118;
+      border: 1px solid rgba(83, 130, 161, 0.42);
+      border-radius: var(--radius-lg);
+    }
+    .traits-z-deck .trait-item h4 { font-size: 1.12rem; margin-bottom: 0.45rem; }
+    .traits-z-deck .trait-item p { font-size: 0.93rem; color: var(--text-soft); line-height: 1.6; }
     .card.is-resetting, .story-card.is-resetting {
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -746,22 +911,24 @@
       min-height: 360px;
       display: flex;
       align-items: center;
-      perspective: 1100px;
+      padding-top: 3.1rem;
+      perspective: 860px;
+      perspective-origin: 50% 4%;
       transform-style: preserve-3d;
     }
     .sector-panel {
-      --panel-y: 26px;
-      --panel-z: -150px;
+      --panel-y: -44px;
+      --panel-z: -190px;
       --panel-rx: -2deg;
       min-width: 0;
       position: absolute;
-      inset: 0;
+      inset: 3.1rem 0 0 0;
       margin: auto 0;
       height: fit-content;
-      max-height: 100%;
+      max-height: calc(100% - 3.1rem);
       overflow-y: auto;
       background: #121118;
-      border: 1px solid rgba(248, 152, 32, 0.36);
+      border: 1px solid rgba(83, 130, 161, 0.45);
       border-radius: var(--radius-lg);
       padding: clamp(1.55rem, 3.2vw, 2.4rem);
       display: flex;
@@ -785,7 +952,6 @@
       --panel-y: 0px;
       --panel-z: 0px;
       --panel-rx: 0deg;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(248, 152, 32, 0.14);
     }
     .panel-role {
       padding: 0.3rem 0.75rem;
@@ -852,64 +1018,77 @@
     }
     [dir="rtl"] .impact-list li::before { content: "←"; }
 
-    /* 04: Horizontal Storytelling Rail (Architectural Case Notes) */
+    /* 04: Diagonal 3D Z-Echelon Case Notes Stage */
     .rail-scene {
       position: relative;
-      height: 290vh;
+      height: 315vh;
     }
     .rail-sticky {
       position: sticky;
       top: 84px;
       height: calc(100vh - 104px);
       height: calc(100svh - 104px);
-      min-height: 490px;
-      max-height: 700px;
+      min-height: 500px;
+      max-height: 750px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-strong);
       background: linear-gradient(155deg, rgba(15, 14, 20, 0.68), rgba(21, 20, 28, 0.52));
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       overflow: hidden;
+      padding: clamp(1.35rem, 2.8vw, 2.2rem);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      perspective: 1200px;
+      justify-content: space-between;
+      align-items: stretch;
+      perspective: 900px;
     }
     .rail-track {
       position: relative;
+      flex: 1;
+      min-height: 0;
       display: flex;
-      align-items: center;
-      gap: clamp(1.25rem, 3vw, 2.5rem);
-      width: max-content;
-      padding-inline: clamp(1.75rem, 4.5vw, 4rem);
-      padding-bottom: 1.5rem;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 0 2.2rem 0;
       transform-style: preserve-3d;
-      will-change: transform;
     }
     .rail-intro {
-      width: clamp(260px, 28vw, 360px);
+      width: 100%;
       flex: none;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.3rem;
+      position: relative;
+      z-index: 20;
     }
+    .rail-intro .section-sub { margin-top: 0.15rem; }
     .cases-cards-strip {
-      display: contents;
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2.6rem;
+      perspective: 860px;
+      perspective-origin: 50% 4%;
+      transform-style: preserve-3d;
     }
     .story-card {
-      width: clamp(300px, 34vw, 430px);
-      flex: none;
-      border-color: var(--border-strong);
+      position: absolute;
+      width: min(590px, 100%);
+      margin: 0 auto;
+      background: #121118;
+      border-color: rgba(83, 130, 161, 0.45);
       border-radius: var(--radius-lg);
-      padding: clamp(1.4rem, 2.6vw, 2rem);
+      padding: clamp(1.3rem, 2.4vw, 1.85rem);
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.72rem;
     }
     .story-card h3 { margin-bottom: 0; }
-    .story-card:nth-child(even) { --ty: -10px; --rz: -0.8deg; }
-    .story-card:nth-child(odd) { --ty: 10px; --rz: 0.8deg; }
     .rail-bar-wrap {
       position: absolute;
       left: clamp(1.5rem, 4vw, 3rem);
@@ -983,13 +1162,19 @@
       color: var(--text-soft);
     }
 
-    /* 06: Engagement Playbook (Scroll-Drawn Glowing Thread Stepper) */
+    /* 06: Engagement Playbook (Pinned 4-Step 3D Z-Corridor) */
     .thread-stepper {
       position: relative;
+      flex: 1;
+      min-height: 250px;
       display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-      padding-inline-start: clamp(2.25rem, 4vw, 3.25rem);
+      align-items: center;
+      justify-content: center;
+      padding-inline-start: clamp(2rem, 3.5vw, 3rem);
+      padding-top: 3.1rem;
+      perspective: 880px;
+      perspective-origin: 50% 4%;
+      transform-style: preserve-3d;
     }
     .thread-rail {
       position: absolute;
@@ -997,7 +1182,7 @@
       bottom: 14px;
       inset-inline-start: 11px;
       width: 2px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 2px;
       overflow: hidden;
     }
@@ -1010,41 +1195,23 @@
       will-change: transform;
     }
     .step-node-card {
-      --tx: 14px;
-      position: relative;
+      position: absolute;
+      width: min(640px, calc(100% - 2.2rem));
       display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 72px 1fr;
+      gap: 1.15rem;
       align-items: center;
-      opacity: 0.45;
-      transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-    }
-    [dir="rtl"] .step-node-card { --tx: -14px; }
-    .step-node-card.is-tilting {
-      transition: opacity 0.38s ease, border-color 0.3s ease;
+      background: #121118;
+      border: 1px solid rgba(83, 130, 161, 0.45);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 2.8vw, 2.1rem);
+      will-change: transform, opacity;
     }
     .step-node-card::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: calc(-1 * clamp(2.25rem, 4vw, 3.25rem) + 5px);
-      top: 50%;
-      transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--roast-bg);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+      display: none;
     }
     .step-node-card.lit {
-      --tx: 0px;
-      opacity: 1;
       border-color: var(--flame-border);
-    }
-    .step-node-card.lit::before {
-      background: var(--flame);
-      border-color: var(--flame);
-      box-shadow: 0 0 14px rgba(248, 152, 32, 0.65);
     }
     .engage-num {
       font-size: 2.2rem;
@@ -1314,26 +1481,61 @@
       [dir="rtl"] .cmd-menu-lbl { font-family: var(--font-ar); }
       .step-btn { width: 42px; height: 42px; font-size: 1.08rem; }
 
-      .hero { padding-block: 1.15rem 1.65rem; }
-      .hero-card { padding: 1.35rem 1.2rem; border-radius: 22px; }
-      .hero-meta-bar { gap: 0.65rem; margin-bottom: 1.1rem; }
+      .hero { height: 140vh; padding-block: 0; }
+      .hero-sticky { top: 74px; min-height: calc(100svh - 88px); padding-block: 0.4rem 1rem; }
+      .hero-card { padding: 1.3rem 1.15rem; border-radius: 22px; }
+      .hero-meta-bar { gap: 0.65rem; margin-bottom: 1rem; }
       .hero-identity { gap: 0.75rem; min-width: 0; }
       .status-badge { font-size: 0.68rem; padding: 0.34rem 0.72rem; line-height: 1.35; }
-      .hero-title { font-size: clamp(1.82rem, 7.6vw, 2.45rem); line-height: 1.12; }
-      [dir="rtl"] .hero-title { font-size: clamp(1.68rem, 7.2vw, 2.3rem); line-height: 1.28; }
-      .hero-lead { margin-top: 0.95rem; font-size: 0.96rem; line-height: 1.6; }
-      .profile-links { margin-top: 1.35rem; gap: 0.55rem; }
-      .hero-metrics { margin-top: 1.65rem; padding-top: 1.25rem; grid-template-columns: repeat(2, 1fr); gap: 0.95rem 0.85rem; }
-      .hero-scroll-hint { margin-top: 1.1rem; }
+      .hero-title { font-size: clamp(1.76rem, 7.3vw, 2.35rem); line-height: 1.12; }
+      [dir="rtl"] .hero-title { font-size: clamp(1.64rem, 7vw, 2.22rem); line-height: 1.26; }
+      .hero-lead { margin-top: 0.85rem; font-size: 0.94rem; line-height: 1.56; }
+      .profile-links { margin-top: 1.2rem; gap: 0.5rem; }
+      .hero-metrics { margin-top: 1.35rem; padding-top: 1.1rem; grid-template-columns: repeat(2, 1fr); gap: 0.85rem 0.8rem; }
+      .hero-scroll-hint { margin-top: 0.95rem; }
 
-      .section { padding-block: 2rem; }
-      .section-head { margin-bottom: 1.25rem; }
-      .card { padding: 1.3rem 1.2rem; }
+      .section { padding-block: 1.65rem; }
+      .section-head { margin-bottom: 1rem; }
+      .card { padding: 1.2rem 1.1rem; }
       .grid-3, .grid-2, .voice-layout, .contact-card { grid-template-columns: 1fr; }
-      .quote-card { padding: 1.4rem 1.25rem; border-radius: 22px; }
+
+      .z-track-abilities { height: 250vh; }
+      .z-track-ethos { height: 235vh; }
+      .z-track-contrib { height: 195vh; }
+      .z-track-engage { height: 275vh; }
+      .z-stage-sticky {
+        top: 76px;
+        height: calc(100vh - 92px);
+        height: calc(100svh - 92px);
+        min-height: 450px;
+        max-height: 750px;
+        padding: 1.1rem 1rem;
+        border-radius: 22px;
+        gap: 0.75rem;
+      }
+      .z-stage-top .section-title { font-size: 1.3rem; line-height: 1.2; }
+      .z-stage-top .section-sub { font-size: 0.84rem; line-height: 1.45; margin-top: 0.2rem; }
+      .z-pill { min-width: 42px; min-height: 42px; font-size: 0.72rem; }
+      .z-deck-viewport { padding-top: 2.15rem; min-height: 210px; }
+      .z-deck-card { padding: 1.25rem 1.1rem; border-radius: 20px; }
+      .z-deck-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+      .z-deck-card p { font-size: 0.88rem; line-height: 1.56; }
+
+      .ethos-z-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 0.85rem;
+      }
+      .quote-card { padding: 1.05rem 1rem; border-radius: 18px; gap: 0.65rem; }
+      .quote-text { font-size: 0.98rem; line-height: 1.46; }
+      .quote-sign { font-size: 0.72rem; }
+      .traits-z-deck { padding-top: 1.85rem; min-height: 155px; }
+      .traits-z-deck .trait-item { padding: 1.1rem 1rem; border-radius: 18px; }
+      .traits-z-deck .trait-item h4 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+      .traits-z-deck .trait-item p { font-size: 0.85rem; line-height: 1.5; }
 
       .sector-track { height: 340vh; }
-      .rail-scene { height: 270vh; }
+      .rail-scene { height: 285vh; }
       .sector-sticky-stage {
         position: sticky;
         top: 76px;
@@ -1346,18 +1548,18 @@
         align-items: stretch;
         padding: 1.05rem 1rem;
         border-radius: 22px;
-        gap: 0.75rem;
+        gap: 0.7rem;
       }
-      .sector-sidebar { gap: 0.55rem; }
-      .sector-sidebar .kicker { margin-bottom: 0.15rem; font-size: 0.68rem; }
-      .sector-sidebar .section-title { font-size: 1.25rem; line-height: 1.2; }
-      .sector-era-ghost { font-size: 1.18rem; }
+      .sector-sidebar { gap: 0.5rem; }
+      .sector-sidebar .kicker { margin-bottom: 0.12rem; font-size: 0.68rem; }
+      .sector-sidebar .section-title { font-size: 1.22rem; line-height: 1.2; }
+      .sector-era-ghost { font-size: 1.15rem; }
       .sector-tabs {
         flex-direction: row;
         overflow-x: auto;
         scroll-snap-type: x proximity;
         scrollbar-width: none;
-        padding-bottom: 0.15rem;
+        padding-bottom: 0.12rem;
         -webkit-overflow-scrolling: touch;
       }
       .sector-tabs::-webkit-scrollbar { display: none; }
@@ -1365,80 +1567,75 @@
         flex: 0 0 auto;
         min-width: 155px;
         min-height: 42px;
-        padding: 0.45rem 0.72rem;
+        padding: 0.42rem 0.7rem;
         scroll-snap-align: center;
       }
       .sector-tab-era { font-size: 0.62rem; }
       .sector-tab-name { font-size: 0.8rem; }
-      .sector-stage-deck { min-height: 0; height: 100%; touch-action: pan-y; }
+      .sector-stage-deck { min-height: 0; height: 100%; padding-top: 2.05rem; touch-action: pan-y; }
       .sector-panel {
-        padding: 1.05rem 1rem;
+        inset: 2.05rem 0 0 0;
+        max-height: calc(100% - 2.05rem);
+        padding: 1rem 0.95rem;
         border-radius: 18px;
-        gap: 0.75rem;
+        gap: 0.65rem;
       }
-      .panel-header { margin-bottom: 0.45rem; gap: 0.45rem; }
-      .panel-role { font-size: 0.68rem; padding: 0.22rem 0.62rem; }
-      .panel-hint { font-size: 0.7rem; }
-      .panel-title { font-size: 1.1rem; margin-bottom: 0.4rem; }
-      .panel-body { font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.55rem; }
-      .impact-list { gap: 0.35rem; }
-      .impact-list li { font-size: 0.81rem; line-height: 1.45; }
+      .panel-header { margin-bottom: 0.4rem; gap: 0.4rem; }
+      .panel-role { font-size: 0.67rem; padding: 0.2rem 0.6rem; }
+      .panel-hint { font-size: 0.68rem; }
+      .panel-title { font-size: 1.06rem; margin-bottom: 0.35rem; }
+      .panel-body { font-size: 0.83rem; line-height: 1.48; margin-bottom: 0.45rem; }
+      .impact-list { gap: 0.32rem; }
+      .impact-list li { font-size: 0.8rem; line-height: 1.42; }
 
       .rail-sticky {
         position: sticky;
         top: 76px;
         height: calc(100vh - 92px);
         height: calc(100svh - 92px);
-        min-height: 450px;
-        max-height: 680px;
-        padding-block: 1rem 3rem;
+        min-height: 460px;
+        max-height: 750px;
+        padding: 1.1rem 1rem;
         border-radius: 22px;
       }
-      .rail-track {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 1.15rem;
-        width: max-content;
-        padding-inline: 1.25rem;
-        padding-bottom: 1.25rem;
-      }
-      .rail-intro { width: clamp(235px, 68vw, 300px); gap: 0.55rem; }
-      .cases-cards-strip { display: contents; }
+      .rail-track { padding: 0 0 2.1rem 0; }
+      .rail-intro .section-title { font-size: 1.28rem; line-height: 1.2; }
+      .rail-intro .section-sub { font-size: 0.83rem; line-height: 1.42; }
+      .cases-cards-strip { padding-top: 1.95rem; }
       .story-card {
-        width: clamp(272px, 76vw, 340px);
-        padding: 1.15rem 1.1rem;
-        gap: 0.6rem;
-        border-radius: 20px;
+        width: 100%;
+        padding: 1.05rem 1rem;
+        gap: 0.5rem;
+        border-radius: 18px;
       }
-      .story-card:nth-child(even) { --ty: -7px; --rz: -0.6deg; }
-      .story-card:nth-child(odd) { --ty: 7px; --rz: 0.6deg; }
-      .case-step { padding-top: 0.48rem; }
-      .case-text { font-size: 0.83rem; line-height: 1.48; }
+      .story-card h3 { font-size: 1.08rem; }
+      .case-step { padding-top: 0.42rem; }
+      .case-text { font-size: 0.81rem; line-height: 1.44; }
       .rail-bar-wrap {
-        left: 1.15rem;
-        right: 1.15rem;
-        bottom: 0.85rem;
+        left: 1rem;
+        right: 1rem;
+        bottom: 0.8rem;
       }
 
-      .aperture-shell { padding: 1.4rem 1.15rem; border-radius: 22px; }
-      .edu-strip { padding: 1rem 1.1rem; gap: 0.6rem; }
+      .aperture-shell { padding: 1.15rem 1rem; border-radius: 22px; }
+      .aperture-shell .section-title { font-size: 1.28rem; line-height: 1.2; }
+      .aperture-shell .grid-2 { margin-top: 0.85rem; gap: 0.75rem; }
+      .aperture-shell .card { padding: 1rem 0.95rem; }
+      .aperture-shell .card h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+      .aperture-shell .card p { font-size: 0.82rem; line-height: 1.46; }
+      .edu-strip { margin-top: 0.75rem; padding: 0.75rem 0.9rem; gap: 0.35rem; font-size: 0.8rem; }
 
-      .thread-stepper { padding-inline-start: 1.85rem; gap: 0.9rem; }
-      .thread-rail { inset-inline-start: 9px; }
+      .thread-stepper { padding-inline-start: 1.55rem; padding-top: 2.15rem; min-height: 200px; }
+      .thread-rail { inset-inline-start: 7px; }
       .step-node-card {
-        --tx: 6px;
+        width: calc(100% - 1.55rem);
         grid-template-columns: 44px 1fr;
         align-items: start;
-        gap: 0.8rem;
+        gap: 0.75rem;
+        padding: 1.15rem 1rem;
+        border-radius: 18px;
       }
-      [dir="rtl"] .step-node-card { --tx: -6px; }
-      .step-node-card::before {
-        inset-inline-start: calc(-1.85rem + 3px);
-        width: 13px;
-        height: 13px;
-      }
-      .engage-num { font-size: 1.55rem; padding-top: 0.12rem; }
+      .engage-num { font-size: 1.5rem; padding-top: 0.1rem; }
 
       .contact-card { padding: 1.45rem 1.2rem; border-radius: 22px; gap: 1.35rem; }
 
@@ -1464,6 +1661,14 @@
     }
 
     @media (max-width: 768px) {
+      .z-stage-sticky,
+      .sector-sticky-stage,
+      .rail-sticky {
+        top: 72px;
+        height: calc(100vh - 144px);
+        height: calc(100svh - 144px);
+        min-height: 420px;
+      }
       .mobile-dock {
         position: fixed;
         left: 0.75rem;
@@ -1574,6 +1779,29 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .webgl-stage { display: none !important; }
+      .hero, .z-track-abilities, .z-track-ethos, .sector-track, .rail-scene, .z-track-contrib, .z-track-engage {
+        height: auto !important;
+      }
+      .hero-sticky, .z-stage-sticky, .rail-sticky, .sector-sticky-stage {
+        position: static !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+      }
+      .z-deck-viewport, .traits-z-deck, .cases-cards-strip, .thread-stepper {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+        height: auto !important;
+        padding-top: 0.5rem !important;
+      }
+      .z-deck-card, .traits-z-deck .trait-item, .story-card, .step-node-card {
+        position: static !important;
+        width: 100% !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
       .pulse-dot::after,
       .hero-stagger,
       .hero-scroll-hint span:last-child,
@@ -1604,8 +1832,8 @@
     /* Executive CV Print / PDF Layout */
     @media print {
       .backdrop, .webgl-stage, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .mobile-dock,
-      .btn, .stage-nav, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
-      .hero-mesh, .hero-spotlight { display: none !important; }
+      .btn, .stage-nav, .z-layer-pills, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
+      .hero-mesh, .hero-spotlight, .z-plate::after { display: none !important; }
       body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
       .container { width: 100% !important; max-width: none !important; }
       .section { padding-block: 1.1rem !important; }
@@ -1614,7 +1842,7 @@
         transform: none !important;
         color: #111827 !important;
       }
-      .card, .story-card, .hero-card, .quote-card, .sector-panel, .contact-card,
+      .card, .z-deck-card, .story-card, .hero-card, .quote-card, .sector-panel, .contact-card,
       .aperture-shell, .trait-item, .edu-strip, .channel-row {
         background: #fff !important;
         color: #111827 !important;
@@ -1630,8 +1858,11 @@
       }
       .kicker, .hero-title .accent, .quote-sign, .case-lbl.outcome { color: #b45309 !important; }
       .card-index, .case-lbl, .panel-role { color: #1d4ed8 !important; background: none !important; border: 0 !important; padding: 0 !important; }
-      .sector-track, .rail-scene { height: auto !important; }
-      .sector-sticky-stage, .rail-sticky, .sector-stage-deck {
+      .hero, .z-track-abilities, .z-track-ethos, .sector-track, .rail-scene, .z-track-contrib, .z-track-engage {
+        height: auto !important;
+      }
+      .hero-sticky, .z-stage-sticky, .sector-sticky-stage, .rail-sticky, .sector-stage-deck,
+      .z-deck-viewport, .ethos-z-grid, .traits-z-deck, .cases-cards-strip, .thread-stepper {
         position: static !important;
         height: auto !important;
         min-height: 0 !important;
@@ -1641,11 +1872,12 @@
         padding: 0 !important;
       }
       .sector-era-ghost { display: none !important; }
-      .sector-panel,
-      .sector-panel.is-past,
-      .sector-panel.is-active {
+      .sector-panel, .sector-panel.is-past, .sector-panel.is-active,
+      .z-deck-card, .traits-z-deck .trait-item, .story-card, .step-node-card {
         position: static !important;
+        width: 100% !important;
         display: flex !important;
+        flex-direction: column !important;
         opacity: 1 !important;
         pointer-events: auto !important;
         transition: none !important;
@@ -1659,7 +1891,6 @@
         padding: 0 !important;
       }
       .rail-intro { width: 100% !important; margin-bottom: 0.75rem !important; }
-      .story-card { width: 100% !important; margin-top: 0.85rem !important; }
     }
   </style>
 </head>
@@ -1719,9 +1950,10 @@
       <button type="button" class="ch-dot" data-jump="contact"><span class="ch-num">07</span><span class="ch-lbl" data-i18n="navContact">Contact</span></button>
     </nav>
 
-    <!-- 00. Identity & Voice -->
-    <section class="hero">
-      <div id="heroCard" class="hero-card">
+    <!-- 00. Identity & Voice (Pinned Z-Portal Fly-Through) -->
+    <section id="heroSection" class="hero">
+      <div class="hero-sticky">
+      <div id="heroCard" class="hero-card z-plate is-z-focus">
         <canvas id="heroMesh" class="hero-mesh" aria-hidden="true"></canvas>
         <div class="hero-spotlight"></div>
         <div class="hero-inner">
@@ -1779,66 +2011,84 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 01. Core Abilities -->
-    <section id="abilities" class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker mono" data-i18n="abKicker">01 // CORE ABILITIES</div>
-          <h2 class="section-title" data-i18n="abTitle">What I Bring to Complex Organizations</h2>
-          <p class="section-sub" data-i18n="abSub">Technology stacks evolve; architectural judgment, system clarity, and execution discipline compound over time.</p>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-index mono" data-i18n="ab1Idx">01 · ARCHITECTURE &amp; DIRECTION</div>
-          <h3 data-i18n="ab1Title">System Design That Endures</h3>
-          <p data-i18n="ab1Body">Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.</p>
-        </article>
-        <article class="card">
-          <div class="card-index mono" data-i18n="ab2Idx">02 · CROSS-LAYER FLUENCY</div>
-          <h3 data-i18n="ab2Title">Unblocked Across Every Layer</h3>
-          <p data-i18n="ab2Body">Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.</p>
-        </article>
-        <article class="card">
-          <div class="card-index mono" data-i18n="ab3Idx">03 · TECHNICAL LEADERSHIP</div>
-          <h3 data-i18n="ab3Title">Multiplying Team Output</h3>
-          <p data-i18n="ab3Body">Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.</p>
-        </article>
       </div>
     </section>
 
-    <!-- 02. Personality & Engineering Ethos -->
-    <section id="ethos" class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker mono" data-i18n="etKicker">02 // PERSONALITY &amp; ETHOS</div>
-          <h2 class="section-title" data-i18n="etTitle">How I Think, Lead &amp; Build</h2>
+    <!-- 01. Core Abilities (Pinned 3-Layer 3D Z-Corridor) -->
+    <section id="abilities" class="section z-track-abilities">
+      <div class="z-stage-sticky">
+        <div class="z-stage-top">
+          <div>
+            <div class="kicker mono" data-i18n="abKicker">01 // CORE ABILITIES</div>
+            <h2 class="section-title" data-i18n="abTitle">What I Bring to Complex Organizations</h2>
+            <p class="section-sub" data-i18n="abSub">Technology stacks evolve; architectural judgment, system clarity, and execution discipline compound over time.</p>
+          </div>
+          <div id="abilitiesPills" class="z-layer-pills mono">
+            <button type="button" class="z-pill active" data-ab-idx="0">01</button>
+            <button type="button" class="z-pill" data-ab-idx="1">02</button>
+            <button type="button" class="z-pill" data-ab-idx="2">03</button>
+          </div>
+        </div>
+
+        <div class="z-deck-viewport">
+          <article class="card z-deck-card z-plate is-z-focus">
+            <div class="card-index mono" data-i18n="ab1Idx">01 · ARCHITECTURE &amp; DIRECTION</div>
+            <h3 data-i18n="ab1Title">System Design That Endures</h3>
+            <p data-i18n="ab1Body">Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.</p>
+          </article>
+          <article class="card z-deck-card z-plate">
+            <div class="card-index mono" data-i18n="ab2Idx">02 · CROSS-LAYER FLUENCY</div>
+            <h3 data-i18n="ab2Title">Unblocked Across Every Layer</h3>
+            <p data-i18n="ab2Body">Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.</p>
+          </article>
+          <article class="card z-deck-card z-plate">
+            <div class="card-index mono" data-i18n="ab3Idx">03 · TECHNICAL LEADERSHIP</div>
+            <h3 data-i18n="ab3Title">Multiplying Team Output</h3>
+            <p data-i18n="ab3Body">Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.</p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="voice-layout">
-        <div class="quote-card">
-          <p id="ethosQuote" class="quote-text" data-i18n="etQuote">
-            “Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”
-          </p>
-          <div class="quote-sign mono" data-i18n="etSign">— ENGINEERING PHILOSOPHY · EARNED OVER A DECADE IN PRODUCTION</div>
+    <!-- 02. Personality & Engineering Ethos (Pinned Layered Z-Cascade) -->
+    <section id="ethos" class="section z-track-ethos">
+      <div class="z-stage-sticky">
+        <div class="z-stage-top">
+          <div>
+            <div class="kicker mono" data-i18n="etKicker">02 // PERSONALITY &amp; ETHOS</div>
+            <h2 class="section-title" data-i18n="etTitle">How I Think, Lead &amp; Build</h2>
+          </div>
+          <div id="ethosPills" class="z-layer-pills mono">
+            <button type="button" class="z-pill active" data-et-idx="0">01</button>
+            <button type="button" class="z-pill" data-et-idx="1">02</button>
+            <button type="button" class="z-pill" data-et-idx="2">03</button>
+          </div>
         </div>
 
-        <div class="traits-stack">
-          <div class="trait-item">
-            <h4 data-i18n="tr1Title">Pragmatic Over Performative</h4>
-            <p data-i18n="tr1Body">I favor strong typing, explicit contracts, and proven architecture over hype-driven complexity.</p>
+        <div class="ethos-z-grid">
+          <div id="ethosQuoteCard" class="quote-card z-plate is-z-focus">
+            <p id="ethosQuote" class="quote-text" data-i18n="etQuote">
+              “Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”
+            </p>
+            <div class="quote-sign mono" data-i18n="etSign">— ENGINEERING PHILOSOPHY · EARNED OVER A DECADE IN PRODUCTION</div>
           </div>
-          <div class="trait-item">
-            <h4 data-i18n="tr2Title">Calm in Uncharted Territory</h4>
-            <p data-i18n="tr2Body">Whether stepping into a high-stakes legacy core, an unfamiliar protocol, or a tight deadline, I focus on isolating root causes and shipping clean solutions.</p>
-          </div>
-          <div class="trait-item">
-            <h4 data-i18n="tr3Title">Direct &amp; Collaborative</h4>
-            <p data-i18n="tr3Body">Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.</p>
+
+          <div class="traits-z-deck">
+            <div class="trait-item z-plate is-z-focus">
+              <div class="card-index mono">01 // ETHOS</div>
+              <h4 data-i18n="tr1Title">Pragmatic Over Performative</h4>
+              <p data-i18n="tr1Body">I favor strong typing, explicit contracts, and proven architecture over hype-driven complexity.</p>
+            </div>
+            <div class="trait-item z-plate">
+              <div class="card-index mono">02 // ETHOS</div>
+              <h4 data-i18n="tr2Title">Calm in Uncharted Territory</h4>
+              <p data-i18n="tr2Body">Whether stepping into a high-stakes legacy core, an unfamiliar protocol, or a tight deadline, I focus on isolating root causes and shipping clean solutions.</p>
+            </div>
+            <div class="trait-item z-plate">
+              <div class="card-index mono">03 // ETHOS</div>
+              <h4 data-i18n="tr3Title">Direct &amp; Collaborative</h4>
+              <p data-i18n="tr3Body">Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1890,7 +2140,7 @@
           </div>
 
           <div id="casesCardsStrip" class="cases-cards-strip">
-          <article class="story-card">
+          <article class="story-card z-plate is-z-focus">
             <div class="card-index mono" data-i18n="cs1Idx">CASE 01 · HIGH-ASSURANCE</div>
             <h3 data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</h3>
             <div class="case-step">
@@ -1907,7 +2157,7 @@
             </div>
           </article>
 
-          <article class="story-card">
+          <article class="story-card z-plate">
             <div class="card-index mono" data-i18n="cs2Idx">CASE 02 · MULTI-SQUAD SYNC</div>
             <h3 data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</h3>
             <div class="case-step">
@@ -1924,7 +2174,7 @@
             </div>
           </article>
 
-          <article class="story-card">
+          <article class="story-card z-plate">
             <div class="card-index mono" data-i18n="cs3Idx">CASE 03 · LIVE OPERATIONS</div>
             <h3 data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</h3>
             <div class="case-step">
@@ -1954,9 +2204,10 @@
       </div>
     </section>
 
-    <!-- 05. Contributions & Mentorship (Widening Aperture Showcase) -->
-    <section id="contributions" class="section reveal">
-      <div id="contribAperture" class="aperture-shell">
+    <!-- 05. Contributions & Mentorship (Pinned Multi-Layer Z-Chamber) -->
+    <section id="contributions" class="section z-track-contrib">
+      <div class="z-stage-sticky" style="justify-content:center">
+      <div id="contribAperture" class="aperture-shell" style="transform-style:preserve-3d">
         <div class="section-head" style="margin-bottom:0">
           <div>
             <div class="kicker mono" data-i18n="cnKicker">05 // CONTRIBUTIONS &amp; MENTORSHIP</div>
@@ -1964,76 +2215,85 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <article class="card">
+        <div class="grid-2" style="perspective:880px;transform-style:preserve-3d">
+          <article class="card z-plate is-z-focus">
             <div class="card-index mono" data-i18n="cn1Idx">PEOPLE &amp; CULTURE</div>
             <h3 data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</h3>
             <p data-i18n="c1Body">Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.</p>
           </article>
-          <article class="card">
+          <article class="card z-plate is-z-focus">
             <div class="card-index mono" data-i18n="cn2Idx">ECOSYSTEM &amp; STANDARDS</div>
             <h3 data-i18n="c2Title">Shared Foundations &amp; Open Community</h3>
             <p data-i18n="c2Body">Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.</p>
           </article>
         </div>
 
-        <div class="edu-strip">
+        <div id="contribEduStrip" class="edu-strip">
           <div><strong data-i18n="eduDeg">B.Sc. in Computer Science</strong> · <span data-i18n="eduUni">University of Kufa</span></div>
           <div class="mono" style="font-size:0.76rem;color:var(--flame)" data-i18n="eduExtra">FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016</div>
         </div>
       </div>
+      </div>
     </section>
 
-    <!-- 06. Engagement Playbook (Scroll-Drawn Thread Stepper) -->
-    <section id="engage" class="section reveal">
-      <div class="section-head">
-        <div>
-          <div class="kicker mono" data-i18n="egKicker">06 // ENGAGEMENT PLAYBOOK</div>
-          <h2 class="section-title" data-i18n="egTitle">How I Step In &amp; Deliver</h2>
-          <p class="section-sub" data-i18n="egSub">Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.</p>
+    <!-- 06. Engagement Playbook (Pinned 4-Step 3D Z-Corridor) -->
+    <section id="engage" class="section z-track-engage">
+      <div class="z-stage-sticky">
+        <div class="z-stage-top">
+          <div>
+            <div class="kicker mono" data-i18n="egKicker">06 // ENGAGEMENT PLAYBOOK</div>
+            <h2 class="section-title" data-i18n="egTitle">How I Step In &amp; Deliver</h2>
+            <p class="section-sub" data-i18n="egSub">Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.</p>
+          </div>
+          <div id="engagePills" class="z-layer-pills mono">
+            <button type="button" class="z-pill active" data-eg-idx="0">01</button>
+            <button type="button" class="z-pill" data-eg-idx="1">02</button>
+            <button type="button" class="z-pill" data-eg-idx="2">03</button>
+            <button type="button" class="z-pill" data-eg-idx="3">04</button>
+          </div>
         </div>
-      </div>
 
-      <div id="engageStepper" class="thread-stepper">
-        <div class="thread-rail" aria-hidden="true"><div id="threadFill" class="thread-fill"></div></div>
+        <div id="engageStepper" class="thread-stepper">
+          <div class="thread-rail" aria-hidden="true"><div id="threadFill" class="thread-fill"></div></div>
 
-        <article class="card step-node-card">
-          <div class="engage-num mono">01</div>
-          <div>
-            <h3 data-i18n="eg1Title">Architecture Audit</h3>
-            <p data-i18n="eg1Body">Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.</p>
-          </div>
-        </article>
+          <article class="card step-node-card z-plate is-z-focus">
+            <div class="engage-num mono">01</div>
+            <div>
+              <h3 data-i18n="eg1Title">Architecture Audit</h3>
+              <p data-i18n="eg1Body">Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.</p>
+            </div>
+          </article>
 
-        <article class="card step-node-card">
-          <div class="engage-num mono">02</div>
-          <div>
-            <h3 data-i18n="eg2Title">Core System Build</h3>
-            <p data-i18n="eg2Body">Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.</p>
-          </div>
-        </article>
+          <article class="card step-node-card z-plate">
+            <div class="engage-num mono">02</div>
+            <div>
+              <h3 data-i18n="eg2Title">Core System Build</h3>
+              <p data-i18n="eg2Body">Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.</p>
+            </div>
+          </article>
 
-        <article class="card step-node-card">
-          <div class="engage-num mono">03</div>
-          <div>
-            <h3 data-i18n="eg3Title">Team Enablement</h3>
-            <p data-i18n="eg3Body">Guide in-house or external developers through reviews, pairing, and clear engineering standards.</p>
-          </div>
-        </article>
+          <article class="card step-node-card z-plate">
+            <div class="engage-num mono">03</div>
+            <div>
+              <h3 data-i18n="eg3Title">Team Enablement</h3>
+              <p data-i18n="eg3Body">Guide in-house or external developers through reviews, pairing, and clear engineering standards.</p>
+            </div>
+          </article>
 
-        <article class="card step-node-card">
-          <div class="engage-num mono">04</div>
-          <div>
-            <h3 data-i18n="eg4Title">Production Stewardship</h3>
-            <p data-i18n="eg4Body">Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.</p>
-          </div>
-        </article>
+          <article class="card step-node-card z-plate">
+            <div class="engage-num mono">04</div>
+            <div>
+              <h3 data-i18n="eg4Title">Production Stewardship</h3>
+              <p data-i18n="eg4Body">Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- 07. Direct Contact & Verified Channels -->
-    <section id="contact" class="section reveal">
-      <div class="contact-card">
+    <section id="contact" class="section" style="perspective:960px">
+      <div id="contactCard" class="contact-card z-plate is-z-focus">
         <div>
           <div class="kicker mono" data-i18n="ctKicker">07 // DIRECT CONTACT</div>
           <h2 class="section-title" data-i18n="ctTitle">Let's talk architecture, leadership, or product delivery.</h2>
@@ -2552,7 +2812,7 @@
       `).join('');
 
       streamEl.innerHTML = list.map((cur, idx) => `
-        <article id="sectorPanel-${idx}" role="tabpanel" aria-labelledby="sectorTab-${idx}" class="sector-panel ${idx === activeSectorIdx ? 'is-active' : ''}" data-sector-card="${idx}">
+        <article id="sectorPanel-${idx}" role="tabpanel" aria-labelledby="sectorTab-${idx}" class="sector-panel z-plate ${idx === activeSectorIdx ? 'is-active is-z-focus' : ''}" data-sector-card="${idx}">
           <div>
             <div class="panel-header">
               <span class="panel-role">${cur.role}</span>
@@ -2637,11 +2897,16 @@
     const orbCobalt = document.getElementById('orbCobalt');
     const bgRing = document.getElementById('bgRing');
     const scrollLine = document.getElementById('scrollLine');
+    const heroSectionEl = document.getElementById('heroSection');
     const heroCard = document.getElementById('heroCard');
     const heroHintEl = document.getElementById('heroScrollHint');
+    const abilitiesSectionEl = document.getElementById('abilities');
     const abilityCards = Array.from(document.querySelectorAll('#abilities .card'));
+    const abilityPills = Array.from(document.querySelectorAll('#abilitiesPills .z-pill'));
     const ethosSectionEl = document.getElementById('ethos');
+    const ethosQuoteCardEl = document.getElementById('ethosQuoteCard');
     const traitEls = Array.from(document.querySelectorAll('#ethos .trait-item'));
+    const ethosPills = Array.from(document.querySelectorAll('#ethosPills .z-pill'));
     const casesSceneEl = document.getElementById('cases');
     const casesStageEl = document.getElementById('casesStage');
     const casesTrackEl = document.getElementById('casesRailTrack');
@@ -2654,10 +2919,14 @@
     const contribSectionEl = document.getElementById('contributions');
     const contribApertureEl = document.getElementById('contribAperture');
     const contribCards = Array.from(document.querySelectorAll('#contributions .card'));
+    const contribEduStripEl = document.getElementById('contribEduStrip');
+    const engageSectionEl = document.getElementById('engage');
     const engageStepperEl = document.getElementById('engageStepper');
     const threadFillEl = document.getElementById('threadFill');
     const stepCards = Array.from(document.querySelectorAll('#engageStepper .step-node-card'));
+    const engagePills = Array.from(document.querySelectorAll('#engagePills .z-pill'));
     const contactSectionEl = document.getElementById('contact');
+    const contactCardEl = document.getElementById('contactCard');
     const mobileDockEl = document.getElementById('mobileDock');
     const chapterDots = Array.from(document.querySelectorAll('#chapterRail .ch-dot'));
     const chapterTargets = chapterDots.map((d) => document.getElementById(d.getAttribute('data-jump')));
@@ -2688,21 +2957,20 @@
       maxScroll: 1,
       isRtl: false,
       heroRect: { left: 0, top: 0, width: 1, height: 1 },
+      heroRange: 1,
       chapterTops: [],
-      abilityItems: [],
+      abTop: 0,
+      abRange: 1,
       ethosTop: 0,
+      ethosRange: 1,
       achTop: 0,
       achRange: 1,
       casesTop: 0,
       casesRange: 1,
-      casesStageW: 1,
-      casesTrackW: 1,
-      casesMaxShift: 0,
-      storyCenters: [],
       contribTop: 0,
+      contribRange: 1,
       engageTop: 0,
-      engageHeight: 1,
-      stepTops: [],
+      engageRange: 1,
       contactTop: 0
     };
 
@@ -2723,28 +2991,28 @@
         };
       }
 
+      layout.heroRange = heroSectionEl ? Math.max(260, heroSectionEl.offsetHeight - vh * 0.62) : 420;
       layout.chapterTops = chapterTargets.map((el) => (el ? getDocTop(el) : 0));
-      layout.abilityItems = abilityCards.map((c) => ({ top: getDocTop(c), height: Math.max(1, c.offsetHeight) }));
+      layout.abTop = abilitiesSectionEl ? getDocTop(abilitiesSectionEl) : 0;
+      layout.abRange = abilitiesSectionEl ? Math.max(1, abilitiesSectionEl.offsetHeight - vh) : 1;
       layout.ethosTop = ethosSectionEl ? getDocTop(ethosSectionEl) : 0;
+      layout.ethosRange = ethosSectionEl ? Math.max(1, ethosSectionEl.offsetHeight - vh) : 1;
       layout.achTop = achSectionEl ? getDocTop(achSectionEl) : 0;
       layout.achRange = achSectionEl ? Math.max(1, achSectionEl.offsetHeight - vh) : 1;
       layout.casesTop = casesSceneEl ? getDocTop(casesSceneEl) : 0;
       layout.casesRange = casesSceneEl ? Math.max(1, casesSceneEl.offsetHeight - vh) : 1;
-      const stageW = casesStageEl ? casesStageEl.clientWidth : vw;
-      const trackW = casesTrackEl ? casesTrackEl.scrollWidth : stageW;
-      layout.casesStageW = Math.max(1, stageW);
-      layout.casesTrackW = Math.max(1, trackW);
-      layout.casesMaxShift = Math.max(0, trackW - stageW);
-      layout.storyCenters = storyCardEls.map((c) => c.offsetLeft + c.offsetWidth * 0.5);
       layout.contribTop = contribSectionEl ? getDocTop(contribSectionEl) : 0;
-      layout.engageTop = engageStepperEl ? getDocTop(engageStepperEl) : 0;
-      layout.engageHeight = engageStepperEl ? Math.max(1, engageStepperEl.offsetHeight) : 1;
-      layout.stepTops = stepCards.map((c) => getDocTop(c));
+      layout.contribRange = contribSectionEl ? Math.max(1, contribSectionEl.offsetHeight - vh) : 1;
+      layout.engageTop = engageSectionEl ? getDocTop(engageSectionEl) : 0;
+      layout.engageRange = engageSectionEl ? Math.max(1, engageSectionEl.offsetHeight - vh) : 1;
       layout.contactTop = contactSectionEl ? getDocTop(contactSectionEl) : layout.maxScroll;
     }
 
     let lastActiveCh = -1;
     let lastCasesPct = -1;
+    let lastAbIdx = -1;
+    let lastEtIdx = -1;
+    let lastEgIdx = -1;
     let lastHeroGone = null;
     let lastDockVisible = null;
     const stepLitState = stepCards.map(() => false);
@@ -2760,6 +3028,57 @@
       if (casesNextBtn) casesNextBtn.disabled = cp >= 0.98;
     }
 
+    // Universal Zero-Thrash 3D Z-Corridor Card Applicator
+    function applyZDeckCard(el, rawRel, opts) {
+      let rel = 0;
+      if (Math.abs(rawRel) >= 0.16) {
+        rel = rawRel > 0 ? (rawRel - 0.16) / 0.84 : (rawRel + 0.16) / 0.84;
+      }
+      const isFocus = Math.abs(rawRel) < 0.38;
+      const isInteractive = Math.abs(rawRel) < 0.44;
+      el.classList.toggle('is-z-focus', isFocus);
+      el.style.pointerEvents = isInteractive ? 'auto' : 'none';
+
+      let tx = 0, ty = 0, tz = 0, rx = 0, ry = 0, op = 1, zIdx = 10;
+      if (rel > 0) {
+        const d = Math.pow(rel, 0.88);
+        tx = d * opts.xBack;
+        ty = d * opts.yBack;
+        tz = d * opts.zBack;
+        rx = Math.max(-5.5, d * opts.rxBack);
+        ry = d * opts.ryBack;
+        if (rel < 1) {
+          op = 1 - rel * 0.18;
+        } else if (rel < 2) {
+          op = 0.82 - (rel - 1) * 0.26;
+        } else {
+          op = Math.max(0.22, 0.56 - (rel - 2) * 0.2);
+        }
+        zIdx = Math.max(1, 10 - Math.ceil(rel));
+      } else if (rel < 0) {
+        const pass = Math.min(1.35, -rel);
+        tx = pass * opts.xPass;
+        ty = pass * opts.yPass;
+        tz = pass * opts.zPass;
+        rx = pass * opts.rxPass;
+        ry = pass * opts.ryPass;
+        op = Math.max(0, 1 - pass * 1.28);
+        zIdx = 14;
+      }
+
+      el.style.zIndex = String(zIdx);
+      el.style.opacity = op.toFixed(3);
+      if (opts.useVars) {
+        el.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+        el.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+        el.style.setProperty('--tz', `${tz.toFixed(1)}px`);
+        el.style.setProperty('--arc-rx', `${rx.toFixed(2)}deg`);
+        el.style.setProperty('--arc-ry', `${ry.toFixed(2)}deg`);
+      } else {
+        el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+    }
+
     function applyReducedMotionStaticState() {
       if (!reduceMotion) return;
       bgGrid.style.transform = '';
@@ -2768,18 +3087,52 @@
       bgRing.style.transform = '';
       heroCard.style.transform = '';
       heroCard.style.opacity = '';
-      abilityCards.forEach((c) => { c.style.setProperty('--ty', '0px'); c.style.setProperty('--tz', '0px'); });
-      sectorCardEls.forEach((el) => { el.style.opacity = ''; el.style.transform = ''; });
-      storyCardEls.forEach((c) => { c.style.setProperty('--tz', '0px'); c.style.setProperty('--arc-ry', '0deg'); });
-      quoteWordEls.forEach((w) => { w.style.opacity = '1'; });
-      traitEls.forEach((t) => { t.style.transform = ''; t.style.opacity = '1'; });
-      if (contribApertureEl) contribApertureEl.style.clipPath = 'none';
-      contribCards.forEach((c) => { c.style.setProperty('--tx', '0px'); c.style.setProperty('--tz', '0px'); });
-      if (threadFillEl) threadFillEl.style.transform = 'scaleY(1)';
+      heroCard.style.pointerEvents = '';
+      const clearVarCard = (c) => {
+        c.style.setProperty('--tx', '0px');
+        c.style.setProperty('--ty', '0px');
+        c.style.setProperty('--tz', '0px');
+        c.style.setProperty('--arc-rx', '0deg');
+        c.style.setProperty('--arc-ry', '0deg');
+        c.style.opacity = '';
+        c.style.pointerEvents = '';
+        c.style.zIndex = '';
+      };
+      abilityCards.forEach(clearVarCard);
+      storyCardEls.forEach(clearVarCard);
+      contribCards.forEach(clearVarCard);
       stepCards.forEach((c, idx) => {
+        clearVarCard(c);
         c.classList.add('lit');
         stepLitState[idx] = true;
       });
+      sectorCardEls.forEach((el) => {
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.pointerEvents = '';
+        el.style.zIndex = '';
+      });
+      if (ethosQuoteCardEl) {
+        ethosQuoteCardEl.style.transform = '';
+        ethosQuoteCardEl.style.opacity = '';
+      }
+      quoteWordEls.forEach((w) => { w.style.opacity = '1'; });
+      traitEls.forEach((t) => {
+        t.style.transform = '';
+        t.style.opacity = '1';
+        t.style.pointerEvents = '';
+        t.style.zIndex = '';
+      });
+      if (contribApertureEl) contribApertureEl.style.clipPath = 'none';
+      if (contribEduStripEl) {
+        contribEduStripEl.style.transform = '';
+        contribEduStripEl.style.opacity = '';
+      }
+      if (contactCardEl) {
+        contactCardEl.style.transform = '';
+        contactCardEl.style.opacity = '';
+      }
+      if (threadFillEl) threadFillEl.style.transform = 'scaleY(1)';
     }
 
     // Shared 3D Spatial Bridge between Scroll DOM Engine & Three.js WebGL Z-Corridor
@@ -2794,17 +3147,18 @@
     function computeChapterCameraZ(y) {
       const stopsY = [
         0,
-        Math.max(1, layout.chapterTops[1] || 600),
-        Math.max(2, layout.ethosTop || 1200),
-        Math.max(3, layout.achTop || 1800),
-        Math.max(4, (layout.achTop || 1800) + layout.achRange),
-        Math.max(5, layout.casesTop || 3800),
-        Math.max(6, (layout.casesTop || 3800) + layout.casesRange),
-        Math.max(7, layout.contribTop || 5200),
-        Math.max(8, layout.engageTop || 5900),
-        Math.max(9, layout.maxScroll)
+        Math.max(1, layout.abTop || 500),
+        Math.max(2, (layout.abTop || 500) + layout.abRange),
+        Math.max(3, (layout.ethosTop || 1800) + layout.ethosRange),
+        Math.max(4, layout.achTop || 2800),
+        Math.max(5, (layout.achTop || 2800) + layout.achRange),
+        Math.max(6, layout.casesTop || 5200),
+        Math.max(7, (layout.casesTop || 5200) + layout.casesRange),
+        Math.max(8, (layout.contribTop || 6800) + layout.contribRange),
+        Math.max(9, (layout.engageTop || 8000) + layout.engageRange),
+        Math.max(10, layout.maxScroll)
       ];
-      const stopsZ = [9.5, -24, -54, -78, -118, -132, -152, -170, -189, -214];
+      const stopsZ = [9.5, -18, -36, -62, -78, -118, -132, -154, -174, -196, -214];
       if (y <= stopsY[0]) return stopsZ[0];
       const last = stopsY.length - 1;
       if (y >= stopsY[last]) return stopsZ[last];
@@ -2821,13 +3175,24 @@
 
     let smoothY = window.scrollY;
     let rafId = null;
+    window.__isScrollSettled = () => rafId === null && Math.abs(window.scrollY - smoothY) < 0.5;
+    window.__snapSmoothY = () => {
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      smoothY = window.scrollY;
+      renderParallaxFrame();
+    };
 
     function clamp01(v) { return Math.min(1, Math.max(0, v)); }
 
     function renderParallaxFrame() {
       const targetY = window.scrollY;
-      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.14;
       const vh = layout.vh;
+      if (!reduceMotion && Math.abs(targetY - smoothY) > vh * 3.0) {
+        smoothY = targetY - Math.sign(targetY - smoothY) * vh * 1.4;
+      }
+      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.16;
+      const isMob = layout.vw <= 920;
+      const rtlSign = layout.isRtl ? -1 : 1;
       const p = clamp01(smoothY / layout.maxScroll);
 
       scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -2848,7 +3213,7 @@
 
       // Sync active right-edge chapter dot (pure math)
       let activeCh = 0;
-      const thresholdY = smoothY + vh * 0.42;
+      const thresholdY = smoothY + vh * 0.38;
       for (let i = 0; i < layout.chapterTops.length; i++) {
         if (layout.chapterTops[i] <= thresholdY) activeCh = i;
       }
@@ -2857,7 +3222,81 @@
         chapterDots.forEach((d, idx) => d.classList.toggle('active', idx === activeCh));
       }
 
-      // Sticky stage progression + 3D Z-Axis Tunnel Deck (desktop & mobile)
+      // 01: Core Abilities — 3-Layer 3D Z-Corridor Deck
+      if (abilityCards.length) {
+        const abP = clamp01((smoothY - layout.abTop) / layout.abRange);
+        const abFloat = abP * (abilityCards.length - 1);
+        const abIdx = Math.round(abFloat);
+        if (abIdx !== lastAbIdx) {
+          lastAbIdx = abIdx;
+          abilityPills.forEach((b, idx) => b.classList.toggle('active', idx === abIdx));
+        }
+        if (!reduceMotion) {
+          const abOpts = {
+            useVars: true,
+            xBack: (isMob ? 14 : 42) * rtlSign,
+            yBack: isMob ? -34 : -54,
+            zBack: isMob ? -125 : -175,
+            xPass: -(isMob ? 52 : 105) * rtlSign,
+            yPass: 26,
+            zPass: isMob ? 205 : 310,
+            rxBack: -2.0,
+            rxPass: 4.2,
+            ryBack: -3.2 * rtlSign,
+            ryPass: 5.2 * rtlSign
+          };
+          for (let i = 0; i < abilityCards.length; i++) {
+            applyZDeckCard(abilityCards[i], i - abFloat, abOpts);
+          }
+        }
+      }
+
+      // 02: Personality & Ethos — Approaching Quote Plate + 3-Layer Trait Z-Deck
+      if (traitEls.length) {
+        const etP = clamp01((smoothY - layout.ethosTop) / layout.ethosRange);
+        const etFloat = etP * (traitEls.length - 1);
+        const etIdx = Math.round(etFloat);
+        if (etIdx !== lastEtIdx) {
+          lastEtIdx = etIdx;
+          ethosPills.forEach((b, idx) => b.classList.toggle('active', idx === etIdx));
+        }
+        if (!reduceMotion) {
+          const approachP = clamp01((smoothY - (layout.ethosTop - vh * 0.78)) / (vh * 0.72));
+          if (ethosQuoteCardEl) {
+            const qZ = -(1 - approachP) * (isMob ? 140 : 220) + etP * (isMob ? 14 : 28);
+            const qY = (1 - approachP) * 24 - etP * 6;
+            const qRy = etP * 2.4 * rtlSign;
+            ethosQuoteCardEl.style.transform = `translate3d(0, ${qY.toFixed(1)}px, ${qZ.toFixed(1)}px) rotateY(${qRy.toFixed(2)}deg)`;
+            ethosQuoteCardEl.style.opacity = (0.36 + approachP * 0.64).toFixed(3);
+          }
+          if (quoteWordEls.length) {
+            const wordProg = clamp01(approachP * 0.78 + etP * 0.35);
+            const totalW = quoteWordEls.length;
+            for (let i = 0; i < totalW; i++) {
+              const local = clamp01((wordProg - (i / totalW) * 0.72) / 0.28);
+              quoteWordEls[i].style.opacity = (0.28 + local * 0.72).toFixed(3);
+            }
+          }
+          const etOpts = {
+            useVars: false,
+            xBack: (isMob ? 12 : 30) * rtlSign,
+            yBack: isMob ? -30 : -46,
+            zBack: isMob ? -120 : -168,
+            xPass: -(isMob ? 44 : 82) * rtlSign,
+            yPass: 22,
+            zPass: isMob ? 190 : 285,
+            rxBack: -1.8,
+            rxPass: 3.8,
+            ryBack: -2.8 * rtlSign,
+            ryPass: 4.4 * rtlSign
+          };
+          for (let i = 0; i < traitEls.length; i++) {
+            applyZDeckCard(traitEls[i], i - etFloat, etOpts);
+          }
+        }
+      }
+
+      // 03: Track Record & Impact — 5-Sector Layered 3D Z-Tunnel Deck
       if (sectorCardEls.length) {
         const secP = clamp01((smoothY - layout.achTop) / layout.achRange);
         const count = sectorCardEls.length;
@@ -2871,7 +3310,7 @@
         }
         if (idx !== activeSectorIdx) {
           syncActiveSectorUI(idx);
-          if (layout.vw <= 920 && tabsEl && sectorTabEls[idx]) {
+          if (isMob && tabsEl && sectorTabEls[idx]) {
             const btn = sectorTabEls[idx];
             const targetLeft = btn.offsetLeft - (tabsEl.clientWidth - btn.offsetWidth) * 0.5;
             tabsEl.scrollTo({ left: targetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -2879,59 +3318,88 @@
         }
 
         if (!reduceMotion) {
-          const zBackStep = layout.vw <= 768 ? -95 : -145;
-          const yBackStep = layout.vw <= 768 ? -20 : -30;
-          const zPassAmp = layout.vw <= 768 ? 95 : 140;
+          const secOpts = {
+            useVars: false,
+            xBack: (isMob ? 12 : 36) * rtlSign,
+            yBack: isMob ? -28 : -44,
+            zBack: isMob ? -120 : -170,
+            xPass: -(isMob ? 48 : 94) * rtlSign,
+            yPass: 24,
+            zPass: isMob ? 195 : 295,
+            rxBack: -1.8,
+            rxPass: 3.8,
+            ryBack: -2.8 * rtlSign,
+            ryPass: 4.5 * rtlSign
+          };
           for (let i = 0; i < count; i++) {
-            const el = sectorCardEls[i];
-            const rawRel = i - secFloat;
-            let rel = 0;
-            if (Math.abs(rawRel) >= 0.16) {
-              rel = rawRel > 0 ? (rawRel - 0.16) / 0.84 : (rawRel + 0.16) / 0.84;
-            }
-            if (rel === 0) {
-              el.style.zIndex = '5';
-              el.style.opacity = '1';
-              el.style.transform = 'translate3d(0, 0px, 0px) rotateX(0deg)';
-            } else if (rel > 0) {
-              el.style.zIndex = String(Math.max(1, 5 - Math.ceil(rel)));
-              const op = rel <= 1 ? (0.42 - (rel - 0.5) * 0.14) : Math.max(0, 0.24 - (rel - 1) * 0.16);
-              const clampedOp = Math.min(0.88, Math.max(0, rel < 0.35 ? (1 - rel * 1.5) : op));
-              el.style.opacity = clampedOp.toFixed(3);
-              el.style.transform = `translate3d(0, ${(rel * yBackStep).toFixed(1)}px, ${(rel * zBackStep).toFixed(1)}px) rotateX(${(-Math.min(3.4, rel * 1.6)).toFixed(2)}deg)`;
-            } else {
-              el.style.zIndex = '6';
-              const pass = Math.min(1.2, -rel);
-              const op = Math.max(0, 1 - pass * 1.4);
-              el.style.opacity = op.toFixed(3);
-              el.style.transform = `translate3d(0, ${(pass * 22).toFixed(1)}px, ${(pass * zPassAmp).toFixed(1)}px) rotateX(${(pass * 2.4).toFixed(2)}deg)`;
-            }
+            applyZDeckCard(sectorCardEls[i], i - secFloat, secOpts);
           }
         }
       }
 
-      if (casesTrackEl) {
+      // 04: Architectural Case Notes — Diagonal 3D Z-Echelon Runway
+      if (storyCardEls.length) {
         const cp = clamp01((smoothY - layout.casesTop) / layout.casesRange);
         spatialBridge.casesCp = cp;
-        const rtlSign = layout.isRtl ? 1 : -1;
-        const shiftPx = rtlSign * cp * layout.casesMaxShift;
-        casesTrackEl.style.transform = `translate3d(${shiftPx.toFixed(1)}px, 0, 0)`;
+        if (casesTrackEl) casesTrackEl.style.transform = '';
         syncCasesControls(cp);
 
-        if (!reduceMotion && storyCardEls.length === layout.storyCenters.length) {
-          const baseOrigin = layout.isRtl ? (layout.casesStageW - layout.casesTrackW) : 0;
-          const halfW = Math.max(1, layout.casesStageW * 0.5);
-          const zArcAmp = layout.vw <= 768 ? 36 : 68;
-          const ryArcAmp = layout.vw <= 768 ? 5.5 : 9.5;
+        if (!reduceMotion) {
+          const caseFloat = cp * (storyCardEls.length - 1);
+          const caseOpts = {
+            useVars: true,
+            xBack: (isMob ? 18 : 145) * rtlSign,
+            yBack: isMob ? -30 : -44,
+            zBack: isMob ? -130 : -210,
+            xPass: -(isMob ? 68 : 215) * rtlSign,
+            yPass: 18,
+            zPass: isMob ? 205 : 320,
+            rxBack: -1.6,
+            rxPass: 3.4,
+            ryBack: -(isMob ? 3.8 : 9.2) * rtlSign,
+            ryPass: (isMob ? 5.5 : 11.5) * rtlSign
+          };
           for (let i = 0; i < storyCardEls.length; i++) {
-            const cardCenter = baseOrigin + layout.storyCenters[i] + shiftPx;
-            const normD = Math.max(-1.25, Math.min(1.25, (cardCenter - halfW) / (halfW * 1.08)));
-            const absD = Math.abs(normD) < 0.08 ? 0 : (Math.abs(normD) - 0.08) / 0.92;
-            const signedD = Math.sign(normD) * absD;
-            const arcZ = -(absD * absD) * zArcAmp;
-            const arcRy = -signedD * ryArcAmp;
-            storyCardEls[i].style.setProperty('--tz', `${arcZ.toFixed(1)}px`);
-            storyCardEls[i].style.setProperty('--arc-ry', `${arcRy.toFixed(2)}deg`);
+            applyZDeckCard(storyCardEls[i], i - caseFloat, caseOpts);
+          }
+        }
+      }
+
+      // 06: Engagement Playbook — 4-Step Vertical Thread & 3D Z-Corridor
+      if (stepCards.length) {
+        const egP = clamp01((smoothY - layout.engageTop) / layout.engageRange);
+        const egFloat = egP * (stepCards.length - 1);
+        const egIdx = Math.round(egFloat);
+        if (egIdx !== lastEgIdx) {
+          lastEgIdx = egIdx;
+          engagePills.forEach((b, idx) => b.classList.toggle('active', idx === egIdx));
+        }
+        if (threadFillEl && !reduceMotion) {
+          threadFillEl.style.transform = `scaleY(${Math.max(0.08, egP).toFixed(4)})`;
+        }
+        for (let i = 0; i < stepCards.length; i++) {
+          const isLit = i <= egIdx;
+          if (isLit !== stepLitState[i]) {
+            stepLitState[i] = isLit;
+            stepCards[i].classList.toggle('lit', isLit);
+          }
+        }
+        if (!reduceMotion) {
+          const egOpts = {
+            useVars: true,
+            xBack: (isMob ? 12 : 34) * rtlSign,
+            yBack: isMob ? -32 : -50,
+            zBack: isMob ? -125 : -172,
+            xPass: -(isMob ? 46 : 88) * rtlSign,
+            yPass: 24,
+            zPass: isMob ? 200 : 305,
+            rxBack: -1.9,
+            rxPass: 4.0,
+            ryBack: -2.6 * rtlSign,
+            ryPass: 4.4 * rtlSign
+          };
+          for (let i = 0; i < stepCards.length; i++) {
+            applyZDeckCard(stepCards[i], i - egFloat, egOpts);
           }
         }
       }
@@ -2945,78 +3413,68 @@
         orbCobalt.style.transform = `translate3d(${(-p * 18).toFixed(2)}vw, ${(-p * 20).toFixed(2)}vh, 0)`;
         bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 135).toFixed(2)}deg) scale(${(0.92 + p * 0.16).toFixed(3)})`;
 
-        // Hero 3D Z-space recession on scroll
-        const hNorm = clamp01(smoothY / 620);
-        const hZ = -hNorm * (layout.vw <= 768 ? 72 : 115);
-        const hY = -hNorm * 18;
-        const hRx = hNorm * 3.0;
+        // 00: Hero Portal Fly-Through along +Z (flies forward past viewer on scroll)
+        const hpRaw = clamp01(smoothY / layout.heroRange);
+        const hp = hpRaw < 0.04 ? 0 : (hpRaw - 0.04) / 0.96;
+        const hZ = hp * (isMob ? 205 : 320);
+        const hY = -hp * 22;
+        const hRx = hp * 4.2;
+        const hOp = clamp01(1 - Math.max(0, hp - 0.14) / 0.82);
         heroCard.style.transform = `translate3d(0, ${hY.toFixed(1)}px, ${hZ.toFixed(1)}px) rotateX(${hRx.toFixed(2)}deg)`;
-        heroCard.style.opacity = (1 - hNorm * 0.22).toFixed(3);
+        heroCard.style.opacity = hOp.toFixed(3);
+        heroCard.style.pointerEvents = hp > 0.72 ? 'none' : 'auto';
 
-        // Section 01 staggered card depth via CSS vars (--ty, --tz)
-        const depthScale = layout.vw <= 920 ? 14 : 1;
-        const tzAmp = layout.vw <= 920 ? 18 : 34;
-        for (let i = 0; i < abilityCards.length; i++) {
-          const item = layout.abilityItems[i];
-          const viewTop = item.top - smoothY;
-          const c = clamp01((vh - viewTop) / (vh + item.height)) - 0.5;
-          const factor = layout.vw <= 920 ? (i === 1 ? -depthScale : depthScale) : (i === 1 ? -22 : 18);
-          const tz = (0.5 - Math.abs(c)) * tzAmp - tzAmp * 0.32;
-          abilityCards[i].style.setProperty('--ty', `${(c * factor).toFixed(1)}px`);
-          abilityCards[i].style.setProperty('--tz', `${tz.toFixed(1)}px`);
-        }
-
-        // Section 02 word-by-word ethos illumination + trait glide
-        if (quoteWordEls.length) {
-          const ethosViewTop = layout.ethosTop - smoothY;
-          const ep = clamp01((vh * 0.85 - ethosViewTop) / (vh * 0.58));
-          const totalW = quoteWordEls.length;
-          for (let i = 0; i < totalW; i++) {
-            const local = clamp01((ep - (i / totalW) * 0.72) / 0.28);
-            quoteWordEls[i].style.opacity = (0.24 + local * 0.76).toFixed(3);
-          }
-          const rtlSign = layout.isRtl ? -1 : 1;
-          const maxTraitShift = layout.vw <= 920 ? 14 : 18;
-          for (let i = 0; i < traitEls.length; i++) {
-            const tp = clamp01((ep - i * 0.12) / 0.68);
-            const tx = (1 - tp) * maxTraitShift * rtlSign;
-            const tz = -(1 - tp) * (layout.vw <= 920 ? 22 : 38);
-            traitEls[i].style.transform = `perspective(960px) translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px)`;
-            traitEls[i].style.opacity = (0.35 + tp * 0.65).toFixed(3);
-          }
-        }
-
-        // Section 05: Widening Aperture Showcase + 3D Z-Converging Pillars (--tx, --tz)
+        // 05: Mentorship Multi-Layer Z-Chamber (sequential -Z arrival -> plateau -> +Z exit)
         if (contribApertureEl) {
-          const contribViewTop = layout.contribTop - smoothY;
-          const mp = clamp01((vh * 0.92 - contribViewTop) / (vh * 0.6));
-          spatialBridge.contribMp = mp;
-          const maxInset = layout.vw <= 920 ? 5.5 : 7.5;
-          const insetPct = (1 - mp) * maxInset;
+          const approachSpan = vh * 0.62;
+          const totalSpan = approachSpan + layout.contribRange;
+          const cnRaw = clamp01((smoothY - (layout.contribTop - approachSpan)) / Math.max(1, totalSpan));
+          const apOpen = clamp01(cnRaw / 0.42);
+          spatialBridge.contribMp = apOpen;
+          const maxInset = isMob ? 5.0 : 7.0;
+          const insetPct = (1 - apOpen) * maxInset;
           contribApertureEl.style.clipPath = `inset(0 ${insetPct.toFixed(2)}% 0 ${insetPct.toFixed(2)}% round 22px)`;
+
+          const exitP = clamp01((cnRaw - 0.82) / 0.18);
           if (contribCards.length === 2) {
-            const shift = layout.vw <= 920 ? 14 : 18;
-            const tz = -(1 - mp) * (layout.vw <= 920 ? 28 : 48);
-            const rest = (1 - mp) * (layout.isRtl ? -1 : 1);
-            contribCards[0].style.setProperty('--tx', `${(-rest * shift).toFixed(1)}px`);
-            contribCards[1].style.setProperty('--tx', `${(rest * shift).toFixed(1)}px`);
-            contribCards[0].style.setProperty('--tz', `${tz.toFixed(1)}px`);
-            contribCards[1].style.setProperty('--tz', `${tz.toFixed(1)}px`);
+            const p0 = clamp01(cnRaw / 0.44);
+            const p1 = clamp01((cnRaw - 0.14) / 0.48);
+            const z0 = -(1 - p0) * (isMob ? 175 : 270) + exitP * (isMob ? 115 : 185);
+            const z1 = -(1 - p1) * (isMob ? 260 : 410) + exitP * (isMob ? 90 : 145);
+            const x0 = (-(1 - p0) * (isMob ? 14 : 34) - exitP * (isMob ? 18 : 42)) * rtlSign;
+            const x1 = ((1 - p1) * (isMob ? 14 : 34) + exitP * (isMob ? 18 : 42)) * rtlSign;
+            const y0 = (1 - p0) * 20 - exitP * 14;
+            const y1 = -(1 - p1) * 22 - exitP * 10;
+            contribCards[0].style.setProperty('--tx', `${x0.toFixed(1)}px`);
+            contribCards[0].style.setProperty('--ty', `${y0.toFixed(1)}px`);
+            contribCards[0].style.setProperty('--tz', `${z0.toFixed(1)}px`);
+            contribCards[0].style.opacity = Math.max(0.18, (0.34 + p0 * 0.66) * (1 - exitP * 0.82)).toFixed(3);
+
+            contribCards[1].style.setProperty('--tx', `${x1.toFixed(1)}px`);
+            contribCards[1].style.setProperty('--ty', `${y1.toFixed(1)}px`);
+            contribCards[1].style.setProperty('--tz', `${z1.toFixed(1)}px`);
+            contribCards[1].style.opacity = Math.max(0.18, (0.26 + p1 * 0.74) * (1 - exitP * 0.82)).toFixed(3);
+          }
+          if (contribEduStripEl) {
+            const pe = clamp01((cnRaw - 0.24) / 0.48);
+            const ze = -(1 - pe) * (isMob ? 180 : 300) + exitP * 95;
+            const ye = (1 - pe) * 24;
+            contribEduStripEl.style.transform = `translate3d(0, ${ye.toFixed(1)}px, ${ze.toFixed(1)}px)`;
+            contribEduStripEl.style.opacity = Math.max(0.16, (0.22 + pe * 0.78) * (1 - exitP * 0.82)).toFixed(3);
           }
         }
 
-        // Section 06: Scroll-Drawn Glowing Thread Stepper
-        if (threadFillEl && stepCards.length) {
-          const engageViewTop = layout.engageTop - smoothY;
-          const ep = clamp01((vh * 0.72 - engageViewTop) / Math.max(1, layout.engageHeight * 0.85));
-          threadFillEl.style.transform = `scaleY(${ep.toFixed(4)})`;
-          for (let i = 0; i < stepCards.length; i++) {
-            const isLit = (layout.stepTops[i] - smoothY) <= vh * 0.74;
-            if (isLit !== stepLitState[i]) {
-              stepLitState[i] = isLit;
-              stepCards[i].classList.toggle('lit', isLit);
-            }
-          }
+        // 07: Contact Horizon Convergence Plate (-Z approach onto locked 0px plateau)
+        if (contactCardEl) {
+          const ctRaw = clamp01((smoothY - (layout.contactTop - vh * 0.82)) / (vh * 0.64));
+          const ctP = ctRaw > 0.94 ? 1 : ctRaw / 0.94;
+          const ctZ = -(1 - ctP) * (isMob ? 150 : 240);
+          const ctY = (1 - ctP) * 26;
+          const ctRx = (1 - ctP) * 4.2;
+          contactCardEl.style.transform = ctP >= 1
+            ? 'translate3d(0, 0px, 0px) rotateX(0deg)'
+            : `translate3d(0, ${ctY.toFixed(1)}px, ${ctZ.toFixed(1)}px) rotateX(${ctRx.toFixed(2)}deg)`;
+          contactCardEl.style.opacity = (0.34 + ctP * 0.66).toFixed(3);
         }
 
         if (window.__wakeWebGL) window.__wakeWebGL();
@@ -3040,13 +3498,13 @@
     // Section 04 Tactile Prev / Next (scroll-synced across desktop & mobile)
     function stepCasesRail(dir) {
       const curCp = clamp01((window.scrollY - layout.casesTop) / layout.casesRange);
-      const stops = [0, 0.34, 0.68, 1];
+      const stops = [0, 0.5, 1];
       let targetCp = curCp;
       if (dir > 0) {
-        targetCp = stops.find((s) => s > curCp + 0.06) ?? 1;
+        targetCp = stops.find((s) => s > curCp + 0.08) ?? 1;
       } else {
         for (let i = stops.length - 1; i >= 0; i--) {
-          if (stops[i] < curCp - 0.06) { targetCp = stops[i]; break; }
+          if (stops[i] < curCp - 0.08) { targetCp = stops[i]; break; }
         }
       }
       window.scrollTo({
@@ -3057,6 +3515,29 @@
 
     if (casesPrevBtn) casesPrevBtn.addEventListener('click', () => stepCasesRail(-1));
     if (casesNextBtn) casesNextBtn.addEventListener('click', () => stepCasesRail(1));
+
+    // Z-Layer Pill Direct Jump Bindings (Chapters 01, 02, 06)
+    abilityPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-ab-idx') || 0);
+        const denom = Math.max(1, abilityCards.length - 1);
+        window.scrollTo({ top: layout.abTop + layout.abRange * (idx / denom), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    ethosPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-et-idx') || 0);
+        const denom = Math.max(1, traitEls.length - 1);
+        window.scrollTo({ top: layout.ethosTop + layout.ethosRange * (idx / denom), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    engagePills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-eg-idx') || 0);
+        const denom = Math.max(1, stepCards.length - 1);
+        window.scrollTo({ top: layout.engageTop + layout.engageRange * (idx / denom), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
 
     function applyLang() {
       const dict = i18n[lang];
@@ -3130,7 +3611,7 @@
     chapterDots.forEach((dot) => {
       dot.addEventListener('click', () => {
         const idx = chapterDots.indexOf(dot);
-        const y = Math.max(0, (layout.chapterTops[idx] ?? 0) - 76);
+        const y = idx === 0 ? 0 : Math.max(0, (layout.chapterTops[idx] ?? 0) - 8);
         window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
       });
     });
