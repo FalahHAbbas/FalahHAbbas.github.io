@@ -241,11 +241,48 @@
       text-transform: uppercase;
     }
     .pulse-dot {
+      position: relative;
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 10px var(--emerald);
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--emerald);
+      animation: pulseHalo 2.4s ease-out infinite;
+    }
+    @keyframes pulseHalo {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-stagger { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-stagger-2 { animation-delay: 0.08s; }
+    .hero-stagger-3 { animation-delay: 0.16s; }
+    .hero-stagger-4 { animation-delay: 0.24s; }
+    .hero-stagger-5 { animation-delay: 0.32s; }
+    @keyframes hintFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+    .hero-scroll-hint span:last-child {
+      display: inline-block;
+      animation: hintFloat 1.6s ease-in-out infinite;
+    }
+    @keyframes eraSwap {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .sector-era-ghost.swapping {
+      animation: eraSwap 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .loc-tag {
       font-size: 0.76rem;
@@ -609,7 +646,18 @@
       padding-inline-start: 1.25rem;
       font-size: 0.91rem;
       color: var(--muted);
+      opacity: 0;
+      transform: translate3d(12px, 0, 0);
+      transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    [dir="rtl"] .impact-list li { transform: translate3d(-12px, 0, 0); }
+    .sector-panel.is-active .impact-list li {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .sector-panel.is-active .impact-list li:nth-child(1) { transition-delay: 0.08s; }
+    .sector-panel.is-active .impact-list li:nth-child(2) { transition-delay: 0.16s; }
+    .sector-panel.is-active .impact-list li:nth-child(3) { transition-delay: 0.24s; }
     .impact-list li::before {
       content: "→";
       position: absolute;
@@ -930,7 +978,7 @@
         <canvas id="heroMesh" class="hero-mesh" aria-hidden="true"></canvas>
         <div class="hero-spotlight"></div>
         <div class="hero-inner">
-        <div class="hero-meta-bar">
+        <div class="hero-meta-bar hero-stagger">
           <div class="hero-identity">
             <img src="https://avatars.githubusercontent.com/u/45371741?v=4" alt="Falah H. Abbas" class="hero-avatar" loading="eager" />
             <div class="status-badge mono">
@@ -941,15 +989,15 @@
           <span class="loc-tag mono" data-i18n="heroLoc">BAGHDAD, IRAQ · 10+ YEARS</span>
         </div>
 
-        <h1 class="hero-title" data-i18n-html="heroTitle">
+        <h1 class="hero-title hero-stagger hero-stagger-2" data-i18n-html="heroTitle">
           A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.
         </h1>
 
-        <p class="hero-lead" data-i18n="heroLead">
+        <p class="hero-lead hero-stagger hero-stagger-3" data-i18n="heroLead">
           I architect resilient backend ecosystems, craft intuitive mobile and web experiences, and lead engineering teams from ambiguous early ideas to calm, enduring production systems.
         </p>
 
-        <div class="profile-links">
+        <div class="profile-links hero-stagger hero-stagger-4">
           <a href="#contact" class="btn btn-primary" data-i18n="ctaConnect">Start a Conversation ↓</a>
           <a href="https://www.linkedin.com/in/falah-h-abbas-234375ab/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">LinkedIn ↗</a>
           <a href="https://github.com/FalahHAbbas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost mono">GitHub ↗</a>
@@ -1444,7 +1492,13 @@
     function syncActiveSectorUI(idx) {
       const list = sectorsData[lang];
       if (!list[idx]) return;
+      const changed = activeSectorIdx !== idx;
       activeSectorIdx = idx;
+      if (changed) {
+        eraGhostEl.classList.remove('swapping');
+        void eraGhostEl.offsetWidth;
+        eraGhostEl.classList.add('swapping');
+      }
       eraGhostEl.textContent = list[idx].era;
       stepNumEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
       tabsEl.querySelectorAll('.sector-tab').forEach((b, i) => {
@@ -1854,6 +1908,23 @@
         }
       }
       requestAnimationFrame(drawMesh);
+    }
+
+    // 4. Subtle 3D Pointer Tilt on Feature Cards
+    if (!reduceMotion) {
+      document.querySelectorAll('#abilities .card, #contributions .card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const r = card.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -5.5;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 5.5;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+          kickParallax();
+        });
+      });
     }
   </script>
 </body>
