@@ -78,13 +78,16 @@
       --radius-md: 18px;
       --radius-pill: 999px;
       --plate-x: 1;
+      --depth-bg: #09080c;
+      --depth-orb-a: rgba(248, 152, 32, 0.13);
+      --depth-orb-b: rgba(83, 130, 161, 0.14);
     }
     [dir="rtl"] { --plate-x: -1; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
     body {
-      background: var(--roast-bg);
+      background: var(--depth-bg);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.68;
@@ -151,12 +154,12 @@
     .orb-flame {
       top: -16vh;
       left: -10vw;
-      background: radial-gradient(circle, rgba(248, 152, 32, 0.12) 0%, transparent 66%);
+      background: radial-gradient(circle, var(--depth-orb-a) 0%, transparent 66%);
     }
     .orb-cobalt {
       bottom: -22vh;
       right: -10vw;
-      background: radial-gradient(circle, rgba(83, 130, 161, 0.14) 0%, transparent 66%);
+      background: radial-gradient(circle, var(--depth-orb-b) 0%, transparent 66%);
     }
     .backdrop-ring {
       position: absolute;
@@ -2047,7 +2050,7 @@
         position: absolute;
         inset: -1px;
         border-radius: inherit;
-        background: #09080c;
+        background: var(--depth-bg);
         opacity: var(--fog, 0);
         pointer-events: none;
         z-index: 12;
@@ -3850,7 +3853,15 @@
       });
     }
 
-    // Shared 1:1 3D Camera Pose between CSS3D World & Three.js WebGL Corridor
+    // Shared 1:1 3D Camera Pose & Depth Atmosphere Palette between CSS3D & WebGL
+    const DEPTH_PALETTE = [
+      { p: 0.00, bg: [9, 8, 12],   a: [248, 152, 32], b: [83, 130, 161] },
+      { p: 0.22, bg: [7, 11, 22],  a: [56, 189, 248], b: [79, 134, 198] },
+      { p: 0.46, bg: [18, 9, 13],  a: [251, 146, 60], b: [168, 85, 247] },
+      { p: 0.74, bg: [6, 15, 20],  a: [45, 212, 191], b: [59, 130, 246] },
+      { p: 1.00, bg: [16, 10, 14], a: [251, 191, 36], b: [248, 152, 32] }
+    ];
+
     const spatialBridge = {
       camS: 1.4,
       camPose: corridorSpline.sampleFrame(1.4, true),
@@ -3861,8 +3872,41 @@
       casesCp: 0,
       contribMp: 0,
       secFloat: 0,
-      velocity: 0
+      velocity: 0,
+      bgRgb: [9, 8, 12],
+      aRgb: [248, 152, 32],
+      bRgb: [83, 130, 161]
     };
+
+    let lastDepthColorP = -1;
+    function updateDepthAtmosphere(p) {
+      if (Math.abs(p - lastDepthColorP) < 0.002) return;
+      lastDepthColorP = p;
+      let k0 = DEPTH_PALETTE[0], k1 = DEPTH_PALETTE[DEPTH_PALETTE.length - 1];
+      for (let i = 0; i < DEPTH_PALETTE.length - 1; i++) {
+        if (p <= DEPTH_PALETTE[i + 1].p) {
+          k0 = DEPTH_PALETTE[i];
+          k1 = DEPTH_PALETTE[i + 1];
+          break;
+        }
+      }
+      const f = clamp01((p - k0.p) / Math.max(0.001, k1.p - k0.p));
+      const lerp3 = (u, v) => [
+        Math.round(u[0] + (v[0] - u[0]) * f),
+        Math.round(u[1] + (v[1] - u[1]) * f),
+        Math.round(u[2] + (v[2] - u[2]) * f)
+      ];
+      const bg = lerp3(k0.bg, k1.bg);
+      const a = lerp3(k0.a, k1.a);
+      const b = lerp3(k0.b, k1.b);
+      spatialBridge.bgRgb = bg;
+      spatialBridge.aRgb = a;
+      spatialBridge.bRgb = b;
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--depth-bg', `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`);
+      rootStyle.setProperty('--depth-orb-a', `rgba(${a[0]}, ${a[1]}, ${a[2]}, 0.18)`);
+      rootStyle.setProperty('--depth-orb-b', `rgba(${b[0]}, ${b[1]}, ${b[2]}, 0.18)`);
+    }
 
     let smoothY = window.scrollY;
     let rafId = null;
@@ -4116,7 +4160,8 @@
         }
       }
 
-      // Ambient backdrop drift reacts to 3D heading turns as well as depth!
+      // Subtle ambient backdrop & depth color shift along the 8 wings
+      updateDepthAtmosphere(p);
       const yawShiftX = (baseCam.yaw * 110) % 96;
       bgGrid.style.transform = `translate3d(${yawShiftX.toFixed(1)}px, ${(-(targetFocusS * 3.2) % 96).toFixed(1)}px, 0)`;
       orbFlame.style.transform = `translate3d(${(p * 18 - baseCam.yaw * 8).toFixed(2)}vw, ${(p * 20).toFixed(2)}vh, 0)`;
@@ -4740,7 +4785,8 @@
         }
         const railGeo = new THREE.BufferGeometry();
         railGeo.setAttribute('position', new THREE.Float32BufferAttribute(railVerts, 3));
-        scene.add(new THREE.LineSegments(railGeo, lineMat(COL_COBALT, 0.28)));
+        const railLineMat = lineMat(COL_COBALT, 0.30);
+        scene.add(new THREE.LineSegments(railGeo, railLineMat));
 
         // A2. Glowing Java-Flame Turn Guide Chevrons along the Outer Wall of All 7 Bends!
         const turnVerts = [];
@@ -4783,8 +4829,10 @@
           }));
         }
         const isMob = layout.vw <= 920;
-        scene.add(makeDustCloud(isMob ? 150 : 280, COL_COBALT, 0.25, 0.62, 3));
-        scene.add(makeDustCloud(isMob ? 110 : 210, COL_FLAME, 0.29, 0.74, 19));
+        const dustCloudB = makeDustCloud(isMob ? 150 : 280, COL_COBALT, 0.25, 0.62, 3);
+        const dustCloudA = makeDustCloud(isMob ? 110 : 210, COL_FLAME, 0.29, 0.74, 19);
+        scene.add(dustCloudB);
+        scene.add(dustCloudA);
 
         const stS = (idx, fallback) => (corridorSpline.stationS[idx] ? corridorSpline.stationS[idx].s : fallback);
 
@@ -5011,6 +5059,13 @@
 
           clockT += 0.014;
           const cp = spatialBridge.camPose;
+
+          // Sync WebGL atmospheric fog, rails & dust colors with depth journey
+          const bg = spatialBridge.bgRgb, ca = spatialBridge.aRgb, cb = spatialBridge.bRgb;
+          scene.fog.color.setRGB(bg[0] / 255, bg[1] / 255, bg[2] / 255);
+          railLineMat.color.setRGB(cb[0] / 255, cb[1] / 255, cb[2] / 255);
+          dustCloudA.material.color.setRGB(ca[0] / 255, ca[1] / 255, ca[2] / 255);
+          dustCloudB.material.color.setRGB(cb[0] / 255, cb[1] / 255, cb[2] / 255);
 
           // Lock Three.js camera pose 100% identically to CSS3D camera pose (zero phase lag during 90° turns!)
           camera.position.set(cp.x, cp.y, cp.z);
