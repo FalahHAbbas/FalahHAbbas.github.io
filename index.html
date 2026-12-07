@@ -104,13 +104,29 @@
     }
     #top, .section { scroll-margin-top: 82px; }
 
-    /* GPU-Composited Ambient Backdrop */
+    /* GPU-Composited 3D WebGL & Ambient Backdrop */
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+    }
+    .webgl-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    body.webgl-ready .webgl-stage { opacity: 1; }
+    body.webgl-ready .backdrop-grid,
+    body.webgl-ready .backdrop-ring,
+    body.webgl-ready .hero-mesh {
+      opacity: 0 !important;
+      visibility: hidden;
     }
     .backdrop-grid {
       position: absolute;
@@ -246,16 +262,23 @@
     }
     [dir="rtl"] .scroll-line { transform-origin: right center; }
 
-    /* Hero */
-    .hero { padding-block: clamp(3rem, 6.5vw, 5.25rem) clamp(2rem, 4vw, 3rem); }
+    /* Hero (3D Z-Space Stage) */
+    .hero {
+      padding-block: clamp(3rem, 6.5vw, 5.25rem) clamp(2rem, 4vw, 3rem);
+      perspective: 1200px;
+    }
     .hero-card {
       position: relative;
       padding: clamp(2rem, 5vw, 4rem);
       border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(17, 16, 22, 0.95), rgba(23, 22, 30, 0.82));
+      background: linear-gradient(155deg, rgba(15, 14, 20, 0.76), rgba(21, 20, 28, 0.62));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.52);
       overflow: hidden;
-      will-change: transform;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
     }
     .hero-mesh {
       position: absolute;
@@ -434,16 +457,16 @@
       margin-top: 0.15rem;
     }
 
-    /* Sections & Reveal */
+    /* Sections & 3D Z-Emergence Reveal */
     .section { padding-block: clamp(2.6rem, 5.5vw, 4.35rem); }
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: perspective(1200px) translate3d(0, 26px, -68px) rotateX(2.2deg);
+      transition: opacity 0.62s ease, transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
     }
     .section-head {
       display: flex;
@@ -473,19 +496,21 @@
       margin-top: 0.35rem;
     }
 
-    /* Composed GPU Card Transform Architecture */
+    /* Composed GPU 3D Card Transform Architecture (--tx, --ty, --tz, --rx, --ry, --arc-ry, --rz) */
     .card, .story-card {
       --tx: 0px;
       --ty: 0px;
+      --tz: 0px;
       --lift: 0px;
       --rx: 0deg;
       --ry: 0deg;
+      --arc-ry: 0deg;
       --rz: 0deg;
-      background: var(--roast-surface);
+      background: rgba(17, 16, 22, 0.86);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1.65rem;
-      transform: perspective(960px) translate3d(var(--tx), calc(var(--ty) + var(--lift)), 0) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz));
+      transform: perspective(1080px) translate3d(var(--tx), calc(var(--ty) + var(--lift)), var(--tz)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--arc-ry))) rotate(var(--rz));
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
       will-change: transform;
     }
@@ -624,7 +649,9 @@
       align-items: center;
       padding: clamp(1.5rem, 3vw, 2.5rem);
       border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(17, 16, 22, 0.92), rgba(23, 22, 30, 0.74));
+      background: linear-gradient(155deg, rgba(15, 14, 20, 0.68), rgba(21, 20, 28, 0.52));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border-strong);
       overflow: hidden;
     }
@@ -719,8 +746,13 @@
       min-height: 360px;
       display: flex;
       align-items: center;
+      perspective: 1100px;
+      transform-style: preserve-3d;
     }
     .sector-panel {
+      --panel-y: 26px;
+      --panel-z: -150px;
+      --panel-rx: -2deg;
       min-width: 0;
       position: absolute;
       inset: 0;
@@ -728,8 +760,8 @@
       height: fit-content;
       max-height: 100%;
       overflow-y: auto;
-      background: var(--roast-surface);
-      border: 1px solid rgba(248, 152, 32, 0.32);
+      background: #121118;
+      border: 1px solid rgba(248, 152, 32, 0.36);
       border-radius: var(--radius-lg);
       padding: clamp(1.55rem, 3.2vw, 2.4rem);
       display: flex;
@@ -738,18 +770,22 @@
       gap: 1.2rem;
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(0, 34px, 0) scale(0.97);
-      transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, var(--panel-y), var(--panel-z)) rotateX(var(--panel-rx));
       will-change: transform, opacity;
     }
     .sector-panel.is-past {
       opacity: 0;
-      transform: translate3d(0, -34px, 0) scale(0.97);
+      --panel-y: -18px;
+      --panel-z: 130px;
+      --panel-rx: 2deg;
     }
     .sector-panel.is-active {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
+      --panel-y: 0px;
+      --panel-z: 0px;
+      --panel-rx: 0deg;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(248, 152, 32, 0.14);
     }
     .panel-role {
       padding: 0.3rem 0.75rem;
@@ -830,20 +866,25 @@
       max-height: 700px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-strong);
-      background: linear-gradient(155deg, rgba(17, 16, 22, 0.94), rgba(23, 22, 30, 0.78));
+      background: linear-gradient(155deg, rgba(15, 14, 20, 0.68), rgba(21, 20, 28, 0.52));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
+      perspective: 1200px;
     }
     .rail-track {
+      position: relative;
       display: flex;
       align-items: center;
       gap: clamp(1.25rem, 3vw, 2.5rem);
       width: max-content;
       padding-inline: clamp(1.75rem, 4.5vw, 4rem);
       padding-bottom: 1.5rem;
+      transform-style: preserve-3d;
       will-change: transform;
     }
     .rail-intro {
@@ -1532,6 +1573,7 @@
     /* Reduced Motion Accessibility */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .webgl-stage { display: none !important; }
       .pulse-dot::after,
       .hero-stagger,
       .hero-scroll-hint span:last-child,
@@ -1561,7 +1603,7 @@
 
     /* Executive CV Print / PDF Layout */
     @media print {
-      .backdrop, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .mobile-dock,
+      .backdrop, .webgl-stage, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .mobile-dock,
       .btn, .stage-nav, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
       .hero-mesh, .hero-spotlight { display: none !important; }
       body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
@@ -1626,6 +1668,7 @@
     <div id="bgGrid" class="backdrop-grid"></div>
     <div id="orbFlame" class="orb orb-flame"></div>
     <div id="orbCobalt" class="orb orb-cobalt"></div>
+    <canvas id="webglStage" class="webgl-stage"></canvas>
     <div id="bgRing" class="backdrop-ring">
       <svg viewBox="0 0 240 240" fill="none">
         <circle cx="120" cy="120" r="108" stroke="rgba(83,130,161,0.55)" stroke-width="0.9" stroke-dasharray="4 9" />
@@ -2603,6 +2646,7 @@
     const casesStageEl = document.getElementById('casesStage');
     const casesTrackEl = document.getElementById('casesRailTrack');
     const casesStripEl = document.getElementById('casesCardsStrip');
+    const storyCardEls = Array.from(document.querySelectorAll('#cases .story-card'));
     const casesFillEl = document.getElementById('casesRailFill');
     const casesPctEl = document.getElementById('casesRailPct');
     const casesPrevBtn = document.getElementById('casesPrevBtn');
@@ -2651,7 +2695,10 @@
       achRange: 1,
       casesTop: 0,
       casesRange: 1,
+      casesStageW: 1,
+      casesTrackW: 1,
       casesMaxShift: 0,
+      storyCenters: [],
       contribTop: 0,
       engageTop: 0,
       engageHeight: 1,
@@ -2684,7 +2731,11 @@
       layout.casesTop = casesSceneEl ? getDocTop(casesSceneEl) : 0;
       layout.casesRange = casesSceneEl ? Math.max(1, casesSceneEl.offsetHeight - vh) : 1;
       const stageW = casesStageEl ? casesStageEl.clientWidth : vw;
-      layout.casesMaxShift = casesTrackEl ? Math.max(0, casesTrackEl.scrollWidth - stageW) : 0;
+      const trackW = casesTrackEl ? casesTrackEl.scrollWidth : stageW;
+      layout.casesStageW = Math.max(1, stageW);
+      layout.casesTrackW = Math.max(1, trackW);
+      layout.casesMaxShift = Math.max(0, trackW - stageW);
+      layout.storyCenters = storyCardEls.map((c) => c.offsetLeft + c.offsetWidth * 0.5);
       layout.contribTop = contribSectionEl ? getDocTop(contribSectionEl) : 0;
       layout.engageTop = engageStepperEl ? getDocTop(engageStepperEl) : 0;
       layout.engageHeight = engageStepperEl ? Math.max(1, engageStepperEl.offsetHeight) : 1;
@@ -2716,16 +2767,56 @@
       orbCobalt.style.transform = '';
       bgRing.style.transform = '';
       heroCard.style.transform = '';
-      abilityCards.forEach((c) => c.style.setProperty('--ty', '0px'));
+      heroCard.style.opacity = '';
+      abilityCards.forEach((c) => { c.style.setProperty('--ty', '0px'); c.style.setProperty('--tz', '0px'); });
+      sectorCardEls.forEach((el) => { el.style.opacity = ''; el.style.transform = ''; });
+      storyCardEls.forEach((c) => { c.style.setProperty('--tz', '0px'); c.style.setProperty('--arc-ry', '0deg'); });
       quoteWordEls.forEach((w) => { w.style.opacity = '1'; });
       traitEls.forEach((t) => { t.style.transform = ''; t.style.opacity = '1'; });
       if (contribApertureEl) contribApertureEl.style.clipPath = 'none';
-      contribCards.forEach((c) => c.style.setProperty('--tx', '0px'));
+      contribCards.forEach((c) => { c.style.setProperty('--tx', '0px'); c.style.setProperty('--tz', '0px'); });
       if (threadFillEl) threadFillEl.style.transform = 'scaleY(1)';
       stepCards.forEach((c, idx) => {
         c.classList.add('lit');
         stepLitState[idx] = true;
       });
+    }
+
+    // Shared 3D Spatial Bridge between Scroll DOM Engine & Three.js WebGL Z-Corridor
+    const spatialBridge = {
+      targetCamZ: 9.5,
+      casesCp: 0,
+      contribMp: 0,
+      secFloat: 0,
+      velocity: 0
+    };
+
+    function computeChapterCameraZ(y) {
+      const stopsY = [
+        0,
+        Math.max(1, layout.chapterTops[1] || 600),
+        Math.max(2, layout.ethosTop || 1200),
+        Math.max(3, layout.achTop || 1800),
+        Math.max(4, (layout.achTop || 1800) + layout.achRange),
+        Math.max(5, layout.casesTop || 3800),
+        Math.max(6, (layout.casesTop || 3800) + layout.casesRange),
+        Math.max(7, layout.contribTop || 5200),
+        Math.max(8, layout.engageTop || 5900),
+        Math.max(9, layout.maxScroll)
+      ];
+      const stopsZ = [9.5, -24, -54, -78, -118, -132, -152, -170, -189, -214];
+      if (y <= stopsY[0]) return stopsZ[0];
+      const last = stopsY.length - 1;
+      if (y >= stopsY[last]) return stopsZ[last];
+      for (let i = 0; i < last; i++) {
+        const y0 = stopsY[i];
+        const y1 = Math.max(y0 + 1, stopsY[i + 1]);
+        if (y <= y1) {
+          const t = clamp01((y - y0) / (y1 - y0));
+          return stopsZ[i] + (stopsZ[i + 1] - stopsZ[i]) * t;
+        }
+      }
+      return stopsZ[last];
     }
 
     let smoothY = window.scrollY;
@@ -2766,11 +2857,14 @@
         chapterDots.forEach((d, idx) => d.classList.toggle('active', idx === activeCh));
       }
 
-      // Sticky stage progression works identically across desktop & mobile
+      // Sticky stage progression + 3D Z-Axis Tunnel Deck (desktop & mobile)
       if (sectorCardEls.length) {
         const secP = clamp01((smoothY - layout.achTop) / layout.achRange);
         const count = sectorCardEls.length;
         const idx = Math.min(count - 1, Math.floor(secP * count));
+        const secFloat = Math.max(0, Math.min(count - 1, secP * count - 0.35));
+        spatialBridge.secFloat = secFloat;
+
         for (let i = 0; i < tickEls.length; i++) {
           const segP = clamp01(secP * count - i);
           tickEls[i].style.transform = `scaleX(${segP.toFixed(4)})`;
@@ -2783,34 +2877,93 @@
             tabsEl.scrollTo({ left: targetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
           }
         }
+
+        if (!reduceMotion) {
+          const zBackStep = layout.vw <= 768 ? -95 : -145;
+          const yBackStep = layout.vw <= 768 ? -20 : -30;
+          const zPassAmp = layout.vw <= 768 ? 95 : 140;
+          for (let i = 0; i < count; i++) {
+            const el = sectorCardEls[i];
+            const rawRel = i - secFloat;
+            let rel = 0;
+            if (Math.abs(rawRel) >= 0.16) {
+              rel = rawRel > 0 ? (rawRel - 0.16) / 0.84 : (rawRel + 0.16) / 0.84;
+            }
+            if (rel === 0) {
+              el.style.zIndex = '5';
+              el.style.opacity = '1';
+              el.style.transform = 'translate3d(0, 0px, 0px) rotateX(0deg)';
+            } else if (rel > 0) {
+              el.style.zIndex = String(Math.max(1, 5 - Math.ceil(rel)));
+              const op = rel <= 1 ? (0.42 - (rel - 0.5) * 0.14) : Math.max(0, 0.24 - (rel - 1) * 0.16);
+              const clampedOp = Math.min(0.88, Math.max(0, rel < 0.35 ? (1 - rel * 1.5) : op));
+              el.style.opacity = clampedOp.toFixed(3);
+              el.style.transform = `translate3d(0, ${(rel * yBackStep).toFixed(1)}px, ${(rel * zBackStep).toFixed(1)}px) rotateX(${(-Math.min(3.4, rel * 1.6)).toFixed(2)}deg)`;
+            } else {
+              el.style.zIndex = '6';
+              const pass = Math.min(1.2, -rel);
+              const op = Math.max(0, 1 - pass * 1.4);
+              el.style.opacity = op.toFixed(3);
+              el.style.transform = `translate3d(0, ${(pass * 22).toFixed(1)}px, ${(pass * zPassAmp).toFixed(1)}px) rotateX(${(pass * 2.4).toFixed(2)}deg)`;
+            }
+          }
+        }
       }
 
       if (casesTrackEl) {
         const cp = clamp01((smoothY - layout.casesTop) / layout.casesRange);
+        spatialBridge.casesCp = cp;
         const rtlSign = layout.isRtl ? 1 : -1;
-        casesTrackEl.style.transform = `translate3d(${(rtlSign * cp * layout.casesMaxShift).toFixed(1)}px, 0, 0)`;
+        const shiftPx = rtlSign * cp * layout.casesMaxShift;
+        casesTrackEl.style.transform = `translate3d(${shiftPx.toFixed(1)}px, 0, 0)`;
         syncCasesControls(cp);
+
+        if (!reduceMotion && storyCardEls.length === layout.storyCenters.length) {
+          const baseOrigin = layout.isRtl ? (layout.casesStageW - layout.casesTrackW) : 0;
+          const halfW = Math.max(1, layout.casesStageW * 0.5);
+          const zArcAmp = layout.vw <= 768 ? 36 : 68;
+          const ryArcAmp = layout.vw <= 768 ? 5.5 : 9.5;
+          for (let i = 0; i < storyCardEls.length; i++) {
+            const cardCenter = baseOrigin + layout.storyCenters[i] + shiftPx;
+            const normD = Math.max(-1.25, Math.min(1.25, (cardCenter - halfW) / (halfW * 1.08)));
+            const absD = Math.abs(normD) < 0.08 ? 0 : (Math.abs(normD) - 0.08) / 0.92;
+            const signedD = Math.sign(normD) * absD;
+            const arcZ = -(absD * absD) * zArcAmp;
+            const arcRy = -signedD * ryArcAmp;
+            storyCardEls[i].style.setProperty('--tz', `${arcZ.toFixed(1)}px`);
+            storyCardEls[i].style.setProperty('--arc-ry', `${arcRy.toFixed(2)}deg`);
+          }
+        }
       }
 
       if (!reduceMotion) {
+        spatialBridge.velocity = targetY - smoothY;
+        spatialBridge.targetCamZ = computeChapterCameraZ(smoothY);
+
         bgGrid.style.transform = `translate3d(0, ${(-(smoothY * 0.055) % 96).toFixed(1)}px, 0)`;
         orbFlame.style.transform = `translate3d(${(p * 20).toFixed(2)}vw, ${(p * 22).toFixed(2)}vh, 0)`;
         orbCobalt.style.transform = `translate3d(${(-p * 18).toFixed(2)}vw, ${(-p * 20).toFixed(2)}vh, 0)`;
         bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 135).toFixed(2)}deg) scale(${(0.92 + p * 0.16).toFixed(3)})`;
 
-        // Hero gentle zoom-back on scroll
-        const hNorm = clamp01(smoothY / 560);
-        const hScale = 1 - hNorm * 0.032;
-        heroCard.style.transform = `scale3d(${hScale.toFixed(4)}, ${hScale.toFixed(4)}, 1)`;
+        // Hero 3D Z-space recession on scroll
+        const hNorm = clamp01(smoothY / 620);
+        const hZ = -hNorm * (layout.vw <= 768 ? 72 : 115);
+        const hY = -hNorm * 18;
+        const hRx = hNorm * 3.0;
+        heroCard.style.transform = `translate3d(0, ${hY.toFixed(1)}px, ${hZ.toFixed(1)}px) rotateX(${hRx.toFixed(2)}deg)`;
+        heroCard.style.opacity = (1 - hNorm * 0.22).toFixed(3);
 
-        // Section 01 staggered card depth via CSS var (--ty)
+        // Section 01 staggered card depth via CSS vars (--ty, --tz)
         const depthScale = layout.vw <= 920 ? 14 : 1;
+        const tzAmp = layout.vw <= 920 ? 18 : 34;
         for (let i = 0; i < abilityCards.length; i++) {
           const item = layout.abilityItems[i];
           const viewTop = item.top - smoothY;
           const c = clamp01((vh - viewTop) / (vh + item.height)) - 0.5;
           const factor = layout.vw <= 920 ? (i === 1 ? -depthScale : depthScale) : (i === 1 ? -22 : 18);
+          const tz = (0.5 - Math.abs(c)) * tzAmp - tzAmp * 0.32;
           abilityCards[i].style.setProperty('--ty', `${(c * factor).toFixed(1)}px`);
+          abilityCards[i].style.setProperty('--tz', `${tz.toFixed(1)}px`);
         }
 
         // Section 02 word-by-word ethos illumination + trait glide
@@ -2827,23 +2980,28 @@
           for (let i = 0; i < traitEls.length; i++) {
             const tp = clamp01((ep - i * 0.12) / 0.68);
             const tx = (1 - tp) * maxTraitShift * rtlSign;
-            traitEls[i].style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+            const tz = -(1 - tp) * (layout.vw <= 920 ? 22 : 38);
+            traitEls[i].style.transform = `perspective(960px) translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px)`;
             traitEls[i].style.opacity = (0.35 + tp * 0.65).toFixed(3);
           }
         }
 
-        // Section 05: Widening Aperture Showcase + Converging Pillars via CSS var (--tx)
+        // Section 05: Widening Aperture Showcase + 3D Z-Converging Pillars (--tx, --tz)
         if (contribApertureEl) {
           const contribViewTop = layout.contribTop - smoothY;
           const mp = clamp01((vh * 0.92 - contribViewTop) / (vh * 0.6));
+          spatialBridge.contribMp = mp;
           const maxInset = layout.vw <= 920 ? 5.5 : 7.5;
           const insetPct = (1 - mp) * maxInset;
           contribApertureEl.style.clipPath = `inset(0 ${insetPct.toFixed(2)}% 0 ${insetPct.toFixed(2)}% round 22px)`;
           if (contribCards.length === 2) {
             const shift = layout.vw <= 920 ? 14 : 18;
+            const tz = -(1 - mp) * (layout.vw <= 920 ? 28 : 48);
             const rest = (1 - mp) * (layout.isRtl ? -1 : 1);
             contribCards[0].style.setProperty('--tx', `${(-rest * shift).toFixed(1)}px`);
             contribCards[1].style.setProperty('--tx', `${(rest * shift).toFixed(1)}px`);
+            contribCards[0].style.setProperty('--tz', `${tz.toFixed(1)}px`);
+            contribCards[1].style.setProperty('--tz', `${tz.toFixed(1)}px`);
           }
         }
 
@@ -2860,12 +3018,15 @@
             }
           }
         }
+
+        if (window.__wakeWebGL) window.__wakeWebGL();
       }
 
       if (!reduceMotion && Math.abs(targetY - smoothY) > 0.25) {
         rafId = requestAnimationFrame(renderParallaxFrame);
       } else {
         smoothY = targetY;
+        spatialBridge.velocity = 0;
         rafId = null;
       }
     }
@@ -2923,7 +3084,7 @@
       localStorage.setItem('falah_lang', lang);
       measureLayout();
       applyReducedMotionStaticState();
-      kickParallax();
+      renderParallaxFrame();
     }
 
     langBtn.addEventListener('click', () => {
@@ -2933,8 +3094,10 @@
 
     motionQuery.addEventListener('change', (e) => {
       reduceMotion = e.matches;
+      document.body.classList.toggle('webgl-ready', !reduceMotion && Boolean(window.__threeState && window.__threeState.ready));
       applyReducedMotionStaticState();
       ensureMeshLoop();
+      if (window.__wakeWebGL) window.__wakeWebGL();
       kickParallax();
     });
 
@@ -3178,7 +3341,8 @@
     }
 
     function ensureMeshLoop() {
-      if (!ctx || reduceMotion || !heroVisible || document.hidden) {
+      const webglActive = document.body.classList.contains('webgl-ready');
+      if (!ctx || webglActive || reduceMotion || !heroVisible || document.hidden) {
         if (meshRafId !== null) {
           cancelAnimationFrame(meshRafId);
           meshRafId = null;
@@ -3274,6 +3438,477 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(onLayoutInvalidated);
     }
+
+    // 5. Three.js 8-Chapter Procedural Z-Axis Spatial Corridor
+    (function bootThreeZCorridor() {
+      const webglCanvas = document.getElementById('webglStage');
+      if (!webglCanvas) return;
+
+      window.__threeState = { ready: false, camZ: 9.5, camX: 0, activePortal: 0, drawCalls: 0, sleeping: true };
+
+      let ptrTargetX = 0, ptrTargetY = 0;
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' || reduceMotion) return;
+        ptrTargetX = (e.clientX / Math.max(1, layout.vw)) - 0.5;
+        ptrTargetY = (e.clientY / Math.max(1, layout.vh)) - 0.5;
+        if (window.__wakeWebGL) window.__wakeWebGL();
+      }, { passive: true });
+
+      import('./assets/three.module.min.js').then((THREE) => {
+        let renderer;
+        try {
+          const isMobInit = (window.innerWidth || 1280) <= 920;
+          renderer = new THREE.WebGLRenderer({
+            canvas: webglCanvas,
+            alpha: true,
+            antialias: !isMobInit,
+            powerPreference: 'high-performance'
+          });
+        } catch {
+          return;
+        }
+
+        const COL_BG = 0x09080c;
+        const COL_FLAME = 0xf89820;
+        const COL_COBALT = 0x5382a1;
+        const COL_SILVER = 0xd5d3dc;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(COL_BG, 0.017);
+
+        const camera = new THREE.PerspectiveCamera(50, (layout.vw || 1280) / (layout.vh || 900), 0.4, 150);
+        camera.position.set(0, 0, 9.5);
+
+        function syncRendererSize() {
+          const w = Math.max(1, layout.vw);
+          const h = Math.max(1, layout.vh);
+          const dprCap = w <= 920 ? 1.5 : 2;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.fov = w <= 768 ? 55 : 50;
+          camera.updateProjectionMatrix();
+        }
+        syncRendererSize();
+
+        // Procedural soft radial glow sprite for crisp circular Points
+        function makeGlowSprite() {
+          const c = document.createElement('canvas');
+          c.width = 64; c.height = 64;
+          const g = c.getContext('2d');
+          const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, 'rgba(255,255,255,1)');
+          grad.addColorStop(0.32, 'rgba(255,255,255,0.65)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 64, 64);
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        }
+        const glowMap = makeGlowSprite();
+
+        function lineMat(color, opacity) {
+          return new THREE.LineBasicMaterial({
+            color,
+            transparent: true,
+            opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+        }
+
+        // A. Global Architectural Perspective Rails (z: +12 -> -232)
+        const railVerts = [];
+        const rx = 7.4, ry = 4.2;
+        const corners = [[-rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]];
+        for (const [cx, cy] of corners) {
+          railVerts.push(cx, cy, 12, cx, cy, -232);
+        }
+        for (let z = 6; z >= -228; z -= 6) {
+          for (const [cx, cy] of corners) {
+            const sx = Math.sign(cx), sy = Math.sign(cy);
+            railVerts.push(cx, cy, z, cx - sx * 0.65, cy, z);
+            railVerts.push(cx, cy, z, cx, cy - sy * 0.65, z);
+          }
+        }
+        const railGeo = new THREE.BufferGeometry();
+        railGeo.setAttribute('position', new THREE.Float32BufferAttribute(railVerts, 3));
+        scene.add(new THREE.LineSegments(railGeo, lineMat(COL_COBALT, 0.26)));
+
+        // B. Peripheral Depth Signal Dust (Flame + Cobalt hollow cylinder)
+        function makeDustCloud(count, color, size, opacity, seedOffset) {
+          const pos = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            const s = (i + seedOffset) * 1.6180339;
+            const ang = (s * 7.13) % (Math.PI * 2);
+            const rad = 2.4 + ((s * 3.71) % 9.5);
+            pos[i * 3] = Math.cos(ang) * rad;
+            pos[i * 3 + 1] = Math.sin(ang) * rad * 0.68;
+            pos[i * 3 + 2] = 14 - ((i / count) * 246);
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          const mat = new THREE.PointsMaterial({
+            color,
+            size,
+            map: glowMap,
+            transparent: true,
+            opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          return new THREE.Points(geo, mat);
+        }
+        const isMob = layout.vw <= 920;
+        scene.add(makeDustCloud(isMob ? 120 : 220, COL_COBALT, 0.24, 0.62, 3));
+        scene.add(makeDustCloud(isMob ? 90 : 160, COL_FLAME, 0.28, 0.72, 19));
+
+        // C. Chapter 00 (z = 0): Hero Geodesic Core & Dual Orbital Telemetry Rings
+        const heroGroup = new THREE.Group();
+        heroGroup.position.set(0, 0.15, 0);
+        const icoGeo = new THREE.IcosahedronGeometry(2.95, 1);
+        const icoEdges = new THREE.EdgesGeometry(icoGeo);
+        const heroOuterShell = new THREE.LineSegments(icoEdges, lineMat(COL_COBALT, 0.52));
+        const heroOuterNodes = new THREE.Points(icoGeo, new THREE.PointsMaterial({
+          color: COL_FLAME, size: 0.26, map: glowMap, transparent: true, opacity: 0.92,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        const octEdges = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.38, 0));
+        const heroInnerCore = new THREE.LineSegments(octEdges, lineMat(COL_FLAME, 0.72));
+
+        function makeCircleLoop(radius, segs, color, opacity) {
+          const pts = [];
+          for (let i = 0; i < segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            pts.push(Math.cos(a) * radius, Math.sin(a) * radius, 0);
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+          return new THREE.LineLoop(g, lineMat(color, opacity));
+        }
+        const orbitFlame = makeCircleLoop(4.3, 84, COL_FLAME, 0.62);
+        orbitFlame.rotation.set(0.52, 0.24, 0);
+        const orbitCobalt = makeCircleLoop(5.15, 84, COL_COBALT, 0.48);
+        orbitCobalt.rotation.set(-0.42, -0.35, 0.28);
+        heroGroup.add(heroOuterShell, heroOuterNodes, heroInnerCore, orbitFlame, orbitCobalt);
+        scene.add(heroGroup);
+
+        // D. Chapter 01 (z = -23 .. -35): Core Abilities Tri-Strata Monoliths
+        function makeChamferFrame(w, h, chamfer) {
+          const hw = w * 0.5, hh = h * 0.5, c = chamfer;
+          const pts = [
+            -hw + c, hh, 0,  hw - c, hh, 0,  hw, hh - c, 0,  hw, -hh + c, 0,
+            hw - c, -hh, 0,  -hw + c, -hh, 0,  -hw, -hh + c, 0,  -hw, hh - c, 0
+          ];
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+          return g;
+        }
+        const strataSpecs = [
+          { x: -3.5, y: 0.7, z: -23, col: COL_FLAME, op: 0.34, rz: 0.08 },
+          { x: 3.6, y: -0.6, z: -29, col: COL_COBALT, op: 0.36, rz: -0.08 },
+          { x: -3.1, y: -0.8, z: -35, col: COL_SILVER, op: 0.24, rz: 0.05 }
+        ];
+        const strataMeshes = strataSpecs.map((s) => {
+          const m = new THREE.LineLoop(makeChamferFrame(3.8, 2.5, 0.42), lineMat(s.col, s.op));
+          m.position.set(s.x, s.y, s.z);
+          m.rotation.z = s.rz;
+          scene.add(m);
+          return m;
+        });
+
+        // E. Chapter 02 (z = -56): Ethos Harmonic Sine-Wave Ribbon
+        const waveCols = 24, waveRows = 12;
+        const wavePos = new Float32Array(waveCols * waveRows * 3);
+        const waveIdx = [];
+        for (let r = 0; r < waveRows; r++) {
+          for (let c = 0; c < waveCols; c++) {
+            const idx = r * waveCols + c;
+            const x = (c / (waveCols - 1) - 0.5) * 15;
+            const z = -47 - (r / (waveRows - 1)) * 20;
+            const y = -2.45 + Math.sin(x * 0.55) * 0.48 + Math.cos(z * 0.45) * 0.36;
+            wavePos[idx * 3] = x;
+            wavePos[idx * 3 + 1] = y;
+            wavePos[idx * 3 + 2] = z;
+            if (c < waveCols - 1) waveIdx.push(idx, idx + 1);
+            if (r < waveRows - 1) waveIdx.push(idx, idx + waveCols);
+          }
+        }
+        const waveGeo = new THREE.BufferGeometry();
+        waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
+        waveGeo.setIndex(waveIdx);
+        scene.add(new THREE.LineSegments(waveGeo, lineMat(COL_COBALT, 0.22)));
+        scene.add(new THREE.Points(waveGeo, new THREE.PointsMaterial({
+          color: COL_FLAME, size: 0.16, map: glowMap, transparent: true, opacity: 0.52,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        })));
+
+        // F. Chapter 03 (z = -82, -90, -98, -106, -114): Five Sequential Career Era Portals
+        function makePortalGeometry(w, h) {
+          const verts = [];
+          const pushOct = (pw, ph, ch) => {
+            const hw = pw * 0.5, hh = ph * 0.5;
+            const p = [
+              [-hw + ch, hh], [hw - ch, hh], [hw, hh - ch], [hw, -hh + ch],
+              [hw - ch, -hh], [-hw + ch, -hh], [-hw, -hh + ch], [-hw, hh - ch]
+            ];
+            for (let i = 0; i < 8; i++) {
+              const a = p[i], b = p[(i + 1) % 8];
+              verts.push(a[0], a[1], 0, b[0], b[1], 0);
+            }
+            return p;
+          };
+          const outer = pushOct(w, h, 0.85);
+          const inner = pushOct(w * 0.86, h * 0.84, 0.68);
+          for (let i = 0; i < 8; i++) {
+            verts.push(outer[i][0], outer[i][1], 0, inner[i][0], inner[i][1], 0);
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+          return g;
+        }
+        const sharedPortalGeo = makePortalGeometry(8.6, 5.2);
+        const eraPortals = [0, 1, 2, 3, 4].map((i) => {
+          const mat = lineMat(i === 0 ? COL_FLAME : COL_COBALT, i === 0 ? 0.78 : 0.28);
+          const mesh = new THREE.LineSegments(sharedPortalGeo, mat);
+          mesh.position.set(0, 0, -82 - i * 8);
+          scene.add(mesh);
+          return { mesh, mat };
+        });
+
+        // G. Chapter 04 (z = -145): Lateral Schematic Truss Bays
+        const trussVerts = [];
+        [-5.2, 0, 5.2].forEach((bx) => {
+          const w = 2.1, h = 1.9, z0 = -140, z1 = -150;
+          const pts0 = [[-w, -h], [w, -h], [w, h], [-w, h]];
+          for (let i = 0; i < 4; i++) {
+            const a = pts0[i], b = pts0[(i + 1) % 4];
+            trussVerts.push(bx + a[0], a[1], z0, bx + b[0], b[1], z0);
+            trussVerts.push(bx + a[0], a[1], z1, bx + b[0], b[1], z1);
+            trussVerts.push(bx + a[0], a[1], z0, bx + a[0], a[1], z1);
+            trussVerts.push(bx + a[0], a[1], z0, bx + b[0], b[1], z1);
+          }
+        });
+        const trussGeo = new THREE.BufferGeometry();
+        trussGeo.setAttribute('position', new THREE.Float32BufferAttribute(trussVerts, 3));
+        scene.add(new THREE.LineSegments(trussGeo, lineMat(COL_COBALT, 0.28)));
+
+        // H. Chapter 05 (z = -173): Expanding Mentorship Constellation Crown
+        const constGroup = new THREE.Group();
+        constGroup.position.set(0, 0, -173);
+        const cCount = 40;
+        const cNodes = [];
+        const cNodeFlat = [];
+        const cEdges = [];
+        for (let i = 0; i < cCount; i++) {
+          const phi = Math.acos(1 - 2 * (i + 0.5) / cCount);
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          const r = 3.35;
+          const x = r * Math.sin(phi) * Math.cos(theta);
+          const y = r * Math.sin(phi) * Math.sin(theta) * 0.78;
+          const z = r * Math.cos(phi);
+          cNodes.push([x, y, z]);
+          cNodeFlat.push(x, y, z);
+        }
+        for (let i = 0; i < cCount; i++) {
+          for (let j = i + 1; j < cCount; j++) {
+            const d = Math.hypot(cNodes[i][0] - cNodes[j][0], cNodes[i][1] - cNodes[j][1], cNodes[i][2] - cNodes[j][2]);
+            if (d < 2.05) {
+              cEdges.push(cNodes[i][0], cNodes[i][1], cNodes[i][2], cNodes[j][0], cNodes[j][1], cNodes[j][2]);
+            }
+          }
+        }
+        const cEdgeGeo = new THREE.BufferGeometry();
+        cEdgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(cEdges, 3));
+        const cNodeGeo = new THREE.BufferGeometry();
+        cNodeGeo.setAttribute('position', new THREE.Float32BufferAttribute(cNodeFlat, 3));
+        constGroup.add(new THREE.LineSegments(cEdgeGeo, lineMat(COL_COBALT, 0.3)));
+        constGroup.add(new THREE.Points(cNodeGeo, new THREE.PointsMaterial({
+          color: COL_FLAME, size: 0.24, map: glowMap, transparent: true, opacity: 0.85,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        })));
+        scene.add(constGroup);
+
+        // I. Chapter 06 (z = -186 .. -202): Playbook 4-Beacon Axial Spine
+        const spineGeo = new THREE.BufferGeometry();
+        spineGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -184, 0, 0, -205], 3));
+        scene.add(new THREE.LineSegments(spineGeo, lineMat(COL_COBALT, 0.34)));
+        const beaconDiamondGeo = makeChamferFrame(3.2, 3.2, 1.1);
+        const stepBeacons = [0, 1, 2, 3].map((i) => {
+          const mat = lineMat(COL_COBALT, 0.28);
+          const mesh = new THREE.LineLoop(beaconDiamondGeo, mat);
+          mesh.position.set(0, 0, -187 - i * 4.8);
+          mesh.rotation.z = Math.PI * 0.25;
+          scene.add(mesh);
+          return { mesh, mat };
+        });
+
+        // J. Chapter 07 (z = -221): Contact Horizon Convergence Halo
+        const horizonGroup = new THREE.Group();
+        horizonGroup.position.set(0, 0, -221);
+        horizonGroup.add(makeCircleLoop(4.6, 88, COL_FLAME, 0.56));
+        horizonGroup.add(makeCircleLoop(5.5, 88, COL_COBALT, 0.34));
+        scene.add(horizonGroup);
+
+        // Camera Rig & Demand-Driven Render Loop
+        const colFlameObj = new THREE.Color(COL_FLAME);
+        const colCobaltObj = new THREE.Color(COL_COBALT);
+        let curCamZ = computeChapterCameraZ(window.scrollY);
+        let curCamX = 0, curCamY = 0, curRoll = 0, curFov = camera.fov;
+        let ptrX = 0, ptrY = 0;
+        let webglRaf = null;
+        let contextLost = false;
+        let clockT = 0;
+
+        webglCanvas.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          contextLost = true;
+          if (webglRaf !== null) { cancelAnimationFrame(webglRaf); webglRaf = null; }
+        });
+        webglCanvas.addEventListener('webglcontextrestored', () => {
+          contextLost = false;
+          wakeWebGL();
+        });
+
+        function renderWebGLFrame() {
+          webglRaf = null;
+          if (reduceMotion || document.hidden || contextLost) {
+            window.__threeState.sleeping = true;
+            return;
+          }
+
+          clockT += 0.014;
+          const targetZ = computeChapterCameraZ(smoothY);
+          const isNarrow = layout.vw <= 768;
+          const rtlMul = layout.isRtl ? -1 : 1;
+
+          // Lateral camera glide & banking roll during Section 04 (Case Notes)
+          const inCasesBand = targetZ <= -124 && targetZ >= -160;
+          const lateralBase = inCasesBand ? ((spatialBridge.casesCp - 0.5) * (isNarrow ? 3.1 : 5.4) * rtlMul) : 0;
+          const rollTarget = inCasesBand ? (-(spatialBridge.casesCp - 0.5) * 0.036 * rtlMul) : 0;
+
+          ptrX += (ptrTargetX - ptrX) * 0.08;
+          ptrY += (ptrTargetY - ptrY) * 0.08;
+
+          const targetX = lateralBase + ptrX * (isNarrow ? 0.45 : 1.15);
+          const targetY = -ptrY * (isNarrow ? 0.35 : 0.78);
+
+          curCamZ += (targetZ - curCamZ) * 0.14;
+          curCamX += (targetX - curCamX) * 0.12;
+          curCamY += (targetY - curCamY) * 0.12;
+          curRoll += (rollTarget - curRoll) * 0.12;
+
+          // Velocity FOV micro-warp
+          const baseFov = isNarrow ? 55 : 50;
+          const warpFov = baseFov + Math.min(4.6, Math.abs(spatialBridge.velocity) * 0.018);
+          curFov += (warpFov - curFov) * 0.15;
+          if (Math.abs(camera.fov - curFov) > 0.02) {
+            camera.fov = curFov;
+            camera.updateProjectionMatrix();
+          }
+
+          camera.position.set(curCamX, curCamY, curCamZ);
+          camera.lookAt(curCamX * 0.65, curCamY * 0.55, curCamZ - 16);
+          camera.rotation.z += curRoll;
+
+          // Animate Chapter 00 Geodesic Core
+          const heroOffsetMul = isNarrow ? 0 : (2.15 * rtlMul);
+          const heroCenterBlend = clamp01((9.5 - curCamZ) / 11);
+          heroGroup.position.x = heroOffsetMul * (1 - heroCenterBlend);
+          heroOuterShell.rotation.y = clockT * 0.24;
+          heroOuterShell.rotation.x = clockT * 0.12;
+          heroOuterNodes.rotation.copy(heroOuterShell.rotation);
+          heroInnerCore.rotation.y = -clockT * 0.42;
+          heroInnerCore.rotation.z = clockT * 0.28;
+          orbitFlame.rotation.z = clockT * 0.32;
+          orbitCobalt.rotation.z = -clockT * 0.22;
+
+          // Animate Chapter 01 Tri-Strata subtle drift
+          for (let i = 0; i < strataMeshes.length; i++) {
+            strataMeshes[i].rotation.z = strataSpecs[i].rz + Math.sin(clockT * 0.7 + i) * 0.035;
+          }
+
+          // Dynamic Era Ignition on Chapter 03 Portals
+          for (let i = 0; i < eraPortals.length; i++) {
+            const pItem = eraPortals[i];
+            const isAct = i === activeSectorIdx;
+            const isPast = i < activeSectorIdx;
+            pItem.mat.color.copy(isAct ? colFlameObj : colCobaltObj);
+            const targetOp = isAct ? 0.94 : (isPast ? 0.2 : 0.42);
+            pItem.mat.opacity += (targetOp - pItem.mat.opacity) * 0.18;
+            const sc = isAct ? 1.05 : 0.985;
+            pItem.mesh.scale.setScalar(pItem.mesh.scale.x + (sc - pItem.mesh.scale.x) * 0.16);
+          }
+
+          // Chapter 05 Mentorship Constellation radial expansion
+          const cScale = 0.72 + spatialBridge.contribMp * 0.48;
+          constGroup.scale.setScalar(cScale);
+          constGroup.rotation.y = clockT * 0.16 + spatialBridge.contribMp * 0.65;
+
+          // Chapter 06 Playbook Beacons ignition
+          for (let i = 0; i < stepBeacons.length; i++) {
+            const lit = stepLitState[i];
+            stepBeacons[i].mat.color.copy(lit ? colFlameObj : colCobaltObj);
+            stepBeacons[i].mat.opacity = lit ? 0.76 : 0.22;
+            stepBeacons[i].mesh.rotation.z = Math.PI * 0.25 + (lit ? clockT * 0.18 * (i % 2 ? -1 : 1) : 0);
+          }
+
+          // Chapter 07 Horizon subtle pulse
+          horizonGroup.rotation.z = clockT * 0.1;
+
+          renderer.render(scene, camera);
+
+          window.__threeState.ready = true;
+          window.__threeState.camZ = Number(curCamZ.toFixed(2));
+          window.__threeState.camX = Number(curCamX.toFixed(2));
+          window.__threeState.activePortal = activeSectorIdx;
+          window.__threeState.drawCalls = renderer.info.render.calls;
+
+          const onHero = window.scrollY < layout.vh * 0.85;
+          const zDiff = Math.abs(targetZ - curCamZ);
+          const xDiff = Math.abs(targetX - curCamX);
+          const pDiff = Math.abs(ptrTargetX - ptrX) + Math.abs(ptrTargetY - ptrY);
+          const moving = zDiff > 0.03 || xDiff > 0.01 || pDiff > 0.008 || Math.abs(spatialBridge.velocity) > 0.3;
+
+          if (!moving) {
+            curCamZ = targetZ;
+            curCamX = targetX;
+            curCamY = targetY;
+          }
+
+          if (onHero || moving) {
+            window.__threeState.sleeping = false;
+            webglRaf = requestAnimationFrame(renderWebGLFrame);
+          } else {
+            window.__threeState.sleeping = true;
+          }
+        }
+
+        function wakeWebGL() {
+          if (reduceMotion || document.hidden || contextLost) return;
+          if (webglRaf === null) {
+            window.__threeState.sleeping = false;
+            webglRaf = requestAnimationFrame(renderWebGLFrame);
+          }
+        }
+
+        window.__wakeWebGL = wakeWebGL;
+        window.addEventListener('resize', () => {
+          syncRendererSize();
+          wakeWebGL();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) wakeWebGL();
+        });
+
+        if (!reduceMotion) {
+          document.body.classList.add('webgl-ready');
+          ensureMeshLoop();
+          renderWebGLFrame();
+        }
+      }).catch(() => {});
+    })();
   </script>
 </body>
 </html>
