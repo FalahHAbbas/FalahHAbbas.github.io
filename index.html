@@ -3696,7 +3696,7 @@
       const zActive = syncZWorldActiveMode();
 
       if (zActive && zScrollSpacerEl) {
-        const trackSpan = vw <= 920 ? 13600 : 15200;
+        const trackSpan = vw <= 920 ? 22000 : 26000;
         document.documentElement.style.setProperty('--z-scroll-height', `${trackSpan + vh}px`);
       }
       layout.maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -4030,10 +4030,10 @@
     function renderParallaxFrame() {
       const targetY = window.scrollY;
       const vh = layout.vh;
-      if (!reduceMotion && Math.abs(targetY - smoothY) > vh * 3.5) {
-        smoothY = targetY - Math.sign(targetY - smoothY) * vh * 1.6;
+      if (!reduceMotion && Math.abs(targetY - smoothY) > vh * 6.0) {
+        smoothY = targetY - Math.sign(targetY - smoothY) * vh * 2.2;
       }
-      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.14;
+      smoothY = reduceMotion ? targetY : smoothY + (targetY - smoothY) * 0.068;
 
       const isMob = layout.vw <= 920;
       const cssPersp = isMob ? 880 : 1020;
@@ -4086,8 +4086,8 @@
       const camS = targetFocusS - focalM;
 
       // Smooth pointer look-around + lateral swing across corridor walls
-      spatialBridge.ptrX += (spatialBridge.ptrTargetX - spatialBridge.ptrX) * 0.1;
-      spatialBridge.ptrY += (spatialBridge.ptrTargetY - spatialBridge.ptrY) * 0.1;
+      spatialBridge.ptrX += (spatialBridge.ptrTargetX - spatialBridge.ptrX) * 0.065;
+      spatialBridge.ptrY += (spatialBridge.ptrTargetY - spatialBridge.ptrY) * 0.065;
       const lookYaw = -spatialBridge.ptrX * (isMob ? 0.02 : 0.055);
       const lookPitch = -spatialBridge.ptrY * (isMob ? 0.015 : 0.038);
 
@@ -4219,7 +4219,7 @@
       if (window.__wakeWebGL) window.__wakeWebGL();
 
       const pDiff = Math.abs(spatialBridge.ptrTargetX - spatialBridge.ptrX) + Math.abs(spatialBridge.ptrTargetY - spatialBridge.ptrY);
-      if (Math.abs(targetY - smoothY) > 0.25 || pDiff > 0.004) {
+      if (Math.abs(targetY - smoothY) > 0.15 || pDiff > 0.003) {
         rafId = requestAnimationFrame(renderParallaxFrame);
       } else {
         smoothY = targetY;
@@ -4248,10 +4248,11 @@
           if (d < bestDist) { bestDist = d; bestIdx = i; }
         }
         const targetY = scrollYForStation(bestIdx);
-        if (Math.abs(targetY - curY) > 16) {
+        const segGap = Math.max(1, layout.maxScroll / Math.max(1, zStations.length - 1));
+        if (Math.abs(targetY - curY) > 14 && Math.abs(targetY - curY) < segGap * 0.32) {
           window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
-      }, 240);
+      }, 480);
     }
     window.addEventListener('touchstart', () => { isTouchActive = true; cancelIdleSettle(); }, { passive: true });
     window.addEventListener('touchend', () => { isTouchActive = false; scheduleIdleSettle(); }, { passive: true });
