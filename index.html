@@ -746,6 +746,393 @@
       letter-spacing: 0.08em;
     }
 
+    /* ==========================================================================
+       SENIOR ENGINEER ARTIFACT CRAFT SYSTEM (Per-Wing Architectural Identity)
+       ========================================================================== */
+    /* Wing 00: Principal System Dossier Strip */
+    .hero-spec-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px dashed rgba(83, 130, 161, 0.28);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+    }
+    .hero-spec-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .spec-cross {
+      color: var(--flame);
+      font-weight: 700;
+    }
+    .hero-spec-rev {
+      color: var(--muted);
+      white-space: nowrap;
+      flex: none;
+    }
+
+    /* Wing 01: Architectural Blueprint Specs */
+    .blueprint-card {
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(83, 130, 161, 0.14), transparent 56%),
+        linear-gradient(rgba(83, 130, 161, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(83, 130, 161, 0.055) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 22px 22px, 22px 22px !important;
+    }
+    .blueprint-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .blueprint-head .card-index {
+      margin-bottom: 0;
+    }
+    .blueprint-glyph {
+      width: 40px;
+      height: 24px;
+      flex: none;
+      opacity: 0.92;
+    }
+    .arch-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.85rem;
+      padding-top: 0.68rem;
+      border-top: 1px dashed rgba(83, 130, 161, 0.28);
+    }
+    .arch-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      background: rgba(83, 130, 161, 0.11);
+      border: 1px solid rgba(83, 130, 161, 0.28);
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* Wing 02: Manifesto Plaque & Tech Lead Trade-Off Rules */
+    .manifesto-card {
+      position: relative;
+      border-inline-start: 3px solid var(--flame) !important;
+    }
+    .manifesto-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--flame);
+      text-transform: uppercase;
+    }
+    .manifesto-mark {
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      line-height: 0.7;
+      color: rgba(248, 152, 32, 0.42);
+      user-select: none;
+    }
+    .tradeoff-bar {
+      margin-top: 0.75rem;
+      padding: 0.44rem 0.68rem;
+      border-radius: 8px;
+      background: rgba(8, 9, 14, 0.72);
+      border: 1px solid rgba(248, 152, 32, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.36rem;
+      font-size: 0.7rem;
+      line-height: 1.35;
+    }
+    .to-pro {
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .to-sep {
+      color: var(--flame);
+      font-weight: 700;
+    }
+    [dir="rtl"] .to-sep {
+      display: inline-block;
+      transform: scaleX(-1);
+    }
+    .to-con {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+    }
+
+    /* Wing 03: 5-Era Chronological Career Timeline Bar */
+    .era-timeline-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-bottom: 0.52rem;
+      margin-bottom: 0.52rem;
+      border-bottom: 1px dashed rgba(83, 130, 161, 0.28);
+    }
+    .era-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--flame);
+      white-space: nowrap;
+    }
+    .era-track {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      min-width: 68px;
+    }
+    .era-node {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(83, 130, 161, 0.55);
+      background: #0d0c13;
+      flex: none;
+    }
+    .era-node.is-done {
+      border-color: var(--cobalt);
+      background: var(--cobalt);
+    }
+    .era-node.is-current {
+      width: 10px;
+      height: 10px;
+      border-color: var(--flame);
+      background: var(--flame);
+      box-shadow: 0 0 0 3px rgba(248, 152, 32, 0.22);
+    }
+    .era-link {
+      flex: 1;
+      height: 1.5px;
+      background: rgba(83, 130, 161, 0.26);
+    }
+    .era-link.is-done {
+      background: linear-gradient(90deg, var(--cobalt), var(--flame));
+    }
+    [dir="rtl"] .era-link.is-done {
+      background: linear-gradient(270deg, var(--cobalt), var(--flame));
+    }
+    .era-step {
+      font-size: 0.68rem;
+      color: var(--cobalt);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Wing 04: Architecture Decision Record (ADR) Dossiers */
+    .adr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .adr-head .card-index {
+      margin-bottom: 0;
+    }
+    .adr-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .adr-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #10b981;
+      flex: none;
+    }
+    .adr-card .case-step {
+      position: relative;
+      padding-top: 0.48rem;
+      padding-inline-start: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-inline-start: 1.5px solid rgba(83, 130, 161, 0.36);
+    }
+    .adr-card .case-step::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -4.5px;
+      top: 0.72rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #121118;
+      border: 1.5px solid var(--cobalt);
+    }
+    .adr-card .case-step.is-outcome {
+      border-inline-start-color: rgba(248, 152, 32, 0.55);
+    }
+    .adr-card .case-step.is-outcome::before {
+      border-color: var(--flame);
+      background: var(--flame);
+    }
+    .adr-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.48rem;
+      border-top: 1px dashed rgba(83, 130, 161, 0.28);
+      font-size: 0.68rem;
+    }
+    .adr-pattern-lbl {
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .adr-pattern-val {
+      color: #fde68a;
+      text-align: end;
+    }
+
+    /* Wing 05: Culture & Academic Roots Ledger */
+    .ledger-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.85rem;
+      padding-top: 0.72rem;
+      border-top: 1px dashed rgba(83, 130, 161, 0.28);
+    }
+    .ledger-chip {
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(248, 152, 32, 0.09);
+      border: 1px solid rgba(248, 152, 32, 0.26);
+      font-size: 0.68rem;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .edu-ledger-box {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(8, 9, 14, 0.62);
+      border: 1px solid rgba(83, 130, 161, 0.26);
+      border-inline-start: 2.5px solid var(--cobalt);
+      font-size: 0.81rem;
+      color: var(--text-soft);
+    }
+    .edu-ledger-sub {
+      font-size: 0.68rem;
+      color: var(--flame);
+      margin-top: 0.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Wing 06: 4-Phase Delivery Pipeline */
+    .phase-pipe {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding-bottom: 0.58rem;
+      border-bottom: 1px dashed rgba(83, 130, 161, 0.28);
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+    }
+    .pipe-node {
+      padding: 0.16rem 0.44rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pipe-node.is-done {
+      border-color: rgba(83, 130, 161, 0.45);
+      background: rgba(83, 130, 161, 0.14);
+      color: #cbd5e1;
+    }
+    .pipe-node.is-active {
+      border-color: rgba(248, 152, 32, 0.65);
+      background: rgba(248, 152, 32, 0.16);
+      color: #fff;
+      font-weight: 700;
+    }
+    .pipe-conn {
+      flex: 1;
+      height: 1.5px;
+      min-width: 8px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .pipe-conn.is-done {
+      background: linear-gradient(90deg, var(--cobalt), var(--flame));
+    }
+    [dir="rtl"] .pipe-conn.is-done {
+      background: linear-gradient(270deg, var(--cobalt), var(--flame));
+    }
+    .phase-deliverable {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed rgba(248, 152, 32, 0.26);
+      font-size: 0.7rem;
+    }
+    .deliv-lbl {
+      color: var(--flame);
+      letter-spacing: 0.08em;
+    }
+    .deliv-val {
+      color: var(--text-soft);
+    }
+
+    /* Wing 07: Executive Dispatch Status Strip */
+    .dispatch-status-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed rgba(248, 152, 32, 0.28);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+    }
+    .dispatch-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #fde68a;
+    }
+    .dispatch-loc {
+      color: var(--cobalt);
+    }
+
     /* 02: Personality & Engineering Ethos */
     .voice-layout {
       display: grid;
@@ -854,6 +1241,8 @@
       font-size: 0.75rem;
       color: var(--cobalt);
       letter-spacing: 0.08em;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
     .sector-progress-rail {
       display: grid;
@@ -1836,7 +2225,7 @@
       .backdrop, .webgl-stage, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .mobile-dock,
       .z-scroll-spacer, .sticky-chapter-header, .spatial-hud, .z-gantry-only, .contact-terminal-foot,
       .btn, .stage-nav, .z-layer-pills, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
-      .hero-mesh, .hero-spotlight, .z-world-node::after { display: none !important; }
+      .hero-mesh, .hero-spotlight, .z-world-node::after, .era-track, .phase-pipe, .blueprint-glyph { display: none !important; }
       body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
       .container { width: 100% !important; max-width: none !important; }
       .section { padding-block: 1.1rem !important; }
@@ -1846,8 +2235,9 @@
         color: #111827 !important;
       }
       .card, .z-deck-card, .story-card, .hero-card, .quote-card, .sector-panel, .contact-card,
-      .aperture-shell, .trait-item, .edu-strip, .channel-row {
+      .aperture-shell, .trait-item, .edu-strip, .channel-row, .tradeoff-bar, .edu-ledger-box {
         background: #fff !important;
+        background-image: none !important;
         color: #111827 !important;
         border: 1px solid #d1d5db !important;
         box-shadow: none !important;
@@ -1856,11 +2246,15 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .hero-lead, .card p, .trait-item p, .panel-body, .case-text, .section-sub, .metric-lbl {
+      .hero-lead, .card p, .trait-item p, .panel-body, .case-text, .section-sub, .metric-lbl,
+      .deliv-val, .to-con, .hero-spec-rev {
         color: #374151 !important;
       }
-      .kicker, .hero-title .accent, .quote-sign, .case-lbl.outcome { color: #b45309 !important; }
-      .card-index, .case-lbl, .panel-role { color: #1d4ed8 !important; background: none !important; border: 0 !important; padding: 0 !important; }
+      .kicker, .hero-title .accent, .quote-sign, .case-lbl.outcome, .era-badge, .deliv-lbl,
+      .to-pro, .adr-pattern-val, .edu-ledger-sub, .dispatch-live { color: #b45309 !important; }
+      .card-index, .case-lbl, .panel-role, .arch-chip, .ledger-chip, .adr-status, .hero-spec-strip, .dispatch-loc {
+        color: #1d4ed8 !important; background: none !important; border-color: #cbd5e1 !important;
+      }
       .hero, .z-track-abilities, .z-track-ethos, .sector-track, .rail-scene, .z-track-contrib, .z-track-engage {
         height: auto !important;
       }
@@ -2096,45 +2490,53 @@
         gap: clamp(0.55rem, 1.2vh, 0.95rem) !important;
         background: #121118 !important;
       }
-      body.z-world-active .z-monolith .panel-header { margin-bottom: 0.5rem; }
-      body.z-world-active .z-monolith .panel-title { font-size: clamp(1.15rem, 2vw, 1.52rem); margin-bottom: 0.45rem; }
-      body.z-world-active .z-monolith .panel-body { font-size: clamp(0.84rem, 1.25vw, 0.94rem); line-height: 1.52; margin-bottom: 0.7rem; }
-      body.z-world-active .z-monolith .impact-list { gap: 0.4rem; }
-      body.z-world-active .z-monolith .impact-list li { font-size: clamp(0.8rem, 1.15vw, 0.88rem); line-height: 1.45; }
+      body.z-world-active .z-monolith .panel-header { margin-bottom: 0.42rem; }
+      body.z-world-active .z-monolith .panel-title { font-size: clamp(1.14rem, 1.95vw, 1.48rem); margin-bottom: 0.4rem; }
+      body.z-world-active .z-monolith .panel-body { font-size: clamp(0.83rem, 1.22vw, 0.92rem); line-height: 1.5; margin-bottom: 0.6rem; }
+      body.z-world-active .z-monolith .impact-list { gap: 0.36rem; }
+      body.z-world-active .z-monolith .impact-list li { font-size: clamp(0.79rem, 1.12vw, 0.87rem); line-height: 1.43; }
+      body.z-world-active .story-card.z-monolith { gap: 0.52rem !important; }
 
       body.z-world-active #contactCard.z-world-node {
         width: min(920px, calc(100vw - 2rem)) !important;
         height: auto !important;
         max-height: none !important;
         overflow: visible !important;
-        padding: clamp(1.25rem, 2.6vw, 2.15rem) !important;
-        gap: clamp(1rem, 2vw, 1.65rem) !important;
+        padding: clamp(1.15rem, 2.35vw, 1.95rem) !important;
+        gap: clamp(0.85rem, 1.75vw, 1.4rem) !important;
         background: linear-gradient(145deg, rgba(24, 18, 14, 0.96), rgba(15, 14, 21, 0.98)) !important;
       }
-      body.z-world-active #contactCard .contact-channels { gap: 0.55rem; }
-      body.z-world-active #contactCard .channel-row { padding: 0.68rem 0.95rem; }
+      body.z-world-active #contactCard .contact-channels { gap: 0.52rem; }
+      body.z-world-active #contactCard .channel-row { padding: 0.64rem 0.95rem; }
       body.z-world-active .sector-panel .impact-list li {
         opacity: 1 !important;
         transform: none !important;
       }
 
       @media (max-height: 780px) and (min-width: 921px) {
-        body.z-world-active #heroCard.z-world-node { padding: 1.05rem 1.45rem !important; }
-        body.z-world-active #heroCard .hero-meta-bar { margin-bottom: 0.48rem; }
-        body.z-world-active #heroCard .hero-title { font-size: clamp(1.38rem, 2.5vw, 1.92rem); line-height: 1.12; }
-        body.z-world-active #heroCard .hero-lead { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.48; }
-        body.z-world-active #heroCard .profile-links { margin-top: 0.65rem; }
-        body.z-world-active #heroCard .hero-metrics { margin-top: 0.68rem; padding-top: 0.58rem; gap: 0.55rem 0.9rem; }
-        body.z-world-active #heroCard .metric-val { font-size: 1.25rem; }
-        body.z-world-active #heroCard .hero-scroll-hint { margin-top: 0.45rem; }
-        body.z-world-active .z-monolith.z-world-node { padding: 1rem 1.3rem !important; gap: 0.45rem !important; }
-        body.z-world-active .z-monolith .panel-title { font-size: 1.18rem; margin-bottom: 0.3rem; }
-        body.z-world-active .z-monolith .panel-body { font-size: 0.82rem; line-height: 1.44; margin-bottom: 0.45rem; }
-        body.z-world-active .z-monolith .impact-list { gap: 0.28rem; }
-        body.z-world-active .z-monolith .impact-list li { font-size: 0.78rem; line-height: 1.38; }
-        body.z-world-active #contactCard.z-world-node { padding: 1.15rem 1.55rem !important; gap: 0.95rem !important; }
-        body.z-world-active #contactCard .section-title { font-size: 1.38rem; }
-        body.z-world-active #contactCard .channel-row { padding: 0.52rem 0.85rem; }
+        body.z-world-active #heroCard.z-world-node { padding: 0.95rem 1.38rem !important; }
+        body.z-world-active #heroCard .hero-spec-strip { padding-bottom: 0.36rem; margin-bottom: 0.5rem; font-size: 0.64rem; }
+        body.z-world-active #heroCard .hero-meta-bar { margin-bottom: 0.42rem; }
+        body.z-world-active #heroCard .hero-title { font-size: clamp(1.34rem, 2.4vw, 1.84rem); line-height: 1.12; }
+        body.z-world-active #heroCard .hero-lead { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.45; }
+        body.z-world-active #heroCard .profile-links { margin-top: 0.58rem; }
+        body.z-world-active #heroCard .hero-metrics { margin-top: 0.6rem; padding-top: 0.52rem; gap: 0.5rem 0.85rem; }
+        body.z-world-active #heroCard .metric-val { font-size: 1.2rem; }
+        body.z-world-active #heroCard .hero-scroll-hint { margin-top: 0.4rem; }
+        body.z-world-active .z-monolith.z-world-node { padding: 0.92rem 1.25rem !important; gap: 0.4rem !important; }
+        body.z-world-active .era-timeline-bar { padding-bottom: 0.38rem; margin-bottom: 0.38rem; }
+        body.z-world-active .z-monolith .panel-header { margin-bottom: 0.3rem; }
+        body.z-world-active .z-monolith .panel-title { font-size: 1.14rem; margin-bottom: 0.25rem; }
+        body.z-world-active .z-monolith .panel-body { font-size: 0.8rem; line-height: 1.42; margin-bottom: 0.4rem; }
+        body.z-world-active .z-monolith .impact-list { gap: 0.24rem; }
+        body.z-world-active .z-monolith .impact-list li { font-size: 0.77rem; line-height: 1.36; }
+        body.z-world-active .story-card.z-monolith { gap: 0.38rem !important; }
+        body.z-world-active .adr-card .case-step { padding-top: 0.34rem; }
+        body.z-world-active .adr-foot { padding-top: 0.36rem; }
+        body.z-world-active #contactCard.z-world-node { padding: 1rem 1.45rem !important; gap: 0.78rem !important; }
+        body.z-world-active #contactCard .dispatch-status-bar { padding-bottom: 0.4rem; }
+        body.z-world-active #contactCard .section-title { font-size: 1.32rem; }
+        body.z-world-active #contactCard .channel-row { padding: 0.48rem 0.82rem; }
       }
 
       /* First-Person Spatial Telemetry & Quick-Jump HUD */
@@ -2161,6 +2563,8 @@
         color: var(--flame);
         letter-spacing: 0.06em;
         white-space: nowrap;
+        direction: ltr;
+        unicode-bidi: isolate;
       }
       .hud-sep {
         width: 1px;
@@ -2228,35 +2632,60 @@
           padding: 0.95rem 0.95rem !important;
           gap: 0.55rem !important;
         }
-        body.z-world-active #heroCard .hero-meta-bar { margin-bottom: 0.45rem; gap: 0.45rem; }
-        body.z-world-active #heroCard .hero-avatar-wrap { width: 38px; height: 38px; }
-        body.z-world-active #heroCard .hero-title { font-size: clamp(1.26rem, 5.4vw, 1.65rem); line-height: 1.15; }
-        [dir="rtl"] body.z-world-active #heroCard .hero-title { font-size: clamp(1.22rem, 5.1vw, 1.56rem); line-height: 1.25; }
-        body.z-world-active #heroCard .hero-lead { margin-top: 0.45rem; font-size: 0.84rem; line-height: 1.45; }
-        body.z-world-active #heroCard .profile-links { margin-top: 0.65rem; gap: 0.4rem; }
-        body.z-world-active #heroCard .hero-metrics { margin-top: 0.7rem; padding-top: 0.6rem; gap: 0.48rem 0.65rem; }
-        body.z-world-active #heroCard .metric-val { font-size: 1.02rem; }
-        body.z-world-active #heroCard .metric-lbl { font-size: 0.7rem; }
-        body.z-world-active #heroCard .hero-scroll-hint { margin-top: 0.48rem; font-size: 0.68rem; }
+        body.z-world-active #heroCard .hero-spec-strip { padding-bottom: 0.34rem; margin-bottom: 0.42rem; font-size: 0.6rem; }
+        body.z-world-active #heroCard .hero-spec-rev { display: none; }
+        body.z-world-active #heroCard .hero-meta-bar { margin-bottom: 0.4rem; gap: 0.4rem; }
+        body.z-world-active #heroCard .hero-avatar-wrap { width: 36px; height: 36px; }
+        body.z-world-active #heroCard .hero-title { font-size: clamp(1.22rem, 5.2vw, 1.58rem); line-height: 1.15; }
+        [dir="rtl"] body.z-world-active #heroCard .hero-title { font-size: clamp(1.18rem, 4.9vw, 1.5rem); line-height: 1.24; }
+        body.z-world-active #heroCard .hero-lead { margin-top: 0.4rem; font-size: 0.82rem; line-height: 1.43; }
+        body.z-world-active #heroCard .profile-links { margin-top: 0.58rem; gap: 0.38rem; }
+        body.z-world-active #heroCard .hero-metrics { margin-top: 0.6rem; padding-top: 0.52rem; gap: 0.44rem 0.6rem; }
+        body.z-world-active #heroCard .metric-val { font-size: 1rem; }
+        body.z-world-active #heroCard .metric-lbl { font-size: 0.68rem; }
+        body.z-world-active #heroCard .hero-scroll-hint { margin-top: 0.42rem; font-size: 0.63rem; padding: 0.3rem 0.68rem; }
 
-        body.z-world-active .z-monolith .panel-header { margin-bottom: 0.25rem; gap: 0.35rem; }
-        body.z-world-active .z-monolith .panel-role { font-size: 0.65rem; padding: 0.18rem 0.52rem; }
-        body.z-world-active .z-monolith .panel-hint { font-size: 0.65rem; }
-        body.z-world-active .z-monolith .panel-title { font-size: 1rem; margin-bottom: 0.25rem; line-height: 1.25; }
-        body.z-world-active .z-monolith .panel-body { font-size: 0.79rem; line-height: 1.42; margin-bottom: 0.4rem; }
-        body.z-world-active .z-monolith .impact-list { gap: 0.25rem; }
-        body.z-world-active .z-monolith .impact-list li { font-size: 0.76rem; line-height: 1.38; }
+        body.z-world-active .era-timeline-bar { padding-bottom: 0.34rem; margin-bottom: 0.34rem; gap: 0.45rem; }
+        body.z-world-active .era-badge { font-size: 0.63rem; }
+        body.z-world-active .era-step { font-size: 0.62rem; }
+        body.z-world-active .z-monolith .panel-header { margin-bottom: 0.22rem; gap: 0.32rem; }
+        body.z-world-active .z-monolith .panel-role { font-size: 0.64rem; padding: 0.16rem 0.48rem; }
+        body.z-world-active .z-monolith .panel-hint { font-size: 0.63rem; }
+        body.z-world-active .z-monolith .panel-title { font-size: 0.98rem; margin-bottom: 0.22rem; line-height: 1.24; }
+        body.z-world-active .z-monolith .panel-body { font-size: 0.77rem; line-height: 1.4; margin-bottom: 0.35rem; }
+        body.z-world-active .z-monolith .impact-list { gap: 0.22rem; }
+        body.z-world-active .z-monolith .impact-list li { font-size: 0.74rem; line-height: 1.36; }
 
-        body.z-world-active .z-monolith .case-step { padding-top: 0.32rem; }
-        body.z-world-active .z-monolith .case-text { font-size: 0.77rem; line-height: 1.38; }
+        body.z-world-active .arch-chip-row,
+        body.z-world-active .ledger-chips { margin-top: 0.55rem; padding-top: 0.48rem; gap: 0.28rem; }
+        body.z-world-active .arch-chip,
+        body.z-world-active .ledger-chip { font-size: 0.62rem; padding: 0.15rem 0.42rem; }
+        body.z-world-active .tradeoff-bar { margin-top: 0.52rem; padding: 0.34rem 0.52rem; font-size: 0.64rem; }
+        body.z-world-active .edu-ledger-box { margin-top: 0.58rem; padding: 0.48rem 0.62rem; font-size: 0.74rem; }
 
-        body.z-world-active #contactCard .section-title { font-size: 1.18rem; line-height: 1.22; }
-        body.z-world-active #contactCard p { font-size: 0.8rem !important; margin-top: 0.35rem !important; line-height: 1.42; }
-        body.z-world-active #contactCard .contact-actions { margin-top: 0.65rem; gap: 0.42rem; }
-        body.z-world-active #contactCard .contact-channels { gap: 0.38rem; }
-        body.z-world-active #contactCard .channel-row { padding: 0.46rem 0.75rem; gap: 0.12rem; }
-        body.z-world-active #contactCard .channel-val { font-size: 0.78rem; }
-        body.z-world-active #contactCard .contact-terminal-foot { padding-top: 0.55rem; margin-top: 0.1rem; font-size: 0.65rem; gap: 0.35rem; }
+        body.z-world-active .story-card.z-monolith { gap: 0.34rem !important; }
+        body.z-world-active .adr-status { font-size: 0.58rem; padding: 0.12rem 0.42rem; }
+        body.z-world-active .z-monolith .case-step { padding-top: 0.28rem; padding-inline-start: 0.72rem; }
+        body.z-world-active .z-monolith .case-text { font-size: 0.75rem; line-height: 1.35; }
+        body.z-world-active .adr-foot { padding-top: 0.32rem; font-size: 0.61rem; }
+
+        body.z-world-active .step-node-card.z-monolith { grid-template-columns: 44px 1fr; column-gap: 0.7rem; }
+        body.z-world-active .step-node-card .engage-num { font-size: 1.55rem; }
+        body.z-world-active .phase-pipe { padding-bottom: 0.42rem; gap: 0.2rem; font-size: 0.58rem; }
+        body.z-world-active .pipe-node { padding: 0.12rem 0.32rem; }
+        body.z-world-active .phase-deliverable { padding-top: 0.4rem; font-size: 0.63rem; }
+
+        body.z-world-active #contactCard.z-world-node { top: 49.5% !important; padding: 0.8rem 0.9rem !important; gap: 0.42rem !important; }
+        body.z-world-active #contactCard .dispatch-status-bar { padding-bottom: 0.32rem; font-size: 0.59rem; }
+        body.z-world-active #contactCard .dispatch-loc { display: none; }
+        body.z-world-active #contactCard .section-title { font-size: 1.08rem; line-height: 1.2; }
+        body.z-world-active #contactCard p { font-size: 0.76rem !important; margin-top: 0.24rem !important; line-height: 1.38; }
+        body.z-world-active #contactCard .contact-actions { margin-top: 0.45rem; gap: 0.35rem; }
+        body.z-world-active #contactCard .contact-actions .btn { min-height: 36px; padding-block: 0.38rem; font-size: 0.74rem; }
+        body.z-world-active #contactCard .contact-channels { gap: 0.28rem; }
+        body.z-world-active #contactCard .channel-row { padding: 0.35rem 0.65rem; gap: 0.08rem; }
+        body.z-world-active #contactCard .channel-val { font-size: 0.74rem; }
+        body.z-world-active #contactCard .contact-terminal-foot { padding-top: 0.4rem; margin-top: 0.04rem; font-size: 0.62rem; gap: 0.25rem; }
 
         body.z-world-active .z-gantry-node {
           width: calc(100vw - 2rem) !important;
@@ -2265,9 +2694,13 @@
         }
         body.z-world-active .spatial-hud {
           top: auto;
-          bottom: calc(4.45rem + env(safe-area-inset-bottom, 0px));
+          bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
           padding: 0.3rem 0.48rem 0.3rem 0.72rem;
           gap: 0.45rem;
+          transition: bottom 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        body.z-world-active.dock-visible .spatial-hud {
+          bottom: calc(4.45rem + env(safe-area-inset-bottom, 0px));
         }
         .hud-pills { display: none; }
         body.z-world-active .spatial-hud .step-btn {
@@ -2344,6 +2777,10 @@
         <canvas id="heroMesh" class="hero-mesh" aria-hidden="true"></canvas>
         <div class="hero-spotlight"></div>
         <div class="hero-inner">
+          <div class="hero-spec-strip mono hero-stagger">
+            <span class="hero-spec-id"><span class="spec-cross">+</span> <span data-i18n="heroSpecId">FALAH.ABBAS // PRINCIPAL ARCHITECTURE · SYSTEMS DOSSIER</span></span>
+            <span class="hero-spec-rev"><span data-i18n="heroSpecRev">10Y+ PRODUCTION</span> <span class="spec-cross">+</span></span>
+          </div>
           <div class="hero-meta-bar hero-stagger">
             <div class="hero-identity">
               <div id="heroAvatarWrap" class="hero-avatar-wrap">
@@ -2393,7 +2830,7 @@
           </div>
 
           <div id="heroScrollHint" class="hero-scroll-hint mono" aria-hidden="true">
-            <span data-i18n="scrollHint">Scroll to explore</span>
+            <span data-i18n="scrollHint">Scroll to walk through a decade of architecture &amp; leadership</span>
             <span style="color: var(--flame)">↓</span>
           </div>
         </div>
@@ -2418,20 +2855,68 @@
         </div>
 
         <div class="z-deck-viewport">
-          <article class="card z-deck-card z-plate z-world-node z-monolith is-z-focus">
-            <div class="card-index mono" data-i18n="ab1Idx">01 · ARCHITECTURE &amp; DIRECTION</div>
+          <article class="card z-deck-card blueprint-card z-plate z-world-node z-monolith is-z-focus">
+            <div class="blueprint-head">
+              <div class="card-index mono" data-i18n="ab1Idx">01 · ARCHITECTURE &amp; DIRECTION</div>
+              <svg class="blueprint-glyph" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+                <rect x="2" y="8" width="9" height="8" rx="1.5" stroke="#f89820" stroke-width="1.3"/>
+                <line x1="11" y1="12" x2="21" y2="12" stroke="#5382a1" stroke-width="1.2"/>
+                <line x1="21" y1="5" x2="21" y2="19" stroke="#5382a1" stroke-width="1.2"/>
+                <line x1="21" y1="5" x2="28" y2="5" stroke="#5382a1" stroke-width="1.2"/>
+                <line x1="21" y1="12" x2="28" y2="12" stroke="#5382a1" stroke-width="1.2"/>
+                <line x1="21" y1="19" x2="28" y2="19" stroke="#5382a1" stroke-width="1.2"/>
+                <circle cx="31.5" cy="5" r="2.6" stroke="#87b8da" stroke-width="1.2"/>
+                <circle cx="31.5" cy="12" r="2.6" stroke="#f89820" stroke-width="1.2"/>
+                <circle cx="31.5" cy="19" r="2.6" stroke="#87b8da" stroke-width="1.2"/>
+              </svg>
+            </div>
             <h3 data-i18n="ab1Title">System Design That Endures</h3>
             <p data-i18n="ab1Body">Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.</p>
+            <div class="arch-chip-row mono">
+              <span class="arch-chip" data-i18n="ab1C1">Bounded Contexts</span>
+              <span class="arch-chip" data-i18n="ab1C2">High Concurrency</span>
+              <span class="arch-chip" data-i18n="ab1C3">Clean Contracts</span>
+            </div>
           </article>
-          <article class="card z-deck-card z-plate z-world-node z-monolith">
-            <div class="card-index mono" data-i18n="ab2Idx">02 · CROSS-LAYER FLUENCY</div>
+          <article class="card z-deck-card blueprint-card z-plate z-world-node z-monolith">
+            <div class="blueprint-head">
+              <div class="card-index mono" data-i18n="ab2Idx">02 · CROSS-LAYER FLUENCY</div>
+              <svg class="blueprint-glyph" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+                <rect x="5" y="2.5" width="30" height="4.5" rx="1.2" stroke="#87b8da" stroke-width="1.2"/>
+                <rect x="5" y="9.75" width="30" height="4.5" rx="1.2" stroke="#f89820" stroke-width="1.3"/>
+                <rect x="5" y="17" width="30" height="4.5" rx="1.2" stroke="#5382a1" stroke-width="1.2"/>
+                <line x1="13" y1="7" x2="13" y2="9.75" stroke="#f89820" stroke-width="1.2"/>
+                <line x1="27" y1="14.25" x2="27" y2="17" stroke="#f89820" stroke-width="1.2"/>
+              </svg>
+            </div>
             <h3 data-i18n="ab2Title">Unblocked Across Every Layer</h3>
             <p data-i18n="ab2Body">Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.</p>
+            <div class="arch-chip-row mono">
+              <span class="arch-chip" data-i18n="ab2C1">Enterprise Backend</span>
+              <span class="arch-chip" data-i18n="ab2C2">Mobile &amp; Web</span>
+              <span class="arch-chip" data-i18n="ab2C3">Connected Systems</span>
+            </div>
           </article>
-          <article class="card z-deck-card z-plate z-world-node z-monolith">
-            <div class="card-index mono" data-i18n="ab3Idx">03 · TECHNICAL LEADERSHIP</div>
+          <article class="card z-deck-card blueprint-card z-plate z-world-node z-monolith">
+            <div class="blueprint-head">
+              <div class="card-index mono" data-i18n="ab3Idx">03 · TECHNICAL LEADERSHIP</div>
+              <svg class="blueprint-glyph" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+                <circle cx="20" cy="6" r="3.2" stroke="#f89820" stroke-width="1.3"/>
+                <line x1="20" y1="9.2" x2="9" y2="16.5" stroke="#5382a1" stroke-width="1.2"/>
+                <line x1="20" y1="9.2" x2="20" y2="16.5" stroke="#f89820" stroke-width="1.2"/>
+                <line x1="20" y1="9.2" x2="31" y2="16.5" stroke="#5382a1" stroke-width="1.2"/>
+                <circle cx="9" cy="19" r="2.5" stroke="#87b8da" stroke-width="1.2"/>
+                <circle cx="20" cy="19" r="2.5" stroke="#87b8da" stroke-width="1.2"/>
+                <circle cx="31" cy="19" r="2.5" stroke="#87b8da" stroke-width="1.2"/>
+              </svg>
+            </div>
             <h3 data-i18n="ab3Title">Multiplying Team Output</h3>
             <p data-i18n="ab3Body">Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.</p>
+            <div class="arch-chip-row mono">
+              <span class="arch-chip" data-i18n="ab3C1">Squad Alignment</span>
+              <span class="arch-chip" data-i18n="ab3C2">Code Governance</span>
+              <span class="arch-chip" data-i18n="ab3C3">Delivery Cadence</span>
+            </div>
           </article>
         </div>
       </div>
@@ -2453,7 +2938,11 @@
         </div>
 
         <div class="ethos-z-grid">
-          <div id="ethosQuoteCard" class="quote-card z-plate z-world-node z-monolith is-z-focus">
+          <div id="ethosQuoteCard" class="quote-card manifesto-card z-plate z-world-node z-monolith is-z-focus">
+            <div class="manifesto-head mono">
+              <span data-i18n="etManifesto">ENGINEERING MANIFESTO</span>
+              <span class="manifesto-mark" aria-hidden="true">“</span>
+            </div>
             <p id="ethosQuote" class="quote-text" data-i18n="etQuote">
               “Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”
             </p>
@@ -2462,19 +2951,34 @@
 
           <div class="traits-z-deck">
             <div class="trait-item z-plate z-world-node z-monolith is-z-focus">
-              <div class="card-index mono">01 · ETHOS</div>
+              <div class="card-index mono" data-i18n="tr1Idx">01 · DECISION PRINCIPLE</div>
               <h4 data-i18n="tr1Title">Pragmatic Over Performative</h4>
               <p data-i18n="tr1Body">I favor strong typing, explicit contracts, and proven architecture over hype-driven complexity.</p>
+              <div class="tradeoff-bar mono">
+                <span class="to-pro" data-i18n="tr1Pro">Explicit Contracts &amp; Proven Stacks</span>
+                <span class="to-sep" aria-hidden="true">›</span>
+                <span class="to-con" data-i18n="tr1Con">Hype-Driven Complexity</span>
+              </div>
             </div>
             <div class="trait-item z-plate z-world-node z-monolith">
-              <div class="card-index mono">02 · ETHOS</div>
+              <div class="card-index mono" data-i18n="tr2Idx">02 · DECISION PRINCIPLE</div>
               <h4 data-i18n="tr2Title">Calm in Uncharted Territory</h4>
               <p data-i18n="tr2Body">Whether stepping into a high-stakes legacy core, an unfamiliar protocol, or a tight deadline, I focus on isolating root causes and shipping clean solutions.</p>
+              <div class="tradeoff-bar mono">
+                <span class="to-pro" data-i18n="tr2Pro">Root-Cause Isolation</span>
+                <span class="to-sep" aria-hidden="true">›</span>
+                <span class="to-con" data-i18n="tr2Con">Fragile Band-Aid Patches</span>
+              </div>
             </div>
             <div class="trait-item z-plate z-world-node z-monolith">
-              <div class="card-index mono">03 · ETHOS</div>
+              <div class="card-index mono" data-i18n="tr3Idx">03 · DECISION PRINCIPLE</div>
               <h4 data-i18n="tr3Title">Direct &amp; Collaborative</h4>
               <p data-i18n="tr3Body">Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.</p>
+              <div class="tradeoff-bar mono">
+                <span class="to-pro" data-i18n="tr3Pro">Ego-Free Mentorship &amp; Candor</span>
+                <span class="to-sep" aria-hidden="true">›</span>
+                <span class="to-con" data-i18n="tr3Con">Siloed Heroics</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2531,8 +3035,11 @@
           </div>
 
           <div id="casesCardsStrip" class="cases-cards-strip">
-          <article class="story-card z-plate z-world-node z-monolith is-z-focus">
-            <div class="card-index mono" data-i18n="cs1Idx">CASE 01 · HIGH-ASSURANCE</div>
+          <article class="story-card adr-card z-plate z-world-node z-monolith is-z-focus">
+            <div class="adr-head">
+              <div class="card-index mono" data-i18n="cs1Idx">ADR-01 · HIGH-ASSURANCE</div>
+              <span class="adr-status mono"><span class="adr-dot"></span><span data-i18n="adrProven">PROVEN IN PRODUCTION</span></span>
+            </div>
             <h3 data-i18n="cs1Title">Deterministic Financial &amp; Civil Pipelines</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
@@ -2542,14 +3049,21 @@
               <span class="case-lbl mono" data-i18n="lblApproach">Approach</span>
               <p class="case-text" data-i18n="cs1Ap">Designed explicit, rule-driven scoring and validation workflows backed by auditable state transitions.</p>
             </div>
-            <div class="case-step">
+            <div class="case-step is-outcome">
               <span class="case-lbl outcome mono" data-i18n="lblOutcome">Outcome</span>
               <p class="case-text" data-i18n="cs1Out">Faster, traceable institutional decisions with strict data integrity at population scale.</p>
             </div>
+            <div class="adr-foot mono">
+              <span class="adr-pattern-lbl" data-i18n="lblPattern">PATTERN</span>
+              <span class="adr-pattern-val" data-i18n="cs1Pat">Rule-Driven State Machine · Audit Trail</span>
+            </div>
           </article>
 
-          <article class="story-card z-plate z-world-node z-monolith">
-            <div class="card-index mono" data-i18n="cs2Idx">CASE 02 · MULTI-SQUAD SYNC</div>
+          <article class="story-card adr-card z-plate z-world-node z-monolith">
+            <div class="adr-head">
+              <div class="card-index mono" data-i18n="cs2Idx">ADR-02 · MULTI-SQUAD SYNC</div>
+              <span class="adr-status mono"><span class="adr-dot"></span><span data-i18n="adrProven">PROVEN IN PRODUCTION</span></span>
+            </div>
             <h3 data-i18n="cs2Title">Aligning Distributed Mobility &amp; POS Tracks</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
@@ -2559,14 +3073,21 @@
               <span class="case-lbl mono" data-i18n="lblApproach">Approach</span>
               <p class="case-text" data-i18n="cs2Ap">Established shared API contracts, clear domain boundaries, and hands-on code review governance.</p>
             </div>
-            <div class="case-step">
+            <div class="case-step is-outcome">
               <span class="case-lbl outcome mono" data-i18n="lblOutcome">Outcome</span>
               <p class="case-text" data-i18n="cs2Out">Cohesive releases across consumer apps, operator consoles, and field terminals.</p>
             </div>
+            <div class="adr-foot mono">
+              <span class="adr-pattern-lbl" data-i18n="lblPattern">PATTERN</span>
+              <span class="adr-pattern-val" data-i18n="cs2Pat">Contract-First APIs · Squad Governance</span>
+            </div>
           </article>
 
-          <article class="story-card z-plate z-world-node z-monolith">
-            <div class="card-index mono" data-i18n="cs3Idx">CASE 03 · LIVE OPERATIONS</div>
+          <article class="story-card adr-card z-plate z-world-node z-monolith">
+            <div class="adr-head">
+              <div class="card-index mono" data-i18n="cs3Idx">ADR-03 · LIVE OPERATIONS</div>
+              <span class="adr-status mono"><span class="adr-dot"></span><span data-i18n="adrProven">PROVEN IN PRODUCTION</span></span>
+            </div>
             <h3 data-i18n="cs3Title">Zero-Oversell Commerce &amp; Offline Entry</h3>
             <div class="case-step">
               <span class="case-lbl mono" data-i18n="lblChallenge">Challenge</span>
@@ -2576,9 +3097,13 @@
               <span class="case-lbl mono" data-i18n="lblApproach">Approach</span>
               <p class="case-text" data-i18n="cs3Ap">Locked inventory holds with timed expiry alongside local cryptographic verification and background sync.</p>
             </div>
-            <div class="case-step">
+            <div class="case-step is-outcome">
               <span class="case-lbl outcome mono" data-i18n="lblOutcome">Outcome</span>
               <p class="case-text" data-i18n="cs3Out">Eliminated double-selling and kept live entry moving smoothly even when networks drop.</p>
+            </div>
+            <div class="adr-foot mono">
+              <span class="adr-pattern-lbl" data-i18n="lblPattern">PATTERN</span>
+              <span class="adr-pattern-val" data-i18n="cs3Pat">Timed Inventory Locks · Offline Crypto</span>
             </div>
           </article>
           </div>
@@ -2611,14 +3136,19 @@
             <div class="card-index mono" data-i18n="cn1Idx">PEOPLE &amp; CULTURE</div>
             <h3 data-i18n="c1Title">Hiring, Onboarding &amp; Mentoring Engineers</h3>
             <p data-i18n="c1Body">Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.</p>
+            <div class="ledger-chips mono">
+              <span class="ledger-chip" data-i18n="cn1C1">Dozens Hired &amp; Mentored</span>
+              <span class="ledger-chip" data-i18n="cn1C2">Code-Review Culture</span>
+              <span class="ledger-chip" data-i18n="cn1C3">Autonomous Squads</span>
+            </div>
           </article>
           <article class="card z-plate z-world-node z-monolith is-z-focus">
             <div class="card-index mono" data-i18n="cn2Idx">ECOSYSTEM &amp; STANDARDS</div>
             <h3 data-i18n="c2Title">Shared Foundations &amp; Open Community</h3>
             <p data-i18n="c2Body">Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.</p>
-            <div style="margin-top:0.95rem;padding-top:0.8rem;border-top:1px solid var(--border);font-size:0.82rem;color:var(--text-soft)">
+            <div class="edu-ledger-box">
               <div><strong data-i18n="eduDeg">B.Sc. in Computer Science</strong> · <span data-i18n="eduUni">University of Kufa</span></div>
-              <div class="mono" style="font-size:0.7rem;color:var(--flame);margin-top:0.2rem" data-i18n="eduExtra">FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016</div>
+              <div class="edu-ledger-sub mono" data-i18n="eduExtra">FIKRA SPACE ALUMNUS · ACTIVE OPEN-COMMUNITY CONTRIBUTOR SINCE 2016</div>
             </div>
           </article>
         </div>
@@ -2652,34 +3182,86 @@
           <div class="thread-rail" aria-hidden="true"><div id="threadFill" class="thread-fill"></div></div>
 
           <article class="card step-node-card z-plate z-world-node z-monolith is-z-focus">
+            <div class="phase-pipe mono" aria-hidden="true">
+              <span class="pipe-node is-active" data-i18n="egP1">01 AUDIT</span>
+              <span class="pipe-conn"></span>
+              <span class="pipe-node" data-i18n="egP2">02 BUILD</span>
+              <span class="pipe-conn"></span>
+              <span class="pipe-node" data-i18n="egP3">03 ENABLE</span>
+              <span class="pipe-conn"></span>
+              <span class="pipe-node" data-i18n="egP4">04 STEWARD</span>
+            </div>
             <div class="engage-num mono">01</div>
             <div>
               <h3 data-i18n="eg1Title">Architecture Audit</h3>
               <p data-i18n="eg1Body">Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.</p>
             </div>
+            <div class="phase-deliverable mono">
+              <span class="deliv-lbl" data-i18n="lblDeliverable">DELIVERABLE</span>
+              <span class="deliv-val" data-i18n="eg1Deliv">Architecture Map · Risk Register &amp; Execution Plan</span>
+            </div>
           </article>
 
           <article class="card step-node-card z-plate z-world-node z-monolith">
+            <div class="phase-pipe mono" aria-hidden="true">
+              <span class="pipe-node is-done" data-i18n="egP1">01 AUDIT</span>
+              <span class="pipe-conn is-done"></span>
+              <span class="pipe-node is-active" data-i18n="egP2">02 BUILD</span>
+              <span class="pipe-conn"></span>
+              <span class="pipe-node" data-i18n="egP3">03 ENABLE</span>
+              <span class="pipe-conn"></span>
+              <span class="pipe-node" data-i18n="egP4">04 STEWARD</span>
+            </div>
             <div class="engage-num mono">02</div>
             <div>
               <h3 data-i18n="eg2Title">Core System Build</h3>
               <p data-i18n="eg2Body">Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.</p>
             </div>
+            <div class="phase-deliverable mono">
+              <span class="deliv-lbl" data-i18n="lblDeliverable">DELIVERABLE</span>
+              <span class="deliv-val" data-i18n="eg2Deliv">Clean Domain APIs · Security Baseline &amp; Core Apps</span>
+            </div>
           </article>
 
           <article class="card step-node-card z-plate z-world-node z-monolith">
+            <div class="phase-pipe mono" aria-hidden="true">
+              <span class="pipe-node is-done" data-i18n="egP1">01 AUDIT</span>
+              <span class="pipe-conn is-done"></span>
+              <span class="pipe-node is-done" data-i18n="egP2">02 BUILD</span>
+              <span class="pipe-conn is-done"></span>
+              <span class="pipe-node is-active" data-i18n="egP3">03 ENABLE</span>
+              <span class="pipe-conn"></span>
+              <span class="pipe-node" data-i18n="egP4">04 STEWARD</span>
+            </div>
             <div class="engage-num mono">03</div>
             <div>
               <h3 data-i18n="eg3Title">Team Enablement</h3>
               <p data-i18n="eg3Body">Guide in-house or external developers through reviews, pairing, and clear engineering standards.</p>
             </div>
+            <div class="phase-deliverable mono">
+              <span class="deliv-lbl" data-i18n="lblDeliverable">DELIVERABLE</span>
+              <span class="deliv-val" data-i18n="eg3Deliv">PR Governance · Pairing Cadence &amp; Team Standards</span>
+            </div>
           </article>
 
           <article class="card step-node-card z-plate z-world-node z-monolith">
+            <div class="phase-pipe mono" aria-hidden="true">
+              <span class="pipe-node is-done" data-i18n="egP1">01 AUDIT</span>
+              <span class="pipe-conn is-done"></span>
+              <span class="pipe-node is-done" data-i18n="egP2">02 BUILD</span>
+              <span class="pipe-conn is-done"></span>
+              <span class="pipe-node is-done" data-i18n="egP3">03 ENABLE</span>
+              <span class="pipe-conn is-done"></span>
+              <span class="pipe-node is-active" data-i18n="egP4">04 STEWARD</span>
+            </div>
             <div class="engage-num mono">04</div>
             <div>
               <h3 data-i18n="eg4Title">Production Stewardship</h3>
               <p data-i18n="eg4Body">Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.</p>
+            </div>
+            <div class="phase-deliverable mono">
+              <span class="deliv-lbl" data-i18n="lblDeliverable">DELIVERABLE</span>
+              <span class="deliv-val" data-i18n="eg4Deliv">Observable Releases · Automated Backups &amp; Runbooks</span>
             </div>
           </article>
         </div>
@@ -2689,6 +3271,10 @@
     <!-- 07. Direct Contact & Verified Channels -->
     <section id="contact" class="section" style="perspective:960px">
       <div id="contactCard" class="contact-card z-plate z-world-node is-z-focus">
+        <div class="dispatch-status-bar mono">
+          <span class="dispatch-live"><span class="pulse-dot"></span><span data-i18n="ctStatus">AVAILABLE · PRINCIPAL / LEAD ARCHITECTURE &amp; TECHNICAL ADVISORY</span></span>
+          <span class="dispatch-loc" data-i18n="ctTz">BAGHDAD (UTC+3) · REMOTE &amp; HYBRID</span>
+        </div>
         <div>
           <div class="kicker mono" data-i18n="ctKicker">DIRECT CONTACT</div>
           <h2 class="section-title" data-i18n="ctTitle">Let's talk architecture, leadership, or product delivery.</h2>
@@ -2734,8 +3320,8 @@
     <div id="stickyChTitle" class="sticky-ch-title"></div>
   </header>
 
-  <aside id="spatialHud" class="spatial-hud" aria-label="3D Corridor Telemetry">
-    <span id="hudCoords" class="hud-coords mono">Z · 000.0m</span>
+  <aside id="spatialHud" class="spatial-hud" aria-label="Architecture Station Index">
+    <span id="hudCoords" class="hud-coords mono">01 / 23</span>
     <span class="hud-sep" aria-hidden="true"></span>
     <span id="hudChapter" class="hud-chapter">INTRO</span>
     <div id="hudPills" class="hud-pills mono"></div>
@@ -2921,6 +3507,8 @@
         navContrib: 'Mentorship',
         navEngage: 'Playbook',
         navContact: 'Contact',
+        heroSpecId: 'FALAH.ABBAS // PRINCIPAL ARCHITECTURE · SYSTEMS DOSSIER',
+        heroSpecRev: '10Y+ PRODUCTION',
         heroBadge: 'SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD',
         heroLoc: 'BAGHDAD, IRAQ · 10+ YEARS',
         heroTitle: 'A decade of turning complex challenges into <span class="accent">dependable</span> software — and growing the teams behind it.',
@@ -2940,50 +3528,77 @@
         ab1Idx: '01 · ARCHITECTURE & DIRECTION',
         ab1Title: 'System Design That Endures',
         ab1Body: 'Defining clean service boundaries, selecting pragmatic stacks, and designing high-concurrency backends that remain understandable and maintainable years after launch.',
+        ab1C1: 'Bounded Contexts',
+        ab1C2: 'High Concurrency',
+        ab1C3: 'Clean Contracts',
         ab2Idx: '02 · CROSS-LAYER FLUENCY',
         ab2Title: 'Unblocked Across Every Layer',
         ab2Body: 'Moving effortlessly between enterprise backend services, native and cross-platform mobile apps, modern web products, intelligent automation, and connected environments.',
+        ab2C1: 'Enterprise Backend',
+        ab2C2: 'Mobile & Web',
+        ab2C3: 'Connected Systems',
         ab3Idx: '03 · TECHNICAL LEADERSHIP',
         ab3Title: 'Multiplying Team Output',
         ab3Body: 'Aligning stakeholders, breaking ambiguous goals into clear milestones, supervising internal and outsourced squads, and raising engineering standards across the board.',
+        ab3C1: 'Squad Alignment',
+        ab3C2: 'Code Governance',
+        ab3C3: 'Delivery Cadence',
         etKicker: 'PERSONALITY & ETHOS',
         etTitle: 'How I Think, Lead & Build',
+        etManifesto: 'ENGINEERING MANIFESTO',
         etQuote: "“Good engineering isn't about showing off how complex a system can be — it's about absorbing complexity so the product feels effortless, the team moves with confidence, and production stays quiet at 3 AM.”",
         etSign: '— ENGINEERING PHILOSOPHY · EARNED OVER A DECADE IN PRODUCTION',
+        tr1Idx: '01 · DECISION PRINCIPLE',
         tr1Title: 'Pragmatic Over Performative',
         tr1Body: 'I favor strong typing, explicit contracts, and proven architecture over hype-driven complexity.',
+        tr1Pro: 'Explicit Contracts & Proven Stacks',
+        tr1Con: 'Hype-Driven Complexity',
+        tr2Idx: '02 · DECISION PRINCIPLE',
         tr2Title: 'Calm in Uncharted Territory',
         tr2Body: 'Whether stepping into a high-stakes legacy core, an unfamiliar protocol, or a tight deadline, I focus on isolating root causes and shipping clean solutions.',
+        tr2Pro: 'Root-Cause Isolation',
+        tr2Con: 'Fragile Band-Aid Patches',
+        tr3Idx: '03 · DECISION PRINCIPLE',
         tr3Title: 'Direct & Collaborative',
         tr3Body: 'Honest trade-off discussions with founders and product owners, paired with patient, ego-free mentorship for fellow engineers.',
+        tr3Pro: 'Ego-Free Mentorship & Candor',
+        tr3Con: 'Siloed Heroics',
         acKicker: 'TRACK RECORD & IMPACT',
         acTitle: 'Achievements Across Five Sectors',
         csKicker: 'ARCHITECTURAL CASE NOTES',
         csTitle: 'Decisions Under Real Constraints',
         csSub: 'How complex operational problems were framed, simplified, and shipped into dependable production.',
+        adrProven: 'PROVEN IN PRODUCTION',
+        lblPattern: 'PATTERN',
         lblChallenge: 'Challenge',
         lblApproach: 'Approach',
         lblOutcome: 'Outcome',
-        cs1Idx: 'CASE 01 · HIGH-ASSURANCE',
+        cs1Idx: 'ADR-01 · HIGH-ASSURANCE',
         cs1Title: 'Deterministic Financial & Civil Pipelines',
         cs1Ch: 'Manual, inconsistent screening and record verification operating across national-scale institutions.',
         cs1Ap: 'Designed explicit, rule-driven scoring and validation workflows backed by auditable state transitions.',
         cs1Out: 'Faster, traceable institutional decisions with strict data integrity at population scale.',
-        cs2Idx: 'CASE 02 · MULTI-SQUAD SYNC',
+        cs1Pat: 'Rule-Driven State Machine · Audit Trail',
+        cs2Idx: 'ADR-02 · MULTI-SQUAD SYNC',
         cs2Title: 'Aligning Distributed Mobility & POS Tracks',
         cs2Ch: 'Parallel mobile, desktop, and outsourced teams building interconnected services on tight deadlines.',
         cs2Ap: 'Established shared API contracts, clear domain boundaries, and hands-on code review governance.',
         cs2Out: 'Cohesive releases across consumer apps, operator consoles, and field terminals.',
-        cs3Idx: 'CASE 03 · LIVE OPERATIONS',
+        cs2Pat: 'Contract-First APIs · Squad Governance',
+        cs3Idx: 'ADR-03 · LIVE OPERATIONS',
         cs3Title: 'Zero-Oversell Commerce & Offline Entry',
         cs3Ch: 'High-concurrency ticket drops paired with unpredictable connectivity at physical venue doors.',
         cs3Ap: 'Locked inventory holds with timed expiry alongside local cryptographic verification and background sync.',
         cs3Out: 'Eliminated double-selling and kept live entry moving smoothly even when networks drop.',
+        cs3Pat: 'Timed Inventory Locks · Offline Crypto',
         cnKicker: 'CONTRIBUTIONS & MENTORSHIP',
         cnTitle: 'Leaving Teams Stronger Than I Found Them',
         cn1Idx: 'PEOPLE & CULTURE',
         c1Title: 'Hiring, Onboarding & Mentoring Engineers',
         c1Body: 'Interviewed, hired, and trained dozens of developers across multiple organizations — establishing structured code reviews, clean architectural patterns, and a culture where junior engineers grow into independent problem-solvers.',
+        cn1C1: 'Dozens Hired & Mentored',
+        cn1C2: 'Code-Review Culture',
+        cn1C3: 'Autonomous Squads',
         cn2Idx: 'ECOSYSTEM & STANDARDS',
         c2Title: 'Shared Foundations & Open Community',
         c2Body: "Standardized engineering environments, authentication suites, and reusable architectural baselines internally while contributing for over a decade to Stack Overflow, GitHub, and Iraq's developer community.",
@@ -2993,14 +3608,25 @@
         egKicker: 'ENGAGEMENT PLAYBOOK',
         egTitle: 'How I Step In & Deliver',
         egSub: 'Whether launching a new platform or stabilizing an existing ecosystem, the approach stays structured and transparent.',
+        egP1: '01 AUDIT',
+        egP2: '02 BUILD',
+        egP3: '03 ENABLE',
+        egP4: '04 STEWARD',
+        lblDeliverable: 'DELIVERABLE',
         eg1Title: 'Architecture Audit',
         eg1Body: 'Map bottlenecks, failure modes, and domain boundaries to produce a clear, realistic execution plan.',
+        eg1Deliv: 'Architecture Map · Risk Register & Execution Plan',
         eg2Title: 'Core System Build',
         eg2Body: 'Establish clean APIs, data integrity, security baselines, and cohesive web or mobile interfaces.',
+        eg2Deliv: 'Clean Domain APIs · Security Baseline & Core Apps',
         eg3Title: 'Team Enablement',
         eg3Body: 'Guide in-house or external developers through reviews, pairing, and clear engineering standards.',
+        eg3Deliv: 'PR Governance · Pairing Cadence & Team Standards',
         eg4Title: 'Production Stewardship',
         eg4Body: 'Ensure smooth launches, observable operations, automated backups, and calm post-release iteration.',
+        eg4Deliv: 'Observable Releases · Automated Backups & Runbooks',
+        ctStatus: 'AVAILABLE · PRINCIPAL / LEAD ARCHITECTURE & TECHNICAL ADVISORY',
+        ctTz: 'BAGHDAD (UTC+3) · REMOTE & HYBRID',
         ctKicker: 'DIRECT CONTACT',
         ctTitle: "Let's talk architecture, leadership, or product delivery.",
         ctSub: 'Available for Senior / Principal Engineering leadership, technical advisory, and high-impact system architecture.',
@@ -3011,7 +3637,7 @@
         chEmail: 'Email',
         chPhone: 'Phone / WhatsApp',
         ch0: 'INTRO',
-        scrollHint: 'Scroll to enter the 3D corridor',
+        scrollHint: 'Scroll to walk through a decade of architecture & leadership',
         copied: 'Copied FalahH.Abbas@gmail.com',
         cmdPlaceholder: 'Type a command or jump to section...',
         cmdAria: 'Command Palette',
@@ -3033,6 +3659,8 @@
         navContrib: 'الإسهامات',
         navEngage: 'آلية العمل',
         navContact: 'التواصل',
+        heroSpecId: 'FALAH.ABBAS // المعمارية البرمجية والقيادة الهندسية',
+        heroSpecRev: '+10 سنوات في الإنتاج',
         heroBadge: 'مهندس برمجيات أقدم وقائد تقني',
         heroLoc: 'بغداد، العراق · +10 سنوات خبرة',
         heroTitle: 'عقدٌ من تحويل التحديات المعقدة إلى برمجيات <span class="accent">يُعتمد عليها</span> — وبناء الفرق التي تقودها.',
@@ -3052,50 +3680,77 @@
         ab1Idx: '01 · المعمارية والتوجيه التقني',
         ab1Title: 'تصميم معماري يدوم طويلاً',
         ab1Body: 'رسم حدود واضحة للخدمات، اختيار التقنيات الأنسب واقعياً، وبناء أنظمة خلفية عالية التزامن تظل قابلة للفهم والتطوير لسنوات.',
+        ab1C1: 'نطاقات معزولة',
+        ab1C2: 'تزامن عالٍ',
+        ab1C3: 'عقود برمجية صريحة',
         ab2Idx: '02 · تمكّن عبر كل الطبقات',
         ab2Title: 'تمكّن شامل عبر كل الطبقات',
         ab2Body: 'الانتقال بسلاسة بين الخوادم المؤسسية، تطبيقات الهواتف الأصيلة والمتعددة المنصات، تطبيقات الويب الحديثة، والأتمتة الذكية دون عوائق.',
+        ab2C1: 'خوادم مؤسسية',
+        ab2C2: 'هواتف وويب',
+        ab2C3: 'أنظمة متصلة',
         ab3Idx: '03 · القيادة الهندسية',
         ab3Title: 'قيادة تقنية تضاعف أثر الفريق',
         ab3Body: 'مواءمة الأهداف مع أصحاب المصلحة، تقسيم المتطلبات المعقدة إلى مراحل قابلة للتسليم، الإشراف على الفرق، ورفع جودة الكود.',
+        ab3C1: 'مواءمة الفرق',
+        ab3C2: 'حوكمة الكود',
+        ab3C3: 'انضباط التسليم',
         etKicker: 'الشخصية والمنهج الهندسي',
         etTitle: 'كيف أفكّر وأقود وأبني',
+        etManifesto: 'الميثاق الهندسي',
         etQuote: '«الهندسة الجيدة ليست استعراضاً لمدى تعقيد النظام — بل احتواء التعقيد بحيث يبدو المنتج سلساً للمستخدم، ويتحرك الفريق بثقة، وتبقى بيئة الإنتاج هادئة ومستقرة.»',
         etSign: '— فلسفة هندسية صقلتها أكثر من عشر سنوات في بيئات الإنتاج',
+        tr1Idx: '01 · قاعدة قرار هندسي',
         tr1Title: 'الواقعية قبل البهرجة التقنية',
         tr1Body: 'أفضّل الأنظمة الواضحة، العقود البرمجية الصريحة، والمعماريات المختبرة على التعقيد المدفوع بالموضة.',
+        tr1Pro: 'عقود صريحة وتقنيات مختبرة',
+        tr1Con: 'تعقيد الموضة التقنية',
+        tr2Idx: '02 · قاعدة قرار هندسي',
         tr2Title: 'هدوء وحسم في المساحات الجديدة',
         tr2Body: 'سواء أمام نظام محوري معقد أو متطلب غير مألوف أو جدول زمني ضيق، أركّز على تشخيص الجذور وتقديم حلول نظيفة.',
+        tr2Pro: 'عزل الجذور ومعالجتها',
+        tr2Con: 'الترقيع المؤقت الهش',
+        tr3Idx: '03 · قاعدة قرار هندسي',
         tr3Title: 'تواصل صريح وتوجيه بلا أنانية',
         tr3Body: 'نقاش شفاف للمفاضلات التقنية مع الإدارة، مصحوب بتوجيه صبور وداعم يمكّن المهندسين من النمو.',
+        tr3Pro: 'توجيه بلا أنانية وصراحة تقنية',
+        tr3Con: 'البطولات الفردية المعزولة',
         acKicker: 'السجل المهني والأثر',
         acTitle: 'إنجازات عبر خمسة قطاعات رئيسية',
         csKicker: 'مذكرات معمارية',
         csTitle: 'قرارات تحت قيود الواقع',
         csSub: 'كيف تم تأطير المشكلات التشغيلية المعقدة وتبسيطها وتسليمها إلى بيئة إنتاج مستقرة.',
+        adrProven: 'مُثبت في بيئة الإنتاج',
+        lblPattern: 'النمط المعماري',
         lblChallenge: 'التحدي',
         lblApproach: 'المعالجة المعمارية',
         lblOutcome: 'الأثر والنتيجة',
-        cs1Idx: 'حالة 01 · أنظمة عالية الاعتمادية',
+        cs1Idx: 'ADR-01 · أنظمة عالية الاعتمادية',
         cs1Title: 'مسارات مالية ومدنية حتمية الدقة',
         cs1Ch: 'تفاوت إجراءات التدقيق والتحقق اليدوي في مؤسسات تعمل على نطاق وطني.',
         cs1Ap: 'تصميم مسارات تقييم وتحقق محكومة بقواعد صريحة وانتقالات حالة قابلة للتدقيق.',
         cs1Out: 'قرارات مؤسسية أسرع وأكثر شفافية مع سلامة بيانات عالية على مستوى الملايين.',
-        cs2Idx: 'حالة 02 · تناغم الفرق الموزعة',
+        cs1Pat: 'آلة حالة محكومة بالقواعد · سجل تدقيق',
+        cs2Idx: 'ADR-02 · تناغم الفرق الموزعة',
         cs2Title: 'مواءمة فرق النقل ونقاط البيع الموزعة',
         cs2Ch: 'عمل فرق متوازية داخلية وخارجية على تطبيقات مترابطة ضمن جداول زمنية ضاغطة.',
         cs2Ap: 'توحيد العقود البرمجية وحدود النطاقات وقيادة مراجعات الكود عبر الفرق.',
         cs2Out: 'إطلاقات متناغمة عبر تطبيقات المستخدمين ولوحات المشغلين والأجهزة الميدانية.',
-        cs3Idx: 'حالة 03 · عمليات حية متواصلة',
+        cs2Pat: 'عقود API أولاً · حوكمة الفرق',
+        cs3Idx: 'ADR-03 · عمليات حية متواصلة',
         cs3Title: 'تجارة آمنة التزامن ودخول بلا إنترنت',
         cs3Ch: 'ذروة حجوزات متزامنة مع عدم استقرار الاتصال في بوابات الدخول الفعلية.',
         cs3Ap: 'حجوزات مخزون مؤقتة مقفلة التزامن مع تحقق تشفيري محلي ومزامنة خلفية.',
         cs3Out: 'منع البيع المزدوج تماماً واستمرار تدفق الدخول حتى عند انقطاع الشبكة.',
+        cs3Pat: 'أقفال مخزون زمنية · تحقق تشفيري محلي',
         cnKicker: 'الإسهامات وبناء الكفاءات',
         cnTitle: 'ترك الفرق أقوى مما كانت عليه',
         cn1Idx: 'الكفاءات والثقافة الهندسية',
         c1Title: 'استقطاب وتدريب وتوجيه المهندسين',
         c1Body: 'إجراء المقابلات وتوظيف وتدريب عشرات المطورين عبر عدة شركات — مع ترسيخ مراجعات الكود والأنماط المعمارية النظيفة لبناء مهندسين مستقلين.',
+        cn1C1: 'توظيف وتدريب العشرات',
+        cn1C2: 'ثقافة مراجعة الكود',
+        cn1C3: 'فرق مستقلة متمكّنة',
         cn2Idx: 'الأسس المشتركة والمجتمع التقني',
         c2Title: 'إرساء الأسس والمساهمة المجتمعية',
         c2Body: 'توحيد بيئات العمل وأنظمة الهوية والقوالب المعمارية داخلياً، إلى جانب أكثر من عقد من المساهمة في Stack Overflow و GitHub والمجتمع التقني العراقي.',
@@ -3105,14 +3760,25 @@
         egKicker: 'آلية العمل والتنفيذ',
         egTitle: 'كيف أتدخّل وأسلّم النتائج',
         egSub: 'سواء عند إطلاق منصة جديدة أو استقرار منظومة قائمة، يبقى المسار منظماً وواضحاً.',
+        egP1: '01 تدقيق',
+        egP2: '02 بناء',
+        egP3: '03 تمكين',
+        egP4: '04 تشغيل',
+        lblDeliverable: 'المُخرج الهندسي',
         eg1Title: 'تدقيق المعمارية',
         eg1Body: 'تحديد الاختناقات ونقاط الفشل وحدود الخدمات لوضع خطة تنفيذ واقعية.',
+        eg1Deliv: 'خريطة معمارية · سجل مخاطر وخطة تنفيذ',
         eg2Title: 'بناء النواة الأساسية',
         eg2Body: 'تأسيس واجهات برمجية نظيفة، سلامة بيانات، ومعايير أمان متينة.',
+        eg2Deliv: 'واجهات API نظيفة · خط أساس أمني ونواة التطبيقات',
         eg3Title: 'تمكين الفريق',
         eg3Body: 'توجيه المطورين عبر مراجعات الكود والعمل المشترك وتوحيد المعايير.',
+        eg3Deliv: 'حوكمة مراجعات الكود · عمل مشترك ومعايير الفريق',
         eg4Title: 'رعاية بيئة الإنتاج',
         eg4Body: 'ضمان إطلاقات سلسة، مراقبة واضحة، نسخ احتياطي مؤتمت، وتطوير هادئ.',
+        eg4Deliv: 'إطلاقات قابلة للرصد · نسخ احتياطي مؤتمت وأدلة تشغيل',
+        ctStatus: 'متاح · القيادة الهندسية العليا والاستشارات المعمارية',
+        ctTz: 'بغداد (UTC+3) · عن بُعد وحضوري',
         ctKicker: 'تواصل مباشر',
         ctTitle: 'لنتحدث حول المعمارية، القيادة التقنية، أو بناء المنتجات.',
         ctSub: 'متاح لأدوار القيادة الهندسية العليا، الاستشارات المعمارية، وتصميم الأنظمة ذات الأثر العالي.',
@@ -3123,7 +3789,7 @@
         chEmail: 'البريد الإلكتروني',
         chPhone: 'الهاتف / واتساب',
         ch0: 'البداية',
-        scrollHint: 'مرّر للتقدّم داخل الممر الثلاثي الأبعاد',
+        scrollHint: 'مرّر للتجوّل عبر عقدٍ من المعمارية والقيادة الهندسية',
         copied: 'تم نسخ البريد الإلكتروني',
         cmdPlaceholder: 'اكتب أمراً أو انتقل إلى قسم...',
         cmdAria: 'لوحة الأوامر السريعة',
@@ -3230,12 +3896,26 @@
         </button>
       `).join('');
 
-      streamEl.innerHTML = list.map((cur, idx) => `
+      streamEl.innerHTML = list.map((cur, idx) => {
+        const nodesHtml = list.map((_, nIdx) => {
+          const nodeCls = nIdx === idx ? 'era-node is-current' : (nIdx < idx ? 'era-node is-done' : 'era-node');
+          const linkHtml = nIdx < list.length - 1
+            ? `<span class="era-link ${nIdx < idx ? 'is-done' : ''}"></span>`
+            : '';
+          return `<span class="${nodeCls}"></span>${linkHtml}`;
+        }).join('');
+        const stepStr = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+        return `
         <article id="sectorPanel-${idx}" role="tabpanel" aria-labelledby="sectorTab-${idx}" class="sector-panel z-plate z-world-node z-monolith ${idx === activeSectorIdx ? 'is-active is-z-focus' : ''}" data-sector-card="${idx}">
           <div>
+            <div class="era-timeline-bar" aria-hidden="true">
+              <span class="era-badge mono">${cur.era}</span>
+              <div class="era-track">${nodesHtml}</div>
+              <span class="era-step mono">${stepStr}</span>
+            </div>
             <div class="panel-header">
               <span class="panel-role">${cur.role}</span>
-              <span class="panel-hint mono">${cur.era} · ${cur.hint}</span>
+              <span class="panel-hint mono">${cur.hint}</span>
             </div>
             <h3 class="panel-title">${cur.title}</h3>
             <p class="panel-body">${cur.body}</p>
@@ -3244,7 +3924,8 @@
             ${cur.impacts.map((item) => `<li>${item}</li>`).join('')}
           </ul>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       sectorCardEls = Array.from(streamEl.querySelectorAll('.sector-panel'));
       sectorTabEls = Array.from(tabsEl.querySelectorAll('.sector-tab'));
@@ -3764,19 +4445,12 @@
       return names[chIdx] || names[0];
     }
 
-    function compassLabel(yawRad, rollRad) {
-      let bearing = Math.round((-yawRad / DEG2RAD) % 360);
-      if (bearing < 0) bearing += 360;
-      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-      const cardinal = dirs[Math.round(bearing / 45) % 8];
-      const turnGlyph = Math.abs(rollRad) > 0.018 ? (rollRad > 0 ? '↶ ' : '↷ ') : '';
-      return `${turnGlyph}${String(bearing).padStart(3, '0')}° ${cardinal}`;
-    }
-
     function syncSpatialHud(camS, yawRad, rollRad, stIdx, chIdx) {
       if (hudCoordsEl) {
-        const meters = Math.max(0, camS).toFixed(0).padStart(3, '0');
-        hudCoordsEl.textContent = `${meters}m · ${compassLabel(yawRad, rollRad)}`;
+        const turnGlyph = Math.abs(rollRad) > 0.02 ? (rollRad > 0 ? '↶ ' : '↷ ') : '';
+        const curSt = String(stIdx + 1).padStart(2, '0');
+        const totSt = String(Math.max(1, zStations.length)).padStart(2, '0');
+        hudCoordsEl.textContent = `${turnGlyph}${curSt} / ${totSt}`;
       }
       if (hudPrevBtn) hudPrevBtn.disabled = stIdx <= 0;
       if (hudNextBtn) hudNextBtn.disabled = stIdx >= zStations.length - 1;
@@ -3853,13 +4527,13 @@
       });
     }
 
-    // Shared 1:1 3D Camera Pose & Depth Atmosphere Palette between CSS3D & WebGL
+    // Shared 1:1 3D Camera Pose & Cohesive Java-Craft Depth Atmosphere Palette between CSS3D & WebGL
     const DEPTH_PALETTE = [
       { p: 0.00, bg: [9, 8, 12],   a: [248, 152, 32], b: [83, 130, 161] },
-      { p: 0.22, bg: [7, 11, 22],  a: [56, 189, 248], b: [79, 134, 198] },
-      { p: 0.46, bg: [18, 9, 13],  a: [251, 146, 60], b: [168, 85, 247] },
-      { p: 0.74, bg: [6, 15, 20],  a: [45, 212, 191], b: [59, 130, 246] },
-      { p: 1.00, bg: [16, 10, 14], a: [251, 191, 36], b: [248, 152, 32] }
+      { p: 0.22, bg: [7, 12, 22],  a: [91, 146, 190], b: [224, 159, 62] },
+      { p: 0.46, bg: [17, 10, 13], a: [248, 152, 32], b: [102, 138, 166] },
+      { p: 0.74, bg: [7, 15, 19],  a: [78, 168, 184], b: [234, 158, 44] },
+      { p: 1.00, bg: [15, 10, 13], a: [248, 152, 32], b: [234, 179, 8] }
     ];
 
     const spatialBridge = {
@@ -4053,6 +4727,7 @@
         if (showDock !== lastDockVisible) {
           lastDockVisible = showDock;
           mobileDockEl.classList.toggle('visible', showDock);
+          document.body.classList.toggle('dock-visible', showDock);
         }
       }
 
@@ -4456,6 +5131,7 @@
       if (mobileDockEl) {
         lastDockVisible = false;
         mobileDockEl.classList.remove('visible');
+        document.body.classList.remove('dock-visible');
       }
       cmdInput.value = '';
       renderCmds('');
