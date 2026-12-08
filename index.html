@@ -537,35 +537,39 @@
     }
     /* Physical Multi-Plate Lanyard / Layered 3D Chassis Rim */
     .z-plate {
-      border-color: rgba(105, 156, 192, 0.52);
-      border-top-color: rgba(176, 214, 240, 0.72);
-      border-bottom-color: rgba(32, 46, 62, 0.9);
+      border-color: rgba(110, 162, 198, 0.54);
+      border-top-color: rgba(190, 224, 248, 0.76);
+      border-bottom-color: rgba(24, 34, 48, 0.94);
       box-shadow:
-        calc(5px * var(--plate-x)) 5px 0 -1px #0f0e16,
-        calc(5px * var(--plate-x)) 5px 0 0 rgba(83, 130, 161, 0.46),
-        calc(10px * var(--plate-x)) 10px 0 -1px #0b0a10,
-        calc(10px * var(--plate-x)) 10px 0 0 rgba(83, 130, 161, 0.30),
-        calc(15px * var(--plate-x)) 15px 0 -1px #07060a,
-        calc(15px * var(--plate-x)) 15px 0 0 rgba(83, 130, 161, 0.16),
-        calc(18px * var(--plate-x)) 32px 68px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+        calc(3px * var(--plate-x)) 3px 0 0 rgba(36, 48, 66, 0.92),
+        calc(6px * var(--plate-x)) 6px 0 -1px #0f0e16,
+        calc(6px * var(--plate-x)) 6px 0 0 rgba(83, 130, 161, 0.48),
+        calc(10px * var(--plate-x)) 10px 0 0 rgba(22, 29, 42, 0.95),
+        calc(13px * var(--plate-x)) 13px 0 -1px #09080d,
+        calc(13px * var(--plate-x)) 13px 0 0 rgba(83, 130, 161, 0.30),
+        calc(18px * var(--plate-x)) 18px 0 -1px #060508,
+        calc(18px * var(--plate-x)) 18px 0 0 rgba(83, 130, 161, 0.16),
+        calc(24px * var(--plate-x)) 42px 84px rgba(0, 0, 0, 0.86),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.72);
     }
     .z-plate.is-z-focus {
-      border-color: rgba(248, 152, 32, 0.64);
-      border-top-color: rgba(254, 215, 170, 0.84);
-      border-bottom-color: rgba(120, 64, 12, 0.85);
+      border-color: rgba(248, 152, 32, 0.68);
+      border-top-color: rgba(254, 222, 180, 0.88);
+      border-bottom-color: rgba(112, 58, 10, 0.9);
       box-shadow:
-        calc(5px * var(--plate-x)) 5px 0 -1px #120f18,
-        calc(5px * var(--plate-x)) 5px 0 0 rgba(248, 152, 32, 0.56),
-        calc(10px * var(--plate-x)) 10px 0 -1px #0c0b12,
-        calc(10px * var(--plate-x)) 10px 0 0 rgba(83, 130, 161, 0.38),
-        calc(15px * var(--plate-x)) 15px 0 -1px #08070b,
-        calc(15px * var(--plate-x)) 15px 0 0 rgba(83, 130, 161, 0.2),
-        calc(20px * var(--plate-x)) 38px 82px rgba(0, 0, 0, 0.86),
-        0 0 0 1px rgba(248, 152, 32, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.72);
+        calc(3px * var(--plate-x)) 3px 0 0 rgba(128, 76, 22, 0.72),
+        calc(6px * var(--plate-x)) 6px 0 -1px #14101a,
+        calc(6px * var(--plate-x)) 6px 0 0 rgba(248, 152, 32, 0.58),
+        calc(10px * var(--plate-x)) 10px 0 0 rgba(28, 34, 48, 0.96),
+        calc(13px * var(--plate-x)) 13px 0 -1px #0b0a10,
+        calc(13px * var(--plate-x)) 13px 0 0 rgba(83, 130, 161, 0.40),
+        calc(18px * var(--plate-x)) 18px 0 -1px #07060a,
+        calc(18px * var(--plate-x)) 18px 0 0 rgba(83, 130, 161, 0.22),
+        calc(26px * var(--plate-x)) 48px 96px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(248, 152, 32, 0.2),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.78);
     }
     .z-deck-card,
     .traits-z-deck .trait-item,
@@ -2327,7 +2331,7 @@
       .backdrop, .webgl-stage, .topbar, .chapter-rail, .hero-scroll-hint, .cmd-backdrop, .toast, .mobile-dock,
       .z-scroll-spacer, .sticky-chapter-header, .spatial-hud, .z-gantry-only, .contact-terminal-foot,
       .btn, .stage-nav, .z-layer-pills, .sector-tabs, .sector-progress-rail, .rail-bar-wrap,
-      .hero-mesh, .hero-spotlight, .z-world-node::after, .era-track, .phase-pipe, .blueprint-glyph { display: none !important; }
+      .hero-mesh, .hero-spotlight, .z-world-node::after, .z-plate::before, .era-track, .phase-pipe, .blueprint-glyph { display: none !important; }
       body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
       .container { width: 100% !important; max-width: none !important; }
       .section { padding-block: 1.1rem !important; }
@@ -2579,14 +2583,29 @@
         display: none !important;
       }
 
-      /* Sculpted 3D Card Surfaces, Specular Sheen & Elevated Inner Z-Layers */
+      /* Sculpted 3D Card Volume: True Z-Extruded Rear Slab + Specular Sheen + Elevated Inner Z-Layers */
       body.z-world-active .z-plate.z-world-node {
         transform-style: preserve-3d;
         --spot-x: 24%;
         --spot-y: 8%;
       }
+      body.z-world-active .z-plate.z-world-node::before {
+        content: "";
+        display: block;
+        position: absolute;
+        inset: 2px;
+        border-radius: inherit;
+        background: linear-gradient(155deg, #10131e 0%, #09080f 100%);
+        border: 1px solid rgba(83, 130, 161, 0.44);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.88);
+        transform: translateZ(-22px);
+        pointer-events: none;
+      }
+      body.z-world-active .z-plate.z-world-node.is-z-focus::before {
+        border-color: rgba(248, 152, 32, 0.42);
+      }
       body.z-world-active .z-plate.z-world-node::after {
-        transform: translateZ(26px);
+        transform: translateZ(30px);
       }
       body.z-world-active .z-plate .hero-title,
       body.z-world-active .z-plate .panel-title,
@@ -2597,7 +2616,7 @@
       body.z-world-active .z-plate .blueprint-glyph,
       body.z-world-active .z-plate .adr-status,
       body.z-world-active .z-plate .hero-avatar-wrap {
-        transform: translateZ(16px);
+        transform: translateZ(22px);
         transform-style: preserve-3d;
       }
       body.z-world-active .z-plate .era-timeline-bar,
@@ -2605,7 +2624,7 @@
       body.z-world-active .z-plate .phase-pipe,
       body.z-world-active .z-plate .hero-metrics,
       body.z-world-active .z-plate .contact-channels {
-        transform: translateZ(10px);
+        transform: translateZ(14px);
       }
 
       /* Monolith Dimensions along Left & Right Corridor Walls (No Internal Scrollbars) */
@@ -4260,13 +4279,13 @@
         if (e.pointerType === 'touch' || reduceMotion || !cardRect) return;
         const px = clamp01((e.clientX - cardRect.left) / Math.max(1, cardRect.width));
         const py = clamp01((e.clientY - cardRect.top) / Math.max(1, cardRect.height));
-        const rx = (py - 0.5) * -6.4;
-        const ry = (px - 0.5) * 6.4;
+        const rx = (py - 0.5) * -7.8;
+        const ry = (px - 0.5) * 7.8;
         card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
         card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
         card.style.setProperty('--spot-x', `${(px * 100).toFixed(1)}%`);
         card.style.setProperty('--spot-y', `${(py * 100).toFixed(1)}%`);
-        card.style.setProperty('--lift', '-4px');
+        card.style.setProperty('--lift', '-6px');
       }, { passive: true });
       card.addEventListener('pointerleave', () => {
         cardRect = null;
@@ -5047,10 +5066,10 @@
         let rightM = loc.rightM;
         let upM = loc.upM;
 
-        // Subtle permanent 3D gallery cant toward corridor centerline + stronger turn-in when approaching
+        // Pronounced 3D gallery cant toward corridor centerline so card volume is visible even at rest
         const distS = Math.abs(st.s - targetFocusS);
         const wallAngle = (!isMob && st.kind === 'wall')
-          ? ((rightM < 0 ? -1 : 1) * (0.036 + 0.105 * clamp01((distS - 1.8) / 9.5)))
+          ? ((rightM < 0 ? -1 : 1) * (0.052 + 0.125 * clamp01((distS - 1.8) / 9.5)))
           : 0;
 
         // When user walks past a centered gate or mobile card, step cleanly aside/overhead
