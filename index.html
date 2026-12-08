@@ -2589,23 +2589,27 @@
         --spot-x: 24%;
         --spot-y: 8%;
       }
+      body.z-world-active .z-plate.z-world-node > :not(.hero-mesh):not(.hero-spotlight) {
+        transform: translateZ(2px);
+      }
       body.z-world-active .z-plate.z-world-node::before {
         content: "";
         display: block;
         position: absolute;
-        inset: 2px;
+        inset: 3px;
         border-radius: inherit;
         background: linear-gradient(155deg, #10131e 0%, #09080f 100%);
-        border: 1px solid rgba(83, 130, 161, 0.44);
-        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.88);
-        transform: translateZ(-22px);
+        border: 1px solid rgba(83, 130, 161, 0.48);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+        transform: translateZ(-24px);
+        z-index: -1;
         pointer-events: none;
       }
       body.z-world-active .z-plate.z-world-node.is-z-focus::before {
-        border-color: rgba(248, 152, 32, 0.42);
+        border-color: rgba(248, 152, 32, 0.45);
       }
       body.z-world-active .z-plate.z-world-node::after {
-        transform: translateZ(30px);
+        transform: translateZ(34px);
       }
       body.z-world-active .z-plate .hero-title,
       body.z-world-active .z-plate .panel-title,
