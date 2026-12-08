@@ -2165,9 +2165,9 @@
         gap: 0.45rem;
         padding: 0.42rem;
         border-radius: 999px;
-        background: rgba(14, 13, 19, 0.9);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        background: rgba(12, 11, 18, 0.96);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         border: 1px solid var(--border-strong);
         box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
         opacity: 0;
@@ -2402,6 +2402,9 @@
         top: 0;
         left: 0;
         right: 0;
+        background: rgba(9, 8, 13, 0.94);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
       body.z-world-active .toast {
         bottom: 4.15rem;
@@ -2477,9 +2480,9 @@
         width: min(640px, calc(100vw - 2rem));
         padding: 0.48rem 1.35rem;
         border-radius: 999px;
-        background: rgba(13, 12, 19, 0.88);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: rgba(12, 11, 18, 0.95);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         border: 1px solid rgba(83, 130, 161, 0.42);
         border-top-color: rgba(248, 152, 32, 0.65);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
@@ -2575,7 +2578,9 @@
         max-height: none !important;
         overflow: visible !important;
         padding: clamp(1.15rem, 2.4vw, 1.85rem) !important;
-        background: linear-gradient(155deg, rgba(17, 16, 24, 0.88), rgba(14, 13, 20, 0.94)) !important;
+        background: linear-gradient(155deg, rgba(16, 15, 23, 0.96), rgba(13, 12, 19, 0.98)) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
       }
       body.z-world-active #heroCard .hero-meta-bar { margin-bottom: clamp(0.65rem, 1.4vh, 1.15rem); }
       body.z-world-active #heroCard .hero-title { font-size: clamp(1.45rem, 3.1vw, 2.55rem); line-height: 1.12; }
@@ -2654,9 +2659,9 @@
         gap: 0.55rem;
         padding: 0.38rem 0.6rem;
         border-radius: 999px;
-        background: rgba(12, 11, 17, 0.86);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(11, 10, 17, 0.94);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         border: 1px solid var(--border-strong);
         box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
         max-width: calc(100vw - 1.5rem);
@@ -4683,7 +4688,7 @@
 
     let lastDepthColorP = -1;
     function updateDepthAtmosphere(p) {
-      if (Math.abs(p - lastDepthColorP) < 0.002) return;
+      if (Math.abs(p - lastDepthColorP) < 0.008) return;
       lastDepthColorP = p;
       let k0 = DEPTH_PALETTE[0], k1 = DEPTH_PALETTE[DEPTH_PALETTE.length - 1];
       for (let i = 0; i < DEPTH_PALETTE.length - 1; i++) {
@@ -4966,11 +4971,13 @@
 
       // Subtle ambient backdrop & depth color shift along the 8 wings
       updateDepthAtmosphere(p);
-      const yawShiftX = (baseCam.yaw * 110) % 96;
-      bgGrid.style.transform = `translate3d(${yawShiftX.toFixed(1)}px, ${(-(targetFocusS * 3.2) % 96).toFixed(1)}px, 0)`;
+      if (!document.body.classList.contains('webgl-ready')) {
+        const yawShiftX = (baseCam.yaw * 110) % 96;
+        bgGrid.style.transform = `translate3d(${yawShiftX.toFixed(1)}px, ${(-(targetFocusS * 3.2) % 96).toFixed(1)}px, 0)`;
+        bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 140 + baseCam.yaw * 45).toFixed(2)}deg) scale(${(0.92 + p * 0.18).toFixed(3)})`;
+      }
       orbFlame.style.transform = `translate3d(${(p * 18 - baseCam.yaw * 8).toFixed(2)}vw, ${(p * 20).toFixed(2)}vh, 0)`;
       orbCobalt.style.transform = `translate3d(${(-p * 16 + baseCam.yaw * 7).toFixed(2)}vw, ${(-p * 18).toFixed(2)}vh, 0)`;
-      bgRing.style.transform = `translate3d(-50%, -50%, 0) rotate(${(p * 140 + baseCam.yaw * 45).toFixed(2)}deg) scale(${(0.92 + p * 0.18).toFixed(3)})`;
 
       // Project all 23 Stationary 3D Monoliths into Camera Space via exact matrix3d
       for (let i = 0; i < zStations.length; i++) {
@@ -5005,19 +5012,21 @@
         });
       }
 
-      // Project Overhead Chapter Portal Gantries along their exact wing orientation
-      for (let i = 0; i < zGantries.length; i++) {
-        const g = zGantries[i];
-        const obj = corridorSpline.worldPointAt(g.s, 0, isMob ? g.upM : g.upD, 0);
-        projectNodeToCSS(g.el, obj, camPose, cssPersp, {
-          isCard: false,
-          minDistM: isMob ? (focalM - 0.6) : 4.2,
-          maxDistM: 52,
-          fadeFarStartM: 38,
-          passFadeStartM: isMob ? -2.8 : 1.8,
-          halfW: isMob ? 220 : 340,
-          halfH: 42
-        });
+      // Overhead gantries are hidden in z-world-active mode (replaced by #stickyChapterHeader)
+      if (!document.body.classList.contains('z-world-active')) {
+        for (let i = 0; i < zGantries.length; i++) {
+          const g = zGantries[i];
+          const obj = corridorSpline.worldPointAt(g.s, 0, isMob ? g.upM : g.upD, 0);
+          projectNodeToCSS(g.el, obj, camPose, cssPersp, {
+            isCard: false,
+            minDistM: isMob ? (focalM - 0.6) : 4.2,
+            maxDistM: 52,
+            fadeFarStartM: 38,
+            passFadeStartM: isMob ? -2.8 : 1.8,
+            halfW: isMob ? 220 : 340,
+            halfH: 42
+          });
+        }
       }
 
       if (window.__wakeWebGL) window.__wakeWebGL();
@@ -5713,10 +5722,12 @@
           return 2 * Math.atan((h * 0.5) / cssPersp) * (180 / Math.PI);
         }
 
+        let adaptiveDprCap = null;
         function syncRendererSize() {
           const w = Math.max(1, layout.vw);
           const h = Math.max(1, layout.vh);
-          const dprCap = w <= 920 ? 1.5 : 2;
+          const baseCap = w <= 920 ? 1.25 : 1.5;
+          const dprCap = adaptiveDprCap !== null ? Math.min(baseCap, adaptiveDprCap) : baseCap;
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
@@ -5845,8 +5856,8 @@
           }));
         }
         const isMob = layout.vw <= 920;
-        const dustCloudB = makeDustCloud(isMob ? 150 : 280, COL_COBALT, 0.25, 0.62, 3);
-        const dustCloudA = makeDustCloud(isMob ? 110 : 210, COL_FLAME, 0.29, 0.74, 19);
+        const dustCloudB = makeDustCloud(isMob ? 100 : 190, COL_COBALT, 0.26, 0.64, 3);
+        const dustCloudA = makeDustCloud(isMob ? 75 : 140, COL_FLAME, 0.30, 0.74, 19);
         scene.add(dustCloudB);
         scene.add(dustCloudA);
 
@@ -6052,9 +6063,12 @@
         const colCobaltObj = new THREE.Color(COL_COBALT);
         let lastRenderedS = -999;
         let lastRenderedYaw = -999;
+        let lastSyncedDepthKey = '';
         let webglRaf = null;
         let contextLost = false;
         let clockT = 0;
+        let lastFrameTs = 0;
+        let slowFrameStreak = 0;
 
         webglCanvas.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
@@ -6066,22 +6080,41 @@
           wakeWebGL();
         });
 
-        function renderWebGLFrame() {
+        function renderWebGLFrame(nowTs = performance.now()) {
           webglRaf = null;
           if (reduceMotion || document.hidden || contextLost) {
             window.__threeState.sleeping = true;
+            lastFrameTs = 0;
             return;
           }
+
+          if (lastFrameTs > 0 && adaptiveDprCap === null) {
+            const dt = nowTs - lastFrameTs;
+            if (dt > 28 && dt < 250) {
+              slowFrameStreak++;
+              if (slowFrameStreak >= 6) {
+                adaptiveDprCap = 1;
+                syncRendererSize();
+              }
+            } else {
+              slowFrameStreak = 0;
+            }
+          }
+          lastFrameTs = nowTs;
 
           clockT += 0.014;
           const cp = spatialBridge.camPose;
 
-          // Sync WebGL atmospheric fog, rails & dust colors with depth journey
+          // Sync WebGL atmospheric fog, rails & dust colors only when palette actually shifts
           const bg = spatialBridge.bgRgb, ca = spatialBridge.aRgb, cb = spatialBridge.bRgb;
-          scene.fog.color.setRGB(bg[0] / 255, bg[1] / 255, bg[2] / 255);
-          railLineMat.color.setRGB(cb[0] / 255, cb[1] / 255, cb[2] / 255);
-          dustCloudA.material.color.setRGB(ca[0] / 255, ca[1] / 255, ca[2] / 255);
-          dustCloudB.material.color.setRGB(cb[0] / 255, cb[1] / 255, cb[2] / 255);
+          const depthKey = `${bg[0]},${bg[1]},${bg[2]}|${ca[0]},${cb[0]}`;
+          if (depthKey !== lastSyncedDepthKey) {
+            lastSyncedDepthKey = depthKey;
+            scene.fog.color.setRGB(bg[0] / 255, bg[1] / 255, bg[2] / 255);
+            railLineMat.color.setRGB(cb[0] / 255, cb[1] / 255, cb[2] / 255);
+            dustCloudA.material.color.setRGB(ca[0] / 255, ca[1] / 255, ca[2] / 255);
+            dustCloudB.material.color.setRGB(cb[0] / 255, cb[1] / 255, cb[2] / 255);
+          }
 
           // Lock Three.js camera pose 100% identically to CSS3D camera pose (zero phase lag during 90° turns!)
           camera.position.set(cp.x, cp.y, cp.z);
