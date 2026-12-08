@@ -2620,8 +2620,20 @@
       body.z-world-active .z-plate .blueprint-glyph,
       body.z-world-active .z-plate .adr-status,
       body.z-world-active .z-plate .hero-avatar-wrap {
-        transform: translateZ(22px);
+        transform: translateZ(14px);
         transform-style: preserve-3d;
+        transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      body.z-world-active .z-plate.is-z-focus .hero-title,
+      body.z-world-active .z-plate.is-z-focus .panel-title,
+      body.z-world-active .z-plate.is-z-focus h3,
+      body.z-world-active .z-plate.is-z-focus h4,
+      body.z-world-active .z-plate.is-z-focus .engage-num,
+      body.z-world-active .z-plate.is-z-focus .btn-primary,
+      body.z-world-active .z-plate.is-z-focus .blueprint-glyph,
+      body.z-world-active .z-plate.is-z-focus .adr-status,
+      body.z-world-active .z-plate.is-z-focus .hero-avatar-wrap {
+        transform: translateZ(24px);
       }
       body.z-world-active .z-plate .era-timeline-bar,
       body.z-world-active .z-plate .tradeoff-bar,
@@ -5632,6 +5644,19 @@
           e.preventDefault();
           cancelIdleSettle();
           flyToStation(activeStationIdx - 1);
+        } else if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+          const k = e.key.toLowerCase();
+          if (k >= '0' && k <= '7') {
+            e.preventDefault();
+            cancelIdleSettle();
+            flyToChapter(Number(k));
+          } else if (k === 't' || (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A')) {
+            e.preventDefault();
+            toggleGuidedTour();
+          } else if (k === 'l') {
+            e.preventDefault();
+            langBtn.click();
+          }
         }
       }
     });
@@ -6208,14 +6233,23 @@
           basisMat.makeBasis(vR, vU, vB);
           camera.quaternion.setFromRotationMatrix(basisMat);
 
-          // Animate Chapter 00 Geodesic Core
-          heroOuterShell.rotation.y = clockT * 0.24;
-          heroOuterShell.rotation.x = clockT * 0.12;
+          // Animate Chapter 00 Geodesic Core + cursor-steered 3D tilt
+          heroOuterShell.rotation.y = clockT * 0.24 + spatialBridge.ptrX * 0.48;
+          heroOuterShell.rotation.x = clockT * 0.12 - spatialBridge.ptrY * 0.36;
           heroOuterNodes.rotation.copy(heroOuterShell.rotation);
-          heroInnerCore.rotation.y = -clockT * 0.42;
-          heroInnerCore.rotation.z = clockT * 0.28;
+          heroInnerCore.rotation.y = -clockT * 0.42 - spatialBridge.ptrX * 0.65;
+          heroInnerCore.rotation.z = clockT * 0.28 + spatialBridge.ptrY * 0.45;
           orbitFlame.rotation.z = clockT * 0.32;
+          orbitFlame.rotation.x = 0.52 + spatialBridge.ptrY * 0.22;
           orbitCobalt.rotation.z = -clockT * 0.22;
+          orbitCobalt.rotation.y = -0.35 + spatialBridge.ptrX * 0.22;
+
+          // Kinetic Dust Warp Pulse during scroll flight
+          const warp = Math.min(1, Math.abs(spatialBridge.velocity) / 140);
+          dustCloudA.material.size = 0.30 + warp * 0.14;
+          dustCloudA.material.opacity = 0.74 + warp * 0.22;
+          dustCloudB.material.size = 0.26 + warp * 0.11;
+          dustCloudB.material.opacity = 0.64 + warp * 0.22;
 
           // Dynamic Era Ignition on Chapter 03 Portals
           for (let i = 0; i < eraPortals.length; i++) {
@@ -6242,8 +6276,10 @@
             stepBeacons[i].mesh.rotation.z = Math.PI * 0.25 + (lit ? clockT * 0.18 * (i % 2 ? -1 : 1) : 0);
           }
 
-          // Chapter 07 Horizon subtle pulse
-          horizonInner.rotation.z = clockT * 0.1;
+          // Chapter 07 Horizon 3D gyroscope pulse
+          horizonInner.rotation.z = clockT * 0.12;
+          horizonInner.rotation.x = Math.sin(clockT * 0.45) * 0.14;
+          horizonInner.rotation.y = Math.cos(clockT * 0.35) * 0.16;
 
           renderer.render(scene, camera);
 
